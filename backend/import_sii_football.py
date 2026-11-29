@@ -16,10 +16,7 @@ BASE_URLS = [
     "https://siiberram.github.io/Sii-Football/api/",
 ]
 
-LOCAL_API_DIRS = [
-    os.path.expanduser("~/Siifootball/Siifootball/api"),
-    os.path.expanduser("~/sii/api"),
-]
+LOCAL_API_DIRS = []  # المصدر الوحيد: الرابط العام لـ Sii-Football
 
 SOURCE = "sii-football"
 
@@ -91,33 +88,17 @@ def _parse_date(val):
         return datetime.now(timezone.utc)
 
 
-def build(matches_doc, leagues_doc, teams_doc=None):
+def build(matches_doc, leagues_doc=None, teams_doc=None):
     rows, teams, leagues = [], {}, {}
-
-    for comp in ((leagues_doc or {}).get("competitions") or []):
-        cat = str(comp.get("category") or comp.get("sport") or "").strip().lower()
-        comp_slug = _slug(comp.get("slug") or comp.get("code") or comp.get("name") or cat)
-        if cat:
-            cat_code = "SF-" + _slug(cat)
-            leagues.setdefault(cat_code, _label_for_category(cat))
-        if comp.get("name"):
-            comp_code = "SF-" + comp_slug
-            leagues.setdefault(comp_code, str(comp.get("name")).strip())
-
-    for tm in ((teams_doc or {}).get("teams") or []):
-        cat = str(tm.get("category") or tm.get("sport") or "general").strip().lower()
-        name = str(tm.get("name") or "").strip()
-        if name:
-            tid = f"sf:{_slug(cat)}:{_slug(name)}"
-            teams[tid] = name
-            leagues.setdefault("SF-" + _slug(cat), _label_for_category(cat))
-
     all_matches = list((matches_doc or {}).get("matches") or [])
-    if not all_matches:
-        all_matches = list((leagues_doc or {}).get("matches") or [])
 
     for idx, m in enumerate(all_matches, start=1):
         cat = str(m.get("category") or m.get("sport") or "general").strip().lower()
+        if str(m.get("match_id", "")).startswith("fd-"):
+            continue
+        dv = m.get("date_utc")
+        if not dv or str(dv)[:4] not in ("2026", "2027"):
+            continue
 
         raw_status = str(m.get("status") or "").strip().lower()
         if raw_status in ("finished", "played", "ft", "completed"):
@@ -138,9 +119,14 @@ def build(matches_doc, leagues_doc, teams_doc=None):
             continue
 
         d = _parse_date(m.get("date_utc") or m.get("date") or m.get("fetched_at"))
-        code = "SF-" + _slug(cat)
-        hid = f"sf:{_slug(cat)}:{_slug(home_name)}"
-        aid = f"sf:{_slug(cat)}:{_slug(away_name)}"
+        sport_id = m.get("sport_id") or cat
+        ns = cat if sport_id == "para-football" else sport_id
+        code = "SF-" + _slug(m.get("competition_id") or sport_id)
+        cname = m.get("competition_name") or _label_for_category(cat)
+        sname = m.get("sport_name") or _label_for_category(sport_id)
+        label = cname if sport_id == "football" else f"{sname} · {cname}"
+        hid = f"sf:{_slug(ns)}:{_slug(home_name)}"
+        aid = f"sf:{_slug(ns)}:{_slug(away_name)}"
         mid = "sf-" + _slug(m.get("match_id") or m.get("id") or f"{cat}-{idx}")
 
         rows.append({
@@ -158,7 +144,7 @@ def build(matches_doc, leagues_doc, teams_doc=None):
         })
         teams[hid] = home_name
         teams[aid] = away_name
-        leagues.setdefault(code, _label_for_category(cat))
+        leagues.setdefault(code, label)
 
     return rows, teams, leagues
 
@@ -178,6 +164,9 @@ def save(rows, teams, leagues):
         for code, name in leagues.items():
             con.execute("INSERT INTO leagues(code,name,source) VALUES(?,?,?) "
                         "ON CONFLICT(code) DO UPDATE SET name=excluded.name", (code, name, SOURCE))
+        if leagues:
+            codes = list(leagues)
+            con.execute(f"DELETE FROM leagues WHERE source=? AND code NOT IN ({','.join('?' * len(codes))})", [SOURCE] + codes)
         if rows:
             ids = [r["id"] for r in rows]
             con.execute(f"DELETE FROM matches WHERE source=? AND id NOT IN ({','.join('?' * len(ids))})", [SOURCE] + ids)

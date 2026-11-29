@@ -60,15 +60,14 @@
   function render() {
     var h = location.hash.split("/");
     if (h[1] !== "analyze" || !h[2] || !h[3]) return;
-    var v = document.getElementById("view");
-    if (!v || v.querySelector("#smm-cm") || v.querySelector(".sk") || !v.querySelector(".hero")) return;
+    var v = document.getElementById("view") || document.querySelector("main");
+    if (!v || v.querySelector("#smm-cm") || !v.children.length) return;
     var mid = h[4] ? decodeURIComponent(h[4]) : h[2] + "_" + h[3];
     var box = document.createElement("div"); box.id = "smm-cm"; box.style.marginTop = "16px";
     v.appendChild(box); build(box, mid);
   }
   function init() {
-    var v = document.getElementById("view"); if (!v) return;
-    new MutationObserver(render).observe(v, { childList: true });
+    setInterval(render, 1000);
     window.addEventListener("hashchange", function () { setTimeout(render, 300); });
     render();
   }

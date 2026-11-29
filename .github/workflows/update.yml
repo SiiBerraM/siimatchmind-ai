@@ -272,7 +272,9 @@ jobs:
           print("GUARDED_UI_AND_SEO")
           EOF
 
-- name: Save static data
+      - name: Build SEO pages and sitemap
+        run: python backend/build_seo.py
+      - name: Save static data
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"

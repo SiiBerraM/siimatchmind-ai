@@ -28,7 +28,7 @@
   ];
 
   var CSS = [
-    "body::before{content:'';position:fixed;left:50%;top:48%;width:min(80vw,430px);aspect-ratio:455/575;transform:translate(-50%,-50%);background:url(icons/morocco.png) center/contain no-repeat;opacity:.14;pointer-events:none;z-index:5;-webkit-mask-image:radial-gradient(ellipse at center,#000 42%,transparent 72%);mask-image:radial-gradient(ellipse at center,#000 42%,transparent 72%)}",
+    "body::before{content:'';position:fixed;left:50%;top:48%;width:min(80vw,430px);aspect-ratio:455/575;transform:translate(-50%,-50%);background:url(icons/morocco.webp) center/contain no-repeat;opacity:.14;pointer-events:none;z-index:5;-webkit-mask-image:radial-gradient(ellipse at center,#000 42%,transparent 72%);mask-image:radial-gradient(ellipse at center,#000 42%,transparent 72%)}",
     ".top,main{position:relative;z-index:1}",
     ".top .brand{margin-inline-end:auto}",
     ".smm-mb{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;order:-1;flex:none;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--white);cursor:pointer;padding:0}",

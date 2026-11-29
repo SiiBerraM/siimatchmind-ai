@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#071a33">
+  <meta name="google-site-verification" content="h_2s3LM1W1s7tN0nN8wk6mA4TCDh4LdBkU9L7lBmt-E" />
+  <title>SiiMatchMind® — تحليل كرة القدم والذكاء الاصطناعي | Football Analytics & AI</title>
+  <meta name="description" content="منصة SiiMatchMind® لتحليل مباريات كرة القدم والمنتخبات والبطولات بالذكاء الاصطناعي، متكاملة مع Sii-Football®." />
+  <meta property="og:title" content="SiiMatchMind® — Football Analytics & AI" />
+  <meta property="og:description" content="تحليل كرة القدم والذكاء الاصطناعي — SiiMatchMind® & Sii-Football®" />
+  <meta property="og:url" content="https://siiberram.github.io/siimatchmind-ai/" />
+  <meta property="og:type" content="website" />
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style id="ny-gift-fix-style">
+  #ny-center-gift-box {
+    display: block;
+    width: 92%;
+    max-width: 440px;
+    margin: 14px auto;
+    padding: 14px 16px;
+    background: #0f172a;
+    border: 1.5px solid #facc15;
+    border-radius: 14px;
+    text-align: center;
+    box-sizing: border-box;
+  }
+  #ny-center-label {
+    display: block;
+    width: 100%;
+    color: #f8fafc;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+    margin-bottom: 10px;
+  }
+  #ny-direct-paypal-btn {
+    display: inline-block;
+    width: auto;
+    min-width: 190px;
+    padding: 10px 18px;
+    background: #0070ba;
+    color: #ffffff !important;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
+    border-radius: 8px;
+    white-space: nowrap;
+  }
+</style>
+  <style id="ny-footer-style">
+  #ny-site-footer {
+    width: 100%;
+    max-width: 960px;
+    margin: 28px auto 18px;
+    padding: 16px 18px;
+    background: #0f172a;
+    border: 1px solid rgba(250, 204, 21, 0.45);
+    border-radius: 14px;
+    color: #e2e8f0;
+    font-size: 13px;
+    line-height: 1.6;
+    text-align: center;
+    box-sizing: border-box;
+  }
+  #ny-site-footer .ny-footer-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  #ny-site-footer .ny-brand-badge {
+    font-weight: 700;
+    color: #f8fafc;
+  }
+  #ny-site-footer .ny-brand-link {
+    color: #facc15;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  #ny-site-footer .ny-brand-link:hover {
+    text-decoration: underline;
+  }
+  #ny-site-footer .ny-brand-accent {
+    color: #facc15;
+    font-weight: 700;
+  }
+  #ny-site-footer .ny-lang-bar {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #1e293b;
+    padding: 4px 8px;
+    border-radius: 8px;
+    border: 1px solid rgba(148, 163, 184, 0.25);
+  }
+  #ny-site-footer .ny-lang-btn {
+    background: transparent;
+    color: #cbd5e1;
+    border: none;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  #ny-site-footer .ny-lang-btn.active {
+    background: #0070ba;
+    color: #ffffff;
+  }
+  #ny-site-footer .ny-footer-meta {
+    color: #94a3b8;
+    font-size: 12px;
+  }
+  #ny-site-footer .ny-sig {
+    color: #f8fafc;
+    font-weight: 700;
+  }
+</style>
+
+<style id="smm-hub-styles">
+.smm-hub{display:grid;gap:14px;padding:6px 0}
+.smm-hub-title{font-size:1.05rem;font-weight:700;margin:0}
+.smm-hub-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.smm-cat-card{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:12px;border-radius:12px;border:1px solid rgba(212,175,55,.28);background:rgba(20,20,24,.72);color:inherit;cursor:pointer;text-align:start;font:inherit}
+.smm-cat-card.active,.smm-cat-card:hover{border-color:#d4af37;background:rgba(212,175,55,.14)}
+.smm-cat-ico{font-size:1.35rem;line-height:1}
+.smm-cat-name{font-weight:700;font-size:.95rem}
+.smm-cat-cnt{font-size:.78rem;opacity:.8}
+.smm-lg-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}
+.smm-lg-btn{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:inherit;cursor:pointer;text-align:start;font:inherit}
+.smm-lg-btn.active,.smm-lg-btn:hover{border-color:#d4af37;background:rgba(212,175,55,.16)}
+.smm-lg-meta{font-size:.75rem;opacity:.75;white-space:nowrap}
+</style>
+
+</head>
+<body>
+  <div id="ny-center-gift-box">
+    <div id="ny-center-label">🎁 Support SiiMatchMind® • دعم المنصة</div>
+    <a id="ny-direct-paypal-btn" href="https://www.paypal.com/ncp/payment/LSC7692XCDRK6" target="_blank" rel="noopener noreferrer">🎁 Send Gift via PayPal</a>
+  </div>
+
+  <header class="top">
+    <div class="brand">SiiMatchMind <span>AI</span></div>
+    <div class="tools">
+      <div id="demoBadge" class="badge" hidden></div>
+      <button id="themeBtn" class="icon" type="button" aria-label="Theme">◐</button>
+      <select id="leagueSel" class="lang" hidden></select>
+      <button id="wcQuickBtn" class="icon" type="button" title="World Cup" aria-label="World Cup">🌍</button>
+        <select id="langSel" class="lang" aria-label="Language"></select>
+    </div>
+  </header>
+
+  <div id="demoNote" class="note" hidden></div>
+
+  <main id="view" aria-live="polite"><p class="empty">…</p></main>
+
+  <nav class="bar" aria-label="Main">
+    <a href="#/" data-tab="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>
+    <a href="#/leagues" data-tab="leagues"><svg viewBox="0 0 24 24"><path d="M6 4h12v4a6 6 0 0 1-12 0V4zm-2 2h2m12 0h2M9 19h6m-3-5v5"/></svg><span>Leagues</span></a>
+      <a href="#/standings" data-tab="standings"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 10h16M4 15h10M4 20h7"/></svg><span>Table</span></a>
+    <a href="#/analyze" data-tab="analyze"><svg viewBox="0 0 24 24"><path d="M4 20V10m6 10V4m6 16v-7m5 7H3"/></svg><span>Analysis</span></a>
+    <a href="#/teams" data-tab="teams"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 5a3.2 3.2 0 0 1 0 6m2 3.2c2 .7 3.5 2.5 3.5 5.8"/></svg><span>Teams</span></a>
+    <a href="#/saved" data-tab="saved"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>Saved</span></a>
+  </nav>
+
+  <script src="app.js"></script>
+  <script src="menu.js?v=3" defer></script>
+  <script src="pronostics.js" defer></script>
+                                           <script>
+  window.SMM_SUPABASE = {
+    url: "https://gbvcmlfgoeptaqetsbwg.supabase.co",
+    key: "sb_publishable_tnRZW4FwUATCGCg0mX0I-Q_2w0h_S8Y",
+    table: "challenges"
+  };
+</script>
+<script src="my-team.js" defer></script>
+  <script src="stats.js" defer></script>
+  <script src="ads.js" defer></script>
+
+  <footer id="ny-site-footer" dir="auto">
+    <div class="ny-footer-top">
+      <span class="ny-brand-badge">© 2026</span>
+      <a class="ny-brand-link" href="https://siiberram.github.io/Sii-Football/" target="_blank" rel="noopener noreferrer">Sii-Football®</a>
+      <span>•</span>
+      <span class="ny-brand-accent">SiiMatchMind®</span>
+      <div class="ny-lang-bar" role="group" aria-label="Language switcher">
+        <button type="button" class="ny-lang-btn active" data-lang="ar">العربية</button>
+        <button type="button" class="ny-lang-btn" data-lang="en">EN</button>
+        <button type="button" class="ny-lang-btn" data-lang="fr">FR</button>
+      </div>
+    </div>
+    <div class="ny-footer-meta" id="ny-footer-desc">
+      منصة تحليل كرة القدم والذكاء الاصطناعي — <span class="ny-sig">Berra</span>
+    </div>
+  </footer>
+
+  <script id="ny-footer-lang-script">
+  (function() {
+    var texts = {
+      ar: "منصة تحليل كرة القدم والذكاء الاصطناعي — <span class='ny-sig'>Berra</span>",
+      en: "Football Analytics &amp; AI Platform — <span class='ny-sig'>Berra</span>",
+      fr: "Plateforme d'analyse football &amp; IA — <span class='ny-sig'>Berra</span>"
+    };
+    var footer = document.getElementById("ny-site-footer");
+    var desc = document.getElementById("ny-footer-desc");
+    if (!footer || !desc) return;
+    var btns = footer.querySelectorAll(".ny-lang-btn");
+    btns.forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        var lang = btn.getAttribute("data-lang");
+        btns.forEach(function(b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+        if (texts[lang]) desc.innerHTML = texts[lang];
+        footer.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
+      });
+    });
+  })();
+  </script>
+<script src="today.js" defer></script>
+<script src="pitch-ball.js" defer></script>
+</body>
+</html>

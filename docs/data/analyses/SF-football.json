@@ -1,0 +1,24 @@
+{
+  "league_code": "SF-football",
+  "league_name": "Football",
+  "source": "sii-football",
+  "generated_at": "2026-11-28T05:46:46Z",
+  "matches_count": 2,
+  "sample_matches": [
+    {
+      "id": "sf-fb-1",
+      "date": "2026-11-28",
+      "home": "sf:football:wydad-ac",
+      "away": "sf:football:raja-ca",
+      "status": "played"
+    },
+    {
+      "id": "sf-football-20",
+      "date": "2026-11-28",
+      "home": "sf:football:far-rabat",
+      "away": "sf:football:rs-berkane",
+      "status": "played"
+    }
+  ],
+  "status": "synced"
+}

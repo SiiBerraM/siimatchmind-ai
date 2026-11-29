@@ -11,6 +11,17 @@ ROOT = Path(__file__).resolve().parent.parent
 FRONT = ROOT / "docs"
 
 
+def _details(teams):
+    res, skipped = {}, 0
+    for t in teams:
+        try:
+            res[t["id"]] = service.team_detail(t["id"])
+        except Exception:
+            skipped += 1
+    print("team_detail skipped:", skipped)
+    return res
+
+
 def build():
     teams = service.list_teams()
     out = {
@@ -20,7 +31,7 @@ def build():
         "standings": {l["code"]: service.standings_table(l["code"]) for l in service.leagues()},
         "matches": {k: service.list_matches(k) for k in ("today", "upcoming", "results")},
         "matches_by_league": {l["code"]: {k: service.list_matches(k, l["code"], None) for k in ("today", "upcoming", "results")} for l in service.leagues()},
-        "team_detail": {t["id"]: service.team_detail(t["id"]) for t in teams},
+        "team_detail": _details(teams),
         "analyses": {},
         "quality": service.quality(),
     }

@@ -1,0 +1,17 @@
+{
+  "league_code": "SF-volleyball",
+  "league_name": "Volleyball (Sii-Football)",
+  "source": "sii-football",
+  "generated_at": "2026-11-28T05:46:46Z",
+  "matches_count": 1,
+  "sample_matches": [
+    {
+      "id": "sf-vball-1",
+      "date": "2026-11-28",
+      "home": "sf:volleyball:morocco-volley",
+      "away": "sf:volleyball:egypt-volley",
+      "status": "played"
+    }
+  ],
+  "status": "synced"
+}

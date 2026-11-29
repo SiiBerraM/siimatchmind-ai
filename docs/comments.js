@@ -62,11 +62,11 @@
     var old = document.getElementById("smm-cm");
     if (h[1] !== "analyze" || !h[2] || !h[3]) { if (old) old.remove(); return; }
     var v = document.getElementById("view");
-    if (!v || !v.querySelector(".hero")) return;
+    if (!v) return;
     var mid = h[4] ? decodeURIComponent(h[4]) : h[2] + "_" + h[3];
     if (old) { if (old.getAttribute("data-mid") === mid) return; old.remove(); }
     var box = document.createElement("div"); box.id = "smm-cm"; box.setAttribute("data-mid", mid);
-    box.style.cssText = "margin:16px auto;padding:0 16px;max-width:760px";
+    box.style.cssText = "margin:16px auto;padding:0 16px 100px;max-width:760px";
     v.parentNode.insertBefore(box, v.nextSibling); build(box, mid);
   }
   function init() {

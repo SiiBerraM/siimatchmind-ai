@@ -2,6 +2,20 @@
 (function () {
   "use strict";
   var OWNER_NAME = "Berra";
+  var OWNER_HASH = "4e5b439271749a381ec294367c4bff3aa801e1ef2365bc4847f2233f950b49c1", OWNER_OK = false;
+  (function () {
+    function sha(t) { return crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)).then(function (b) { return Array.prototype.map.call(new Uint8Array(b), function (x) { return ("0" + x.toString(16)).slice(-2); }).join(""); }); }
+    try {
+      var u = new URL(location.href), k = u.searchParams.get("own");
+      if (k) { try { localStorage.setItem("smm.ownerKey", k); } catch (e) { } u.searchParams.delete("own"); history.replaceState(null, "", u.pathname + u.search + u.hash); }
+      var s = ""; try { s = localStorage.getItem("smm.ownerKey") || ""; } catch (e) { }
+      if (s && window.crypto && crypto.subtle) sha(s).then(function (x) {
+        OWNER_OK = (x === OWNER_HASH);
+        if (!OWNER_OK) { try { localStorage.removeItem("smm.ownerKey"); localStorage.removeItem("smm.ownerMode"); } catch (e) { } }
+        else if (/^#\/my-team/.test(location.hash)) window.dispatchEvent(new Event("hashchange"));
+      });
+    } catch (e) { }
+  })();
   var PAYPAL_DONATE_URL = "https://www.paypal.com/donate";
   var SII_FOOTBALL_URL = "https://siiberram.github.io/Sii-Football/";
   var PLATFORM_FEE_RATE = 0.10;
@@ -418,7 +432,7 @@
     if (sub && sub.active) upsertOnlineMember(sub);
     var onlineMembers = readJson(STORAGE_KEYS.onlineMembers, []);
     var challenges = readJson(STORAGE_KEYS.challenges, []);
-    var ownerMode = !!readJson(STORAGE_KEYS.ownerMode, false);
+    var ownerMode = OWNER_OK && !!readJson(STORAGE_KEYS.ownerMode, false);
     var isParaSelected = leagueCode.toLowerCase().indexOf("para") !== -1 || leagueCode === "hlpara" ||
       (favTeam && String(favTeam.league || "").toLowerCase().indexOf("para") !== -1);
     view.innerHTML = [
@@ -445,7 +459,7 @@
               '<option value="">' + esc(isAr ? "اختر فريقك المفضل..." : "Select favorite team...") + '</option>',
             '</select>',
             '<button type="button" id="saveFavTeamBtn" class="btn">' + esc(isAr ? "حفظ الفريق" : "Save Team") + '</button>',
-            '<button type="button" id="toggleOwnerBtn" class="btn" style="opacity:.85">' +
+            '<button type="button" id="toggleOwnerBtn" class="btn" style="opacity:.85' + (OWNER_OK ? '' : ';display:none') + '">' +
               esc(ownerMode ? (isAr ? "إخفاء لوحة المالك (Berra)" : "Hide Owner Panel") : (isAr ? "لوحة المالك (Berra)" : "Owner Panel (Berra)")) +
             '</button>',
           '</div>',

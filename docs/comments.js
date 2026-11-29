@@ -58,20 +58,19 @@
     load();
   }
   function render() {
-    var h = location.hash.split("/");
     var btn = document.getElementById("smm-cmb"), pan = document.getElementById("smm-cm");
-    if (h[1] !== "analyze" || !h[2] || !h[3]) { if (btn) btn.remove(); if (pan) pan.remove(); return; }
-    var mid = h[4] ? decodeURIComponent(h[4]) : h[2] + "_" + h[3];
-    if (pan && pan.getAttribute("data-mid") !== mid) { pan.remove(); pan = null; }
+    var home = !!document.querySelector(".seg button[data-k]") && document.body.innerText.indexOf("\u0642\u0633\u0645 \u0627\u0644\u0647\u0648\u0627\u0629 \u0627\u0644\u062f\u0631\u062c\u0629 10") > -1;
+    if (!home) { if (btn) btn.remove(); if (pan) pan.remove(); return; }
+    var mid = "MA-A10";
     if (!pan) {
       pan = document.createElement("div"); pan.id = "smm-cm"; pan.setAttribute("data-mid", mid);
       pan.style.cssText = "display:none;position:fixed;left:8px;right:8px;top:8%;bottom:140px;z-index:99999;overflow:auto;background:#0d2038;color:#fff;border:1px solid #f5c542;border-radius:14px;padding:14px";
       document.body.appendChild(pan); build(pan, mid);
-      var x = document.createElement("button"); x.type = "button"; x.textContent = "✕ إغلاق"; x.style.cssText = "position:sticky;top:0;float:left";
+      var x = document.createElement("button"); x.type = "button"; x.textContent = "\u2715 \u0625\u063a\u0644\u0627\u0642"; x.style.cssText = "position:sticky;top:0;float:left";
       x.onclick = function () { pan.style.display = "none"; }; pan.insertBefore(x, pan.firstChild);
     }
     if (!btn) {
-      btn = document.createElement("button"); btn.id = "smm-cmb"; btn.type = "button"; btn.textContent = "💬 تعليقات وصور وفيديو";
+      btn = document.createElement("button"); btn.id = "smm-cmb"; btn.type = "button"; btn.textContent = "\ud83d\udcac \u062a\u0639\u0644\u064a\u0642\u0627\u062a \u0648\u0635\u0648\u0631 \u0648\u0641\u064a\u062f\u064a\u0648";
       btn.style.cssText = "position:fixed;left:12px;bottom:84px;z-index:99998;padding:10px 14px;border-radius:24px;border:0;background:#1fd38a;color:#06210f;font-weight:700";
       btn.onclick = function () { var q = document.getElementById("smm-cm"); if (q) q.style.display = q.style.display === "none" ? "block" : "none"; };
       document.body.appendChild(btn);

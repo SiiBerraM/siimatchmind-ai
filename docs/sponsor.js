@@ -1,0 +1,43 @@
+/* SiiMatchMind — لافتة الراعي الرسمي لبطولة MA-A10 (إضافة مستقلة، لا تعدّل أي ملف آخر). */
+(function () {
+  "use strict";
+  var CODE = "MA-A10", ID = "smm-sponsor-ma-a10";
+  var T = {
+    ar: ["الراعي الرسمي للدرجة العاشرة هواة", "بدعمكم تكبر كرة القدم المحلية 🏆"],
+    en: ["Official Sponsor of the Amateur Division 10", "Your support grows local football 🏆"],
+    fr: ["Sponsor officiel de la Division 10 amateur", "Grâce à vous, le football local grandit 🏆"],
+    es: ["Patrocinador oficial de la División 10 amateur", "Con tu apoyo crece el fútbol local 🏆"],
+    tr: ["Amatör 10. Lig resmi sponsoru", "Desteğinizle yerel futbol büyüyor 🏆"]
+  };
+  var CSS = "#" + ID + "{display:flex;align-items:center;gap:12px;margin:10px 0 14px;padding:12px 14px;border-radius:16px;border:1px solid #b8862b;background:linear-gradient(135deg,#140f03,#2b200a);color:#f3d27a;box-shadow:0 6px 18px rgba(0,0,0,.3)}" +
+    "#" + ID + " img{width:72px;height:72px;border-radius:50%;object-fit:cover;border:2px solid #f3d27a;flex:none}" +
+    "#" + ID + " .sp-t{display:flex;flex-direction:column;gap:3px;line-height:1.5}" +
+    "#" + ID + " .sp-a{font-size:12.5px;opacity:.85}#" + ID + " .sp-n{font-size:16px;font-weight:800;color:#fff3c4}#" + ID + " .sp-b{font-size:12px;opacity:.8}";
+  var styled = false;
+  function lang() { var l = "ar"; try { l = localStorage.getItem("smm.lang") || document.documentElement.lang || "ar"; } catch (e) { } l = String(l).slice(0, 2); return T[l] ? l : "ar"; }
+  function selected() {
+    var s = document.getElementById("leagueSel"), v = s && s.value;
+    if (!v) { try { v = localStorage.getItem("smm.league"); } catch (e) { } }
+    return String(v || window.LEAGUE || "");
+  }
+  function sync() {
+    var view = document.getElementById("view");
+    if (!view) return;
+    var has = document.getElementById(ID);
+    if (selected() !== CODE) { if (has) has.remove(); return; }
+    if (has) return;
+    if (!styled) { var st = document.createElement("style"); st.textContent = CSS; document.head.appendChild(st); styled = true; }
+    var t = T[lang()], d = document.createElement("div");
+    d.id = ID;
+    d.innerHTML = '<img src="icons/sponsor-ma-a10.jpg" alt="" onerror="this.remove()"><div class="sp-t"><span class="sp-a">' + t[0] + '</span><span class="sp-n">SiiBerra 👑 P.F.I 👑</span><span class="sp-b">' + t[1] + '</span></div>';
+    view.insertBefore(d, view.firstChild);
+  }
+  function start() {
+    var view = document.getElementById("view");
+    if (view) new MutationObserver(sync).observe(view, { childList: true });
+    document.addEventListener("change", function (e) { if (e.target && e.target.id === "leagueSel") setTimeout(sync, 150); });
+    window.addEventListener("hashchange", function () { setTimeout(sync, 150); });
+    sync();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();

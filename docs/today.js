@@ -183,7 +183,7 @@
   function render(view) {
     if (!view) return;
     var isAr = getLang() === "ar";
-    var leagueCode = getSelectedLeague();
+    var leagueCode = '';
     var offsets = [-1, 0, 1, 2];
     var activeOffset = Number(view.getAttribute("data-today-offset") || "0");
     if (offsets.indexOf(activeOffset) === -1) activeOffset = 0;
@@ -258,7 +258,7 @@
             ? '<img src="' + esc(awayInfo.logo) + '" alt="" style="width:20px;height:20px;object-fit:contain;vertical-align:middle;margin-inline-start:6px">'
             : '';
           var score = (m.hg != null && m.ag != null) ? (esc(m.hg) + " - " + esc(m.ag)) : esc(m.time || m.date || "");
-          var lgTag = m._league ? (' <small style="opacity:.7">[' + esc(m._league) + ']</small>') : '';
+          var lgTag = '';
 
           return (
             '<div class="card" style="margin-bottom:10px;padding:12px;display:flex;justify-content:space-between;align-items:center;gap:8px">' +

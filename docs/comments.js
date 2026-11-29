@@ -59,15 +59,23 @@
   }
   function render() {
     var h = location.hash.split("/");
-    var old = document.getElementById("smm-cm");
-    if (h[1] !== "analyze" || !h[2] || !h[3]) { if (old) old.remove(); return; }
-    var v = document.getElementById("view");
-    if (!v) return;
+    var btn = document.getElementById("smm-cmb"), pan = document.getElementById("smm-cm");
+    if (h[1] !== "analyze" || !h[2] || !h[3]) { if (btn) btn.remove(); if (pan) pan.remove(); return; }
     var mid = h[4] ? decodeURIComponent(h[4]) : h[2] + "_" + h[3];
-    if (old) { if (old.getAttribute("data-mid") === mid) return; old.remove(); }
-    var box = document.createElement("div"); box.id = "smm-cm"; box.setAttribute("data-mid", mid);
-    box.style.cssText = "margin:16px auto;padding:0 16px 100px;max-width:760px";
-    v.parentNode.insertBefore(box, v.nextSibling); build(box, mid);
+    if (pan && pan.getAttribute("data-mid") !== mid) { pan.remove(); pan = null; }
+    if (!pan) {
+      pan = document.createElement("div"); pan.id = "smm-cm"; pan.setAttribute("data-mid", mid);
+      pan.style.cssText = "display:none;position:fixed;left:8px;right:8px;top:8%;bottom:140px;z-index:99999;overflow:auto;background:#0d2038;color:#fff;border:1px solid #f5c542;border-radius:14px;padding:14px";
+      document.body.appendChild(pan); build(pan, mid);
+      var x = document.createElement("button"); x.type = "button"; x.textContent = "✕ إغلاق"; x.style.cssText = "position:sticky;top:0;float:left";
+      x.onclick = function () { pan.style.display = "none"; }; pan.insertBefore(x, pan.firstChild);
+    }
+    if (!btn) {
+      btn = document.createElement("button"); btn.id = "smm-cmb"; btn.type = "button"; btn.textContent = "💬 تعليقات وصور وفيديو";
+      btn.style.cssText = "position:fixed;left:12px;bottom:84px;z-index:99998;padding:10px 14px;border-radius:24px;border:0;background:#1fd38a;color:#06210f;font-weight:700";
+      btn.onclick = function () { var q = document.getElementById("smm-cm"); if (q) q.style.display = q.style.display === "none" ? "block" : "none"; };
+      document.body.appendChild(btn);
+    }
   }
   function init() {
     setInterval(render, 1000);

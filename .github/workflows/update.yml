@@ -53,6 +53,7 @@ jobs:
       - name: Fetch press
         run: python backend/fetch_press.py || echo "::warning::press fetch failed"
       - name: Preserve UI and SEO files on docs/
+        if: false
         run: |
           python3 - << 'EOF'
           import os, re
@@ -272,8 +273,6 @@ jobs:
           print("GUARDED_UI_AND_SEO")
           EOF
 
-      - name: Build SEO pages and sitemap
-        run: python backend/build_seo.py
       - name: Save static data
         run: |
           git config user.name "github-actions"

@@ -35,7 +35,7 @@
       }).catch(function () { });
       get("media", mid).then(function (a) {
         box.querySelector("#cmMedia").innerHTML = (Array.isArray(a) ? a : []).map(function (m) {
-          var el = m.kind === "video" ? '<video controls preload="metadata" src="' + esc(m.url) + '" style="width:100%;max-height:360px"></video>' : '<img loading="lazy" src="' + esc(m.url) + '" style="width:100%;height:auto">';
+          var el = m.kind === "video" ? '<video controls preload="metadata" src="' + esc(m.url) + '" style="width:100%;max-height:360px"></video>' : '<img loading="lazy" decoding="async" src="' + esc(m.url) + '" alt="" style="width:100%;height:auto">';
           return '<div style="margin:8px 0">' + el + (m.caption ? '<div class="muted">' + esc(m.caption) + '</div>' : '') + '</div>';
         }).join("");
       }).catch(function () { });

@@ -31,7 +31,7 @@
   function lang() { var l = "ar"; try { l = localStorage.getItem("smm.lang") || document.documentElement.lang || "ar"; } catch (e) { } return D[l] ? l : "ar"; }
   function logo(src, name) {
     var ini = String(name || "?").trim().slice(0, 2).toUpperCase();
-    return src ? '<img src="' + esc(src) + '" alt="" width="24" height="24" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML=\'<span class=ph>' + esc(ini) + '</span>\'">' : '<span class="ph">' + esc(ini) + "</span>";
+    return src ? '<img src="' + esc(src) + '" alt="" width="24" height="24" referrerpolicy="no-referrer" loading="lazy" decoding="async" onerror="this.outerHTML=\'<span class=ph>' + esc(ini) + '</span>\'">' : '<span class="ph">' + esc(ini) + "</span>";
   }
   function num(x) { return typeof x === "number" && isFinite(x); }
   function pct(a, n) { return n ? Math.round(a * 100 / n) : 0; }

@@ -31,7 +31,7 @@
   function crest(name, logo, size) {
     const st = size ? ` style="width:${size}px;height:${size}px;font-size:${Math.round(size * 0.38)}px"` : "";
     if (!logo) return `<span class="crest ph"${st}>${esc(initials(name))}</span>`;
-    return `<img class="crest"${st} src="${esc(logo)}" alt="" width="24" height="24" loading="lazy" referrerpolicy="no-referrer" data-n="${esc(name)}" onerror="__smmPh(this)">`;
+    return `<img class="crest"${st} src="${esc(logo)}" alt="" width="24" height="24" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-n="${esc(name)}" onerror="__smmPh(this)">`;
   }
 
   // ---------- المظهر ----------
@@ -639,7 +639,7 @@
 
   async function pageAbout() {
     view.innerHTML = `<h1>${t("about.title")}</h1>
-      <img class="about-img" src="icons/about.jpg" alt="P.F.I Berra VIP" width="420" height="554" loading="lazy">
+      <img class="about-img" src="icons/about.jpg" alt="P.F.I Berra VIP" width="420" height="554" loading="lazy" decoding="async">
       <h2>${t("about.hello")}</h2>
       <p>${t("about.p1")}</p><p>${t("about.p2")}</p><p>${t("about.p3")}</p>
       <p><b>${t("about.sign")}</b></p>

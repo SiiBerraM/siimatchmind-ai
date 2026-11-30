@@ -107,7 +107,7 @@
 
   function club(id, name, ph) {
     var src = logos && logos[id];
-    var inner = src ? '<img src="' + esc(src) + '" alt="" width="24" height="24" referrerpolicy="no-referrer" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement(\'b\'),{textContent:\'' + ph + '\'}))">' : "<b>" + ph + "</b>";
+    var inner = src ? '<img src="' + esc(src) + '" alt="" width="24" height="24" referrerpolicy="no-referrer" loading="lazy" decoding="async" onerror="this.replaceWith(Object.assign(document.createElement(\'b\'),{textContent:\'' + ph + '\'}))">' : "<b>" + ph + "</b>";
     return '<div class="smm-cl"><div class="smm-bg">' + inner + "</div><span>" + esc(name) + "</span></div>";
   }
 

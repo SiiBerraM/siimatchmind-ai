@@ -31,7 +31,7 @@
   function crest(name, logo, size) {
     const st = size ? ` style="width:${size}px;height:${size}px;font-size:${Math.round(size * 0.38)}px"` : "";
     if (!logo) return `<span class="crest ph"${st}>${esc(initials(name))}</span>`;
-    return `<img class="crest"${st} src="${esc(logo)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-n="${esc(name)}" onerror="__smmPh(this)">`;
+    return `<img class="crest"${st} src="${esc(logo)}" alt="" width="24" height="24" loading="lazy" referrerpolicy="no-referrer" data-n="${esc(name)}" onerror="__smmPh(this)">`;
   }
 
   // ---------- المظهر ----------

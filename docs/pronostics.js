@@ -475,11 +475,10 @@
   } else {
     syncProno();
   }
-})();
-
   window.addEventListener("smm:static-ready", function (ev) {
     if (ev && ev.detail && typeof ev.detail === "object") {
       staticCache = ev.detail;
       if (isPronoHash()) syncProno();
     }
   });
+})();

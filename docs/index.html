@@ -37,7 +37,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap">
   <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="style.css">
+  <link rel="preload" as="style" href="style.css" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="style.css"></noscript>
   <style id="ny-gift-fix-style">
   #ny-center-gift-box {
     display: block;
@@ -186,7 +186,7 @@
 
   <div id="demoNote" class="note" hidden></div>
 
-  <main id="view" aria-live="polite"><p class="empty">…</p></main>
+  <main id="view" aria-live="polite" style="min-height:420px"><p class="empty">…</p></main>
 
   <nav class="bar" aria-label="Main">
     <a href="#/" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>

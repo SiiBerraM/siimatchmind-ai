@@ -173,6 +173,56 @@ def save(rows, teams, leagues):
         db.kv_set(con, "version", str(time.time_ns()))
 
 
+MANUAL_INDEX = "https://siiberram.github.io/Sii-Football/api/manual/"
+
+
+def import_manual():
+    """يستورد الدوريات اليدوية (api/manual) إضافةً فقط: لا حذف ولا مساس ببقية البيانات."""
+    try:
+        idx = _fetch_json(MANUAL_INDEX + "index.json")
+    except Exception as exc:
+        print("manual: تعذر القراءة:", str(exc)[:80])
+        return
+    n_m = n_t = 0
+    for ds in idx.get("datasets") or []:
+        try:
+            doc = _fetch_json(MANUAL_INDEX + str(ds["url"]).rsplit("/", 1)[-1])
+            lg = doc["league"]
+            code = lg.get("app_code") or "SF-" + _slug(lg["id"])
+            season = str(lg.get("season") or "")[:4] or str(datetime.now(timezone.utc).year)
+            pref = code.lower() + ":"
+            tmap = {t["id"]: t for t in doc.get("teams") or []}
+            with db.connect() as con:
+                con.execute("INSERT INTO leagues(code,name,source) VALUES(?,?,?) ON CONFLICT(code) DO NOTHING",
+                            (code, lg.get("name") or code, SOURCE + "-manual"))
+                for tid, t in tmap.items():
+                    con.execute("INSERT INTO teams(id,name,source,logo) VALUES(?,?,?,?) "
+                                "ON CONFLICT(id) DO UPDATE SET name=excluded.name, logo=COALESCE(excluded.logo, teams.logo)",
+                                (pref + tid, t.get("name") or tid, SOURCE + "-manual", t.get("logo")))
+                    n_t += 1
+                for m in doc.get("matches") or []:
+                    st = "played" if m.get("status") == "played" and m.get("home_score") is not None else "scheduled"
+                    con.execute(
+                        "INSERT INTO matches(id,date,time,round,season,league,home,away,hg,ag,status,source) VALUES(?,?,?,?,?,?,?,?,?,?,?,?) "
+                        "ON CONFLICT(id) DO UPDATE SET date=excluded.date,time=excluded.time,round=excluded.round,season=excluded.season,"
+                        "league=excluded.league,hg=excluded.hg,ag=excluded.ag,status=excluded.status",
+                        (m["match_id"], m["date"], m.get("time") or "00:00", m.get("round"), season, code,
+                         pref + m["home_team_id"], pref + m["away_team_id"],
+                         m.get("home_score") if st == "played" else None,
+                         m.get("away_score") if st == "played" else None, st, SOURCE + "-manual"))
+                    n_m += 1
+                db.kv_set(con, "version", str(time.time_ns()))
+        except Exception as exc:
+            print("manual: تخطي مجموعة:", str(exc)[:80])
+    print(f"manual: {n_m} مباراة، {n_t} فريقًا.")
+
+
+def _fetch_json(url):
+    req = Request(url, headers={"User-Agent": "SiiMatchMind/1.0"})
+    with urlopen(req, timeout=30) as r:
+        return json.loads(r.read().decode("utf-8"))
+
+
 def main():
     matches_doc = _get("matches.json")
     leagues_doc = _get("leagues.json")
@@ -186,6 +236,7 @@ def main():
         return
     save(rows, teams, leagues)
     print(f"تم: {len(rows)} مباراة، {len(teams)} فريقًا، {len(leagues)} بطولة (مصدر {SOURCE}).")
+    import_manual()
 
 
 if __name__ == "__main__":

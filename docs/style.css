@@ -304,3 +304,6 @@ img.crest:hover, img[class*="logo"]:hover {
 
 .bar{min-height:56px;}
 .ddpanel{contain:layout style;}
+
+.empty,.err{min-height:80px;}
+.team-head{min-height:64px;}

@@ -144,8 +144,9 @@ table.std td.pts{font-weight:700}
 .icon{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--deep);color:var(--white);font-size:16px;cursor:pointer;line-height:1;padding:0}
 .star{background:none;border:1px solid var(--line);color:var(--white);border-radius:99px;padding:5px 14px;cursor:pointer;font-size:13px}
 .row3{display:flex;gap:8px;flex-wrap:wrap}.row3>*{flex:1 1 110px}
-.sk{height:84px;border-radius:14px;margin-bottom:10px;background:linear-gradient(90deg,var(--deep),var(--panel),var(--deep));background-size:200% 100%;animation:shim 1.2s linear infinite}
-@keyframes shim{from{background-position:200% 0}to{background-position:-200% 0}}
+.sk{position:relative;overflow:hidden;height:84px;border-radius:14px;margin-bottom:10px;background:var(--deep)}
+.sk::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,var(--panel),transparent);transform:translateX(-100%);animation:shim 1.2s linear infinite;will-change:transform}
+@keyframes shim{to{transform:translateX(100%)}}
 .strip .a{color:#fff}.form .D{color:#0b1f3a}.form .W,.form .L{color:#071a33}
 /* ---- المظهر الفاتح ---- */
 :root[data-theme="light"]{--night:#f2f6fb;--deep:#ffffff;--panel:#e6edf7;--line:#cfdbea;--white:#0b1f3a;--mute:#566c85;--green:#0e9f63;--green-dim:#0b8453;--amber:#b7791f;--red:#d64545}

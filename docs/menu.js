@@ -85,6 +85,14 @@
   var logos = null, loading = false;
   function loadLogos(cb) {
     if (logos || loading) return;
+    if (window.SMM_STATIC && Array.isArray(window.SMM_STATIC.teams)) {
+      logos = {};
+      window.SMM_STATIC.teams.forEach(function (t) {
+        if (t.id === WYDAD_ID || t.id === RAJA_ID) logos[t.id] = t.logo || "";
+      });
+      cb();
+      return;
+    }
     loading = true;
     fetch("data/static.json").then(function (r) { return r.json(); }).then(function (d) {
       logos = {};

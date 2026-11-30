@@ -46,7 +46,7 @@
     var link = safeUrl(ad.link), src = safeUrl(ad.src), h = parseInt(ad.height, 10) || 120;
     var wrapA = function (x) { return link ? '<a href="' + esc(link) + '" target="_blank" rel="noopener sponsored nofollow">' + x + "</a>" : x; };
     switch (ad.type) {
-      case "image": return src ? wrapA('<img src="' + esc(src) + '" alt="' + esc(ad.alt || "") + '" loading="lazy" referrerpolicy="no-referrer">') : "";
+      case "image": return src ? wrapA('<img src="' + esc(src) + '" alt="' + esc(ad.alt || "") + '" width="728" height="90" loading="lazy" decoding="async" referrerpolicy="no-referrer">') : "";
       case "video": return src ? wrapA('<video src="' + esc(src) + '" muted autoplay loop playsinline preload="metadata"></video>') : "";
       case "text": return wrapA('<span class="at"><b>' + esc(ad.title) + "</b><p>" + esc(ad.body) + "</p>" + (ad.cta ? "<u>" + esc(ad.cta) + "</u>" : "") + "</span>");
       case "html": case "script":

@@ -112,8 +112,12 @@
       if (!th || !ta) throw { code: "not_found" };
       if (th.league !== ta.league) throw { code: "different_leagues" };
       window.SMM_PACKS = window.SMM_PACKS || {};
-      if (!window.SMM_PACKS[th.league]) window.SMM_PACKS[th.league] = await jget("data/analyses/" + th.league + ".json");
-      const r = window.SMM_PACKS[th.league][k];
+      if (!window.SMM_PACKS[th.league]) {
+        window.SMM_PACKS[th.league] = jget("data/analyses/" + th.league + ".json").catch(() => ({}));
+      }
+      const pack = await window.SMM_PACKS[th.league];
+      if (pack && typeof pack === "object") window.SMM_PACKS[th.league] = pack;
+      const r = (pack && pack[k]) || (mid ? await jget("data/analyses/" + encodeURIComponent(mid) + ".json").catch(() => null) : null);
       if (!r) throw { code: "not_found" };
       return r;
     }

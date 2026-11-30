@@ -298,3 +298,6 @@ img.crest:hover, img[class*="logo"]:hover {
 
 .note{min-height:30px;}
 .tools>*{min-height:30px;}
+
+.match{min-height:84px;}
+.more{min-height:46px;}

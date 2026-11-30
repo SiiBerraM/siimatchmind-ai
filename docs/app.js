@@ -72,7 +72,7 @@
       quality: {}
     };
     if (!window.SMM_STATIC) {
-      jget("data/static.json").then(function (d) {
+      await jget("data/static.json").then(function (d) {
         if (d && typeof d === "object") {
           ST = Object.assign({}, ST, d);
           window.SMM_STATIC = ST;

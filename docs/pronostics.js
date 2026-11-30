@@ -94,7 +94,7 @@
   function crest(logo, name) {
     var code = esc((name || "?").slice(0, 2).toUpperCase());
     if (logo) {
-      return '<img src="' + esc(logo) + '" alt="" referrerpolicy="no-referrer" onerror="this.outerHTML=\'<span class=ps-crest>' + code + '</span>\'">';
+      return '<img src="' + esc(logo) + '" alt="" referrerpolicy="no-referrer" width="20" height="20" loading="lazy" decoding="async" onerror="this.outerHTML=\'<span class=ps-crest>' + code + '</span>\'">';
     }
     return '<span class="ps-crest">' + code + '</span>';
   }

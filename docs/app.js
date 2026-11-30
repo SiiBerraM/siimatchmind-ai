@@ -262,7 +262,7 @@
     } else items = await api.matches(kind);
     const mine = await myTeamsBlock();
     view.innerHTML = `${mine || `<h1>${t("home.title")}</h1>`}
-      <div class="seg" role="tablist">${["today", "upcoming", "results"].map(k => `<button data-k="${k}" class="${k === kind ? "on" : ""}">${t("home." + k)}</button>`).join("")}</div>
+      <div class="seg" role="tablist">${["today", "upcoming", "results"].map(k => `<button type="button" data-k="${k}" class="${k === kind ? "on" : ""}">${t("home." + k)}</button>`).join("")}</div>
       ${items.length ? items.slice(0, 12).map(matchCard).join("") + (items.length > 12 ? `<button class="more" id="moreBtn" type="button">${moreLbl()} (${items.length - 12})</button>` : "") : `<p class="empty">${t("home.empty")}</p>`}
       <p class="muted">${t("home.hint")}</p>`;
     view.querySelectorAll(".seg button").forEach(b => b.onclick = () => pageHome(b.dataset.k));
@@ -289,7 +289,7 @@
       <div class="pick">
         <div><label for="selH">${t("analyze.home_label")}</label><select id="selH">${teamOptions(h)}</select></div>
         <div><label for="selA">${t("analyze.away_label")}</label><select id="selA">${teamOptions(a)}</select></div>
-        <button class="btn" id="go">${t("analyze.go")}</button>
+        <button type="button" class="btn" id="go">${t("analyze.go")}</button>
         ${msg ? `<p class="err">${esc(msg)}</p>` : ""}
       </div>`;
     document.getElementById("go").onclick = () => {
@@ -377,8 +377,8 @@
         </div>
       </div>
       <div class="row3" style="margin-top:12px">
-        <button class="btn ghost" id="fav">${isF ? t("an.unfav") : t("an.fav")}</button>
-        <button class="btn ghost" id="share">${t("share.btn")}</button>
+        <button type="button" class="btn ghost" id="fav">${isF ? t("an.unfav") : t("an.fav")}</button>
+        <button type="button" class="btn ghost" id="share">${t("share.btn")}</button>
         <a class="btn ghost" href="#/analyze">${t("an.another")}</a></div>
 
       <h2>${t("an.confidence")} <span class="chip c${lvl}">${t("level." + c.level)}</span></h2>
@@ -430,7 +430,7 @@
     try { d = await api.team(id); } catch (e) { view.innerHTML = `<p class="err">${esc(errText(e))}</p>`; return; }
     const s = d.summary, st = d.strength, on = (await follows.list()).includes(id);
     const sr = d.stats ? `<h2>${t("stat.title")}</h2><table class="cmp"><tr><td>${t("stat.possession")}</td><td>${cell(d.stats.possession)}%</td></tr><tr><td>${t("stat.shots")}</td><td>${cell(d.stats.shots)}</td></tr><tr><td>${t("stat.shots_on")}</td><td>${cell(d.stats.shots_on)}</td></tr><tr><td>${t("stat.corners")}</td><td>${cell(d.stats.corners)}</td></tr></table><p class="cap">${t("stat.cap")}</p>` : `<p class="cap">${t("stat.none")}</p>`;
-    view.innerHTML = `<div class="team-head">${crest(d.team.name, d.team.logo || tinfo(id).logo, 52)}<h1>${esc(d.team.name)}</h1><button class="star ${on ? "on" : ""}" id="fol">${on ? "★ " + t("follow.unfollow") : "☆ " + t("follow.follow")}</button></div>
+    view.innerHTML = `<div class="team-head">${crest(d.team.name, d.team.logo || tinfo(id).logo, 52)}<h1>${esc(d.team.name)}</h1><button type="button" class="star ${on ? "on" : ""}" id="fol">${on ? "★ " + t("follow.unfollow") : "☆ " + t("follow.follow")}</button></div>
       <table class="cmp"><tr><th></th><th>${t("team.last10")}</th><th>${t("team.home")}</th><th>${t("team.away")}</th></tr>
         <tr><td>${t("team.wdl")}</td><td>${s.w}-${s.d}-${s.l}</td><td>${d.home.w}-${d.home.d}-${d.home.l}</td><td>${d.away.w}-${d.away.d}-${d.away.l}</td></tr>
         <tr><td>${t("an.gf")}</td><td>${cell(s.avg_gf)}</td><td>${cell(d.home.avg_gf)}</td><td>${cell(d.away.avg_gf)}</td></tr>
@@ -444,12 +444,12 @@
 
   async function accountBlock() {
     if (mode !== "api") return `<p class="cap">${t("acct.needs_server")}</p>`;
-    if (USER) return `<div class="tl"><span>${esc(USER.email)}</span><button class="btn ghost" id="logout" style="width:auto;padding:6px 14px">${t("acct.logout")}</button></div>
-      <button class="btn ghost" id="delacct" style="margin-top:10px;color:var(--red)">${t("acct.delete")}</button>`;
+    if (USER) return `<div class="tl"><span>${esc(USER.email)}</span><button type="button" class="btn ghost" id="logout" style="width:auto;padding:6px 14px">${t("acct.logout")}</button></div>
+      <button type="button" class="btn ghost" id="delacct" style="margin-top:10px;color:var(--red)">${t("acct.delete")}</button>`;
     return `<div class="pick"><p class="muted">${t("acct.intro")}</p>
       <input type="email" id="em" placeholder="${t("acct.email")}" autocomplete="email" aria-label="${t("acct.email")}">
       <input type="password" id="pw" placeholder="${t("acct.password")}" autocomplete="current-password" aria-label="${t("acct.password")}">
-      <div class="row2"><button class="btn" id="login">${t("acct.login")}</button><button class="btn ghost" id="register">${t("acct.register")}</button></div>
+      <div class="row2"><button type="button" class="btn" id="login">${t("acct.login")}</button><button type="button" class="btn ghost" id="register">${t("acct.register")}</button></div>
       <p class="err" id="acctErr"></p></div>`;
   }
 
@@ -473,7 +473,7 @@
       ${fl.length ? `<h2>${t("follow.unfollow")}</h2>${fl.map(tl).join("")}` : ""}
       <h2>${t("saved.fav")}</h2>${f.length ? f.map(link).join("") : `<p class="muted">${t("saved.fav_empty")}</p>`}
       <h2>${t("saved.hist")}</h2>
-      ${h.length ? h.map(link).join("") + (logged() ? "" : `<button class="btn ghost" id="clr" style="margin-top:12px">${t("saved.clear")}</button>`) : `<p class="muted">${t("saved.hist_empty")}</p>`}
+      ${h.length ? h.map(link).join("") + (logged() ? "" : `<button type="button" class="btn ghost" id="clr" style="margin-top:12px">${t("saved.clear")}</button>`) : `<p class="muted">${t("saved.hist_empty")}</p>`}
       <p class="cap">${logged() ? t("saved.cap_server") : t("saved.cap_local")}</p>
       <a class="tl" href="#/quality" style="margin-top:14px"><span>${t("saved.quality")}</span><span class="muted">›</span></a>
       <a class="tl" href="#/press"><span>${t("saved.press")}</span><span class="muted">›</span></a>

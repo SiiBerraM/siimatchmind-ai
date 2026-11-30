@@ -229,8 +229,9 @@
       });
     });
 
-    fetch("data/static.json", { cache: "no-store" })
-      .then(function (r) { return r.ok ? r.json() : {}; })
+    (window.SMM_STATIC && Array.isArray(window.SMM_STATIC.teams) && window.SMM_STATIC.matches_by_league
+      ? Promise.resolve(window.SMM_STATIC)
+      : fetch("data/static.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : {}; }))
       .then(function (data) {
         var box = view.querySelector("#todayList");
         if (!box) return;

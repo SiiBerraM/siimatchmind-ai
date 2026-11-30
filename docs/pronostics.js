@@ -408,16 +408,26 @@
   }
 
   function fetchAll(force) {
+    if (!staticCache && window.SMM_STATIC && typeof window.SMM_STATIC === "object") {
+      staticCache = window.SMM_STATIC;
+    }
     if (staticCache && ledgerCache && !force) {
       return Promise.resolve([staticCache, ledgerCache]);
     }
     if (loadPromise && !force) return loadPromise;
 
+    var staticReq = (!force && staticCache && Object.keys(staticCache).length > 0)
+      ? Promise.resolve(staticCache)
+      : fetchJson("data/static.json", force);
+
     loadPromise = Promise.all([
-      fetchJson("data/static.json", force),
+      staticReq,
       fetchJson("data/ledger.json", force)
     ]).then(function (res) {
       staticCache = res[0] || staticCache || { teams: [], analyses: {} };
+      if (staticCache && typeof staticCache === "object" && !window.SMM_STATIC) {
+        window.SMM_STATIC = staticCache;
+      }
       ledgerCache = res[1] || ledgerCache || { predictions: {}, summary: {} };
       loadPromise = null;
       return [staticCache, ledgerCache];
@@ -466,3 +476,10 @@
     syncProno();
   }
 })();
+
+  window.addEventListener("smm:static-ready", function (ev) {
+    if (ev && ev.detail && typeof ev.detail === "object") {
+      staticCache = ev.detail;
+      if (isPronoHash()) syncProno();
+    }
+  });

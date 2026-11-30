@@ -700,6 +700,7 @@
   }
   function loadCombinedMatchData() {
     var apiUrl = String((typeof window !== "undefined" && window.SIIFOOTBALL_API_URL) || SIIFOOTBALL_API_URL || (typeof localStorage !== "undefined" && localStorage.getItem("smm.siifootballApiUrl")) || "").trim();
+    if (window.SMM_STATIC && Array.isArray(window.SMM_STATIC.teams)) return Promise.resolve(window.SMM_STATIC);
     return fetch("data/static.json", { cache: "no-store" })
       .then(function (r) { return r.ok ? r.json() : {}; })
       .catch(function () { return {}; })

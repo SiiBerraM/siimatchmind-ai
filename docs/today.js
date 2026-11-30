@@ -189,8 +189,10 @@
     if (offsets.indexOf(activeOffset) === -1) activeOffset = 0;
 
     var tabsHtml = offsets.map(function (off) {
-      var cls = off === activeOffset ? ' class="on"' : "";
-      return '<button type="button" data-off="' + off + '"' + cls + '>' + esc(dayLabel(off, isAr)) + '</button>';
+      var active = off === activeOffset;
+      var cls = active ? ' class="on"' : "";
+      var sel = active ? 'true' : 'false';
+      return '<button type="button" role="tab" aria-selected="' + sel + '" data-off="' + off + '"' + cls + '>' + esc(dayLabel(off, isAr)) + '</button>';
     }).join("");
 
     var isParaSelected = leagueCode.toLowerCase().indexOf("para") !== -1 || leagueCode === "hlpara";

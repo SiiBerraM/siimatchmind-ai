@@ -262,7 +262,7 @@
     } else items = await api.matches(kind);
     const mine = await myTeamsBlock();
     view.innerHTML = `${mine || `<h1>${t("home.title")}</h1>`}
-      <div class="seg" role="tablist">${["today", "upcoming", "results"].map(k => `<button type="button" data-k="${k}" class="${k === kind ? "on" : ""}">${t("home." + k)}</button>`).join("")}</div>
+      <div class="seg" role="tablist">${["today", "upcoming", "results"].map(k => `<button type="button" role="tab" aria-selected="${k === kind}" data-k="${k}" class="${k === kind ? "on" : ""}">${t("home." + k)}</button>`).join("")}</div>
       ${items.length ? items.slice(0, 12).map(matchCard).join("") + (items.length > 12 ? `<button class="more" id="moreBtn" type="button">${moreLbl()} (${items.length - 12})</button>` : "") : `<p class="empty">${t("home.empty")}</p>`}
       <p class="muted">${t("home.hint")}</p>`;
     view.querySelectorAll(".seg button").forEach(b => b.onclick = () => pageHome(b.dataset.k));

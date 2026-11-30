@@ -291,3 +291,6 @@ img.crest:hover, img[class*="logo"]:hover {
 :root[data-theme="light"] .bar a.on{color:#09794b}
 .seg button{color:#b6c8e0}
 :root[data-theme="light"] .seg button{color:#465a72}
+
+.tools{min-height:38px;}
+#ny-site-footer{min-height:140px;}

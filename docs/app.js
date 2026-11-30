@@ -60,7 +60,26 @@
         if (r.ok) { mode = "api"; return; }
       } catch (e) { /* وضع ثابت */ }
     }
-    ST = window.SMM_STATIC || await jget("data/static.json");
+    ST = window.SMM_STATIC || {
+      meta: {},
+      teams: [],
+      leagues: [],
+      standings: {},
+      matches: {},
+      matches_by_league: {},
+      team_detail: {},
+      analyses: {},
+      quality: {}
+    };
+    if (!window.SMM_STATIC) {
+      jget("data/static.json").then(function (d) {
+        if (d && typeof d === "object") {
+          ST = Object.assign({}, ST, d);
+          window.SMM_STATIC = ST;
+          try { window.dispatchEvent(new CustomEvent("smm:static-ready", { detail: ST })); } catch (e) {}
+        }
+      }).catch(function () {});
+    }
   }
 
   async function call(method, path, body) {

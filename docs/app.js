@@ -117,7 +117,11 @@
       }
       const pack = await window.SMM_PACKS[th.league];
       if (pack && typeof pack === "object") window.SMM_PACKS[th.league] = pack;
-      const r = (pack && pack[k]) || (mid ? await jget("data/analyses/" + encodeURIComponent(mid) + ".json").catch(() => null) : null);
+      let r = pack && pack[k];
+      if (!r && mid) {
+        const mdoc = await jget("data/analyses/" + encodeURIComponent(mid) + ".json").catch(() => null);
+        if (mdoc && mdoc.prediction) r = Object.assign({}, mdoc, { __fromMatchId: true });
+      }
       if (!r) throw { code: "not_found" };
       return r;
     }
@@ -369,8 +373,8 @@
     const fs = r.form_summary, vs = r.venue_split, hh = r.head_to_head, mt = r.match;
     const lvl = { low: 0, mid: 1, good: 2 }[c.level];
     const matchId = mid || (mt && mt.id) || "";
-    let matchNote = "";
-    if (matchId && /^[A-Za-z0-9_\u0600-\u06FF-]{1,120}$/.test(String(matchId))) {
+    let matchNote = (r && r.scorers_and_notes) ? String(r.scorers_and_notes) : "";
+    if (!matchNote && matchId && /^[A-Za-z0-9_\u0600-\u06FF-]{1,120}$/.test(String(matchId)) && !(r && r.__fromMatchId)) {
       try {
         const an = await jget("data/analyses/" + encodeURIComponent(matchId) + ".json");
         if (an && an.scorers_and_notes) matchNote = String(an.scorers_and_notes);

@@ -71,7 +71,8 @@
 
   var btn = document.createElement("button");
   btn.type = "button"; btn.className = "smm-mb";
-  btn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+  btn.setAttribute("aria-label", T.menu);
+      btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
   function attach() {
     if (btn.isConnected) return;
     var top = document.querySelector(".top");
@@ -118,7 +119,7 @@
     dr.setAttribute("aria-label", T.menu);
     var links = ITEMS.map(function (it) {
       var on = it[1] === "#/" ? (h === "#/" || h === "#" || h === "") : h.indexOf(it[1]) === 0;
-      return '<a href="' + it[1] + '" class="' + (on ? "on" : "") + '"><svg viewBox="0 0 24 24">' + it[2] + "</svg><span>" + esc(T[it[0]]) + "</span></a>";
+      return '<a href="' + it[1] + '" class="' + (on ? "on" : "") + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + it[2] + "</svg><span>" + esc(T[it[0]]) + "</span></a>";
     }).join("");
     dr.innerHTML =
       '<div class="smm-hd"><div class="smm-bd">SiiMatchMind <span>AI</span></div><button type="button" class="smm-x" aria-label="' + esc(T.close) + '">×</button></div>' +

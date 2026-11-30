@@ -308,3 +308,6 @@ img.crest:hover, img[class*="logo"]:hover {
 
 .empty,.err{min-height:80px;}
 .team-head{min-height:64px;}
+
+.smm-pulse{display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor;transform:scale(1);opacity:.85;animation:smmPulse 2.4s ease-in-out infinite;will-change:transform,opacity}
+@keyframes smmPulse{0%,100%{transform:scale(.92);opacity:.55}50%{transform:scale(1.15);opacity:1}}

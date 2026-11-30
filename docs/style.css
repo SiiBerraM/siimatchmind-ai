@@ -294,3 +294,6 @@ img.crest:hover, img[class*="logo"]:hover {
 
 .tools{min-height:38px;}
 #ny-site-footer{min-height:140px;}
+
+.note{min-height:30px;}
+.tools>*{min-height:30px;}

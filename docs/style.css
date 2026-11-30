@@ -151,8 +151,8 @@ table.std td.pts{font-weight:700}
 :root[data-theme="light"]{--night:#f2f6fb;--deep:#ffffff;--panel:#e6edf7;--line:#cfdbea;--white:#0b1f3a;--mute:#566c85;--green:#0e9f63;--green-dim:#0b8453;--amber:#b7791f;--red:#d64545}
 :root[data-theme="light"] .strip .h{color:#fff}
 :root[data-theme="light"] .btn{color:#fff}
-:root[data-theme="light"] .seg button.on{color:#fff}
-:root[data-theme="light"] .badge{color:var(--amber);border-color:var(--amber)}
+:root[data-theme="light"] .seg button.on{background:#09794b;color:#ffffff}
+:root[data-theme="light"] .badge{color:#8a560b;border-color:#8a560b}
 :root[data-theme="light"] .note{background:rgba(183,121,31,.08)}
 :root[data-theme="light"] .hero{background:linear-gradient(180deg,#fff,var(--night))}
 .star.on{background:rgba(30,212,138,.16);border-color:var(--green);color:var(--green)}

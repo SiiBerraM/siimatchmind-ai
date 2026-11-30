@@ -17,12 +17,27 @@
   <meta property="og:image:height" content="512" />
   <meta name="twitter:card" content="summary" />
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"SiiMatchMind","url":"https://siiberram.github.io/siimatchmind-ai/","inLanguage":"ar"},{"@type":"Organization","name":"SiiMatchMind","url":"https://siiberram.github.io/siimatchmind-ai/","logo":"https://siiberram.github.io/siimatchmind-ai/icons/icon-512.png"}]}</script>
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "SiiMatchMind®",
+    "url": "https://siiberram.github.io/siimatchmind-ai/",
+    "description": "منصة SiiMatchMind® لتحليل مباريات كرة القدم والمنتخبات والبطولات بالذكاء الاصطناعي، متكاملة مع Sii-Football®.",
+    "applicationCategory": "SportsApplication",
+    "operatingSystem": "Web",
+    "inLanguage": ["ar", "en", "fr"]
+  }
+  </script>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="style.css">
   <style id="ny-gift-fix-style">
   #ny-center-gift-box {
@@ -175,15 +190,15 @@
   <main id="view" aria-live="polite"><p class="empty">…</p></main>
 
   <nav class="bar" aria-label="Main">
-    <a href="#/" data-tab="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>
-    <a href="#/leagues" data-tab="leagues"><svg viewBox="0 0 24 24"><path d="M6 4h12v4a6 6 0 0 1-12 0V4zm-2 2h2m12 0h2M9 19h6m-3-5v5"/></svg><span>Leagues</span></a>
-      <a href="#/standings" data-tab="standings"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 10h16M4 15h10M4 20h7"/></svg><span>Table</span></a>
-    <a href="#/analyze" data-tab="analyze"><svg viewBox="0 0 24 24"><path d="M4 20V10m6 10V4m6 16v-7m5 7H3"/></svg><span>Analysis</span></a>
-    <a href="#/teams" data-tab="teams"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 5a3.2 3.2 0 0 1 0 6m2 3.2c2 .7 3.5 2.5 3.5 5.8"/></svg><span>Teams</span></a>
-    <a href="#/saved" data-tab="saved"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>Saved</span></a>
+    <a href="#/" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>
+    <a href="#/leagues" data-tab="leagues"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 4h12v4a6 6 0 0 1-12 0V4zm-2 2h2m12 0h2M9 19h6m-3-5v5"/></svg><span>Leagues</span></a>
+      <a href="#/standings" data-tab="standings"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16M4 10h16M4 15h10M4 20h7"/></svg><span>Table</span></a>
+    <a href="#/analyze" data-tab="analyze"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20V10m6 10V4m6 16v-7m5 7H3"/></svg><span>Analysis</span></a>
+    <a href="#/teams" data-tab="teams"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 5a3.2 3.2 0 0 1 0 6m2 3.2c2 .7 3.5 2.5 3.5 5.8"/></svg><span>Teams</span></a>
+    <a href="#/saved" data-tab="saved"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>Saved</span></a>
   </nav>
 
-  <script src="app.js"></script>
+  <script src="app.js" defer></script>
   <script src="menu.js?v=3" defer></script>
   <script src="comments.js" defer></script>
   <script src="pronostics.js" defer></script>
@@ -205,9 +220,9 @@
       <span>•</span>
       <span class="ny-brand-accent">SiiMatchMind®</span>
       <div class="ny-lang-bar" role="group" aria-label="Language switcher">
-        <button type="button" class="ny-lang-btn active" data-lang="ar">العربية</button>
-        <button type="button" class="ny-lang-btn" data-lang="en">EN</button>
-        <button type="button" class="ny-lang-btn" data-lang="fr">FR</button>
+        <button type="button" class="ny-lang-btn active" data-lang="ar" aria-pressed="true">العربية</button>
+        <button type="button" class="ny-lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" class="ny-lang-btn" data-lang="fr" aria-pressed="false">FR</button>
       </div>
     </div>
     <div class="ny-footer-meta" id="ny-footer-desc">

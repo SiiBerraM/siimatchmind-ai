@@ -339,7 +339,7 @@
             '<span class="ps-tag">الدوريات: ' + leagues.length + '</span>' +
             '<span class="ps-tag">مسجل: ' + esc(sum.logged != null ? sum.logged : allItems.length) + ' | محسم: ' + esc(sum.settled != null ? sum.settled : "-") + '</span>' +
             '<span class="ps-tag">الدقة: ' + esc(accPct) + '</span>' +
-            '<button type="button" class="ps-qr" id="psRefreshBtn">تحديث</button>' +
+            '<button type="button" class="ps-qr" id="psRefreshBtn" aria-label="تحديث التوقعات">تحديث</button>' +
           '</div>' +
         '</div>' +
         '<div class="ps-filters">' + filterButtons + '</div>' +

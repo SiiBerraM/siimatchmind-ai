@@ -252,10 +252,10 @@
           var homeInfo = resolveTeam(m.home_id || m.homeTeamId || m.home, m.home_name || m.home, teamsMap);
           var awayInfo = resolveTeam(m.away_id || m.awayTeamId || m.away, m.away_name || m.away, teamsMap);
           var hLogo = homeInfo.logo
-            ? '<img src="' + esc(homeInfo.logo) + '" alt="" style="width:20px;height:20px;object-fit:contain;vertical-align:middle;margin-inline-end:6px">'
+            ? '<img src="' + esc(homeInfo.logo) + '" alt="" width="20" height="20" loading="lazy" decoding="async" style="width:20px;height:20px;object-fit:contain;vertical-align:middle;margin-inline-end:6px">'
             : '';
           var aLogo = awayInfo.logo
-            ? '<img src="' + esc(awayInfo.logo) + '" alt="" style="width:20px;height:20px;object-fit:contain;vertical-align:middle;margin-inline-start:6px">'
+            ? '<img src="' + esc(awayInfo.logo) + '" alt="" width="20" height="20" loading="lazy" decoding="async" style="width:20px;height:20px;object-fit:contain;vertical-align:middle;margin-inline-start:6px">'
             : '';
           var score = (m.hg != null && m.ag != null) ? (esc(m.hg) + " - " + esc(m.ag)) : esc(m.time || m.date || "");
           var lgTag = '';

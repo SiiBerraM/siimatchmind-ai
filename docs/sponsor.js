@@ -29,7 +29,7 @@
     if (!styled) { var st = document.createElement("style"); st.textContent = CSS; document.head.appendChild(st); styled = true; }
     var t = T[lang()], d = document.createElement("div");
     d.id = ID;
-    d.innerHTML = '<img src="icons/sponsor-ma-a10.jpg" alt="" onerror="this.remove()"><div class="sp-t"><span class="sp-a">' + t[0] + '</span><span class="sp-n">SiiBerra 👑 P.F.I 👑</span><span class="sp-b">' + t[1] + '</span></div>';
+    d.innerHTML = '<img src="icons/sponsor-ma-a10.jpg" alt="" width="24" height="24" loading="lazy" decoding="async" onerror="this.remove()"><div class="sp-t"><span class="sp-a">' + t[0] + '</span><span class="sp-n">SiiBerra 👑 P.F.I 👑</span><span class="sp-b">' + t[1] + '</span></div>';
     view.insertBefore(d, view.firstChild);
   }
   function start() {

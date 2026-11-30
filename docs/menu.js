@@ -71,8 +71,7 @@
 
   var btn = document.createElement("button");
   btn.type = "button"; btn.className = "smm-mb";
-  btn.setAttribute("aria-label", T.menu);
-      btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+  btn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
   function attach() {
     if (btn.isConnected) return;
     var top = document.querySelector(".top");
@@ -108,7 +107,7 @@
 
   function club(id, name, ph) {
     var src = logos && logos[id];
-    var inner = src ? '<img src="' + esc(src) + '" alt="" width="24" height="24" referrerpolicy="no-referrer" loading="lazy" decoding="async" onerror="this.replaceWith(Object.assign(document.createElement(\'b\'),{textContent:\'' + ph + '\'}))">' : "<b>" + ph + "</b>";
+    var inner = src ? '<img src="' + esc(src) + '" alt="" width="24" height="24" referrerpolicy="no-referrer" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement(\'b\'),{textContent:\'' + ph + '\'}))">' : "<b>" + ph + "</b>";
     return '<div class="smm-cl"><div class="smm-bg">' + inner + "</div><span>" + esc(name) + "</span></div>";
   }
 
@@ -119,7 +118,7 @@
     dr.setAttribute("aria-label", T.menu);
     var links = ITEMS.map(function (it) {
       var on = it[1] === "#/" ? (h === "#/" || h === "#" || h === "") : h.indexOf(it[1]) === 0;
-      return '<a href="' + it[1] + '" class="' + (on ? "on" : "") + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + it[2] + "</svg><span>" + esc(T[it[0]]) + "</span></a>";
+      return '<a href="' + it[1] + '" class="' + (on ? "on" : "") + '"><svg viewBox="0 0 24 24">' + it[2] + "</svg><span>" + esc(T[it[0]]) + "</span></a>";
     }).join("");
     dr.innerHTML =
       '<div class="smm-hd"><div class="smm-bd">SiiMatchMind <span>AI</span></div><button type="button" class="smm-x" aria-label="' + esc(T.close) + '">×</button></div>' +

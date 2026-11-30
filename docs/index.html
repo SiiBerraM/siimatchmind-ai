@@ -244,8 +244,9 @@
     btns.forEach(function(btn) {
       btn.addEventListener("click", function() {
         var lang = btn.getAttribute("data-lang");
-        btns.forEach(function(b) { b.classList.remove("active"); });
+        btns.forEach(function(b) { b.classList.remove("active"); b.setAttribute("aria-pressed", "false"); });
         btn.classList.add("active");
+        btn.setAttribute("aria-pressed", "true");
         if (texts[lang]) desc.innerHTML = texts[lang];
         footer.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
       });

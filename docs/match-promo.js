@@ -3,11 +3,13 @@
   window.__SMM_MATCH_PROMO_LOADED__ = true;
 
   var OVERRIDE_KEY = "SMM_TICKER_ADS_OVERRIDE";
+  var OWNER_KEY = "SMM_OWNER_MODE";
+
   var DEFAULT_CONFIG = {
     enabled: true,
     position: "top",
     langDir: "auto",
-    speedSeconds: 26,
+    speedSeconds: 28,
     gapSeconds: 4.5,
     lightMode: "glow",
     lightColor: "#facc15",
@@ -25,6 +27,21 @@
       }
     ]
   };
+
+  function isOwnerAllowed() {
+    try {
+      if (localStorage.getItem(OWNER_KEY) === "1") return true;
+    } catch (e) {}
+    try {
+      var h = String(window.location.hash || "");
+      var s = String(window.location.search || "");
+      if (h.indexOf("owner") !== -1 || s.indexOf("owner=1") !== -1) {
+        try { localStorage.setItem(OWNER_KEY, "1"); } catch (err) {}
+        return true;
+      }
+    } catch (e2) {}
+    return false;
+  }
 
   function escHtml(v) {
     return String(v || "")
@@ -124,23 +141,15 @@
     "  display:flex;align-items:center;",
     "}",
     ".smm-ticker-track{",
-    "  display:flex;align-items:center;flex-shrink:0;width:max-content;",
-    "  white-space:nowrap;will-change:transform;",
+    "  display:inline-flex;align-items:center;flex:0 0 auto;width:max-content;",
+    "  white-space:nowrap;will-change:transform;direction:ltr;",
     "}",
-    ".smm-ticker-wrap.dir-rtl .smm-ticker-track{",
-    "  direction:rtl;animation:smmCycleRtl 28s linear infinite;",
-    "}",
-    ".smm-ticker-wrap.dir-ltr .smm-ticker-track{",
-    "  direction:ltr;animation:smmCycleLtr 28s linear infinite;",
-    "}",
-    ".smm-ticker-wrap:hover .smm-ticker-track{animation-play-state:paused;}",
     ".smm-ticker-unit{",
-    "  display:inline-flex;align-items:center;flex-shrink:0;",
-    "  font-size:13px;font-weight:800;",
+    "  display:inline-flex;align-items:center;flex:0 0 auto;",
+    "  font-size:13px;font-weight:800;direction:rtl;",
     "}",
-    ".smm-ticker-gap{",
-    "  display:inline-block;flex-shrink:0;min-width:140px;width:18vw;",
-    "}",
+    ".smm-ticker-wrap.dir-ltr .smm-ticker-unit{direction:ltr;}",
+    ".smm-ticker-gap{display:inline-block;flex:0 0 auto;}",
     ".smm-ticker-gold{color:#ffffff;text-shadow:0 1px 8px rgba(0,0,0,0.65);}",
     ".smm-ticker-ctrl-btn{",
     "  position:relative;z-index:2;flex:0 0 auto;width:32px;height:32px;border-radius:50%;",
@@ -149,11 +158,12 @@
     "}",
     ".smm-owner-fab{",
     "  position:fixed;bottom:58px;left:14px;z-index:994;",
-    "  width:46px;height:46px;border-radius:50%;",
+    "  width:46px;height:46px;border-radius:50%;display:none;",
     "  border:1px solid rgba(250,204,21,0.55);background:rgba(15,23,42,0.92);",
     "  color:#fde047;font-size:18px;box-shadow:0 8px 24px rgba(0,0,0,0.45);",
-    "  cursor:pointer;display:grid;place-items:center;",
+    "  cursor:pointer;place-items:center;",
     "}",
+    ".smm-owner-fab.visible{display:grid;}",
     ".smm-vid-backdrop{",
     "  position:fixed;inset:0;z-index:10001;display:none;",
     "  align-items:center;justify-content:center;padding:16px;",
@@ -208,12 +218,10 @@
     ".smm-ed-hide{background:#475569;color:#f8fafc;}",
     ".smm-ed-copy{background:#1e293b;color:#fde68a;border:1px solid rgba(250,204,21,0.35);}",
     ".smm-ed-close{background:#1e293b;color:#e2e8f0;border:1px solid rgba(148,163,184,0.3);}",
-    "@keyframes smmCycleRtl{0%{transform:translateX(-50%);}100%{transform:translateX(0%);}}",
-    "@keyframes smmCycleLtr{0%{transform:translateX(0%);}100%{transform:translateX(-50%);}}",
     "@keyframes smmBeamSweep{0%{transform:translateX(-140%);}100%{transform:translateX(360%);}}",
     "@keyframes smmLightPulse{0%,100%{box-shadow:0 0 8px var(--smm-light-soft);}50%{box-shadow:0 0 22px var(--smm-light);}}",
     "@media (prefers-reduced-motion:reduce){",
-    "  .smm-ticker-track,.smm-ticker-wrap.light-sweep::after,.smm-ticker-wrap.light-pulse{animation:none !important;}",
+    "  .smm-ticker-wrap.light-sweep::after,.smm-ticker-wrap.light-pulse{animation:none !important;}",
     "}"
   ].join("\n");
   document.head.appendChild(style);
@@ -227,7 +235,7 @@
 
   var ownerFab = document.createElement("button");
   ownerFab.type = "button";
-  ownerFab.className = "smm-owner-fab";
+  ownerFab.className = "smm-owner-fab" + (isOwnerAllowed() ? " visible" : "");
   ownerFab.id = "smmOwnerTickerFab";
   ownerFab.setAttribute("aria-label", "التحكم في شاشة الإعلانات");
   ownerFab.title = "التحكم في شاشة الإعلانات";
@@ -257,6 +265,79 @@
   document.getElementById("smmVidCloseBtn").addEventListener("click", closeVideoModal);
 
   var currentConfig = Object.assign({}, DEFAULT_CONFIG);
+  var rafId = null;
+
+  function stopScrollLoop() {
+    if (rafId !== null) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+  }
+
+  function startScrollLoop(track, viewport, dir, speedSec, gapSec) {
+    stopScrollLoop();
+    if (!track || !viewport) return;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      track.style.transform = "translateX(0px)";
+      return;
+    }
+
+    var paused = false;
+    wrap.onmouseenter = function () { paused = true; };
+    wrap.onmouseleave = function () { paused = false; };
+    wrap.ontouchstart = function () { paused = true; };
+    wrap.ontouchend = function () { paused = false; };
+
+    var lastTime = null;
+    var posX = 0;
+
+    function measureAndReset() {
+      var vw = viewport.clientWidth || 320;
+      var tw = track.scrollWidth || 600;
+      if (dir === "rtl") {
+        posX = -tw;
+      } else {
+        posX = vw;
+      }
+      track.style.transform = "translateX(" + Math.round(posX) + "px)";
+      return { vw: vw, tw: tw };
+    }
+
+    var dims = measureAndReset();
+    var pxPerSec = Math.max(45, (dims.tw + dims.vw) / Math.max(8, speedSec));
+    var gapPx = Math.max(140, Math.round(gapSec * pxPerSec));
+    var gapEl = track.querySelector(".smm-ticker-gap");
+    if (gapEl) gapEl.style.width = gapPx + "px";
+
+    function step(now) {
+      if (lastTime === null) lastTime = now;
+      var dt = Math.min(0.08, (now - lastTime) / 1000);
+      lastTime = now;
+
+      if (!paused) {
+        var vw = viewport.clientWidth || dims.vw;
+        var tw = track.scrollWidth || dims.tw;
+        var stepPx = pxPerSec * dt;
+
+        if (dir === "rtl") {
+          posX += stepPx;
+          if (posX > vw + gapPx) {
+            posX = -tw - gapPx;
+          }
+        } else {
+          posX -= stepPx;
+          if (posX < -tw - gapPx) {
+            posX = vw + gapPx;
+          }
+        }
+        track.style.transform = "translateX(" + Math.round(posX) + "px)";
+      }
+
+      rafId = requestAnimationFrame(step);
+    }
+
+    rafId = requestAnimationFrame(step);
+  }
 
   function placeTicker(pos) {
     var p = normalizePos(pos);
@@ -304,6 +385,7 @@
   }
 
   function renderConfig(cfg) {
+    stopScrollLoop();
     var data = (cfg && typeof cfg === "object") ? cfg : { enabled: false };
     currentConfig = Object.assign({}, DEFAULT_CONFIG, data);
     placeTicker(currentConfig.position);
@@ -328,22 +410,14 @@
     var dir = detectDirection(currentConfig.langDir, fullMessage);
     wrap.classList.remove("dir-rtl", "dir-ltr");
     wrap.classList.add("dir-" + dir);
-    wrap.setAttribute("dir", dir);
 
     var baseSpeed = (typeof currentConfig.speedSeconds === "number" && currentConfig.speedSeconds >= 8 && currentConfig.speedSeconds <= 90)
       ? currentConfig.speedSeconds
-      : 26;
+      : 28;
     var gapSec = (typeof currentConfig.gapSeconds === "number" && currentConfig.gapSeconds >= 4 && currentConfig.gapSeconds <= 5)
       ? currentConfig.gapSeconds
       : 4.5;
-    var totalCycleSec = Number((baseSpeed + gapSec).toFixed(1));
-    var gapPx = Math.max(120, Math.round(gapSec * 36));
     var vidSrc = safeMediaSrc(currentConfig.videoUrl);
-
-    var singleLoopHtml = [
-      '<span class="smm-ticker-unit"><span class="smm-ticker-gold">' + escHtml(fullMessage) + "</span></span>",
-      '<span class="smm-ticker-gap" style="width:' + gapPx + 'px;"></span>'
-    ].join("");
 
     var vidBtnHtml = vidSrc
       ? '<button type="button" class="smm-ticker-ctrl-btn" id="smmTickerVideoBtn" title="تشغيل الفيديو" aria-label="تشغيل الفيديو">▶</button>'
@@ -354,10 +428,10 @@
 
     wrap.innerHTML = [
       rightCrest,
-      '<div class="smm-ticker-viewport">',
-      '<div class="smm-ticker-track" style="animation-duration:' + totalCycleSec + 's;">',
-      singleLoopHtml,
-      singleLoopHtml,
+      '<div class="smm-ticker-viewport" id="smmTickerViewport">',
+      '<div class="smm-ticker-track" id="smmTickerTrack">',
+      '<span class="smm-ticker-unit"><span class="smm-ticker-gold">' + escHtml(fullMessage) + "</span></span>",
+      '<span class="smm-ticker-gap"></span>',
       "</div>",
       "</div>",
       vidBtnHtml,
@@ -375,6 +449,10 @@
         vidBackdrop.classList.add("open");
       });
     }
+
+    var vpEl = document.getElementById("smmTickerViewport");
+    var trEl = document.getElementById("smmTickerTrack");
+    startScrollLoop(trEl, vpEl, dir, baseSpeed, gapSec);
   }
 
   var editorBackdrop = document.createElement("div");
@@ -530,7 +608,7 @@
       enabled: !forceHidden && hasText,
       position: posVal,
       langDir: dirVal,
-      speedSeconds: currentConfig.speedSeconds || 26,
+      speedSeconds: currentConfig.speedSeconds || 28,
       gapSeconds: currentConfig.gapSeconds || 4.5,
       lightMode: modeVal,
       lightColor: lightCol,
@@ -551,6 +629,8 @@
   }
 
   window.SMM_OPEN_TICKER_EDITOR = function () {
+    try { localStorage.setItem(OWNER_KEY, "1"); } catch (e) {}
+    ownerFab.classList.add("visible");
     var first = (Array.isArray(currentConfig.items) && currentConfig.items[0]) ? currentConfig.items[0] : {};
     document.getElementById("smmEdPos").value = normalizePos(currentConfig.position || "top");
     document.getElementById("smmEdLangDir").value = currentConfig.langDir || "auto";

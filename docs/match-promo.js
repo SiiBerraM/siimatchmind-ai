@@ -7,7 +7,8 @@
     enabled: true,
     position: "top",
     langDir: "auto",
-    speedSeconds: 24,
+    speedSeconds: 26,
+    gapSeconds: 4.5,
     lightMode: "glow",
     lightColor: "#facc15",
     bgColor: "#0b1326",
@@ -119,21 +120,27 @@
     "  box-shadow:0 0 10px var(--smm-light-soft);",
     "}",
     ".smm-ticker-viewport{",
-    "  position:relative;z-index:2;flex:1 1 auto;height:100%;overflow:hidden;",
+    "  position:relative;z-index:2;flex:1 1 auto;min-width:0;height:100%;overflow:hidden;",
     "  display:flex;align-items:center;",
     "}",
     ".smm-ticker-track{",
-    "  display:inline-flex;align-items:center;gap:28px;white-space:nowrap;",
-    "  will-change:transform;",
+    "  display:flex;align-items:center;flex-shrink:0;width:max-content;",
+    "  white-space:nowrap;will-change:transform;",
     "}",
     ".smm-ticker-wrap.dir-rtl .smm-ticker-track{",
-    "  direction:rtl;animation:smmScrollRtl 24s linear infinite;",
+    "  direction:rtl;animation:smmCycleRtl 28s linear infinite;",
     "}",
     ".smm-ticker-wrap.dir-ltr .smm-ticker-track{",
-    "  direction:ltr;animation:smmScrollLtr 24s linear infinite;",
+    "  direction:ltr;animation:smmCycleLtr 28s linear infinite;",
     "}",
     ".smm-ticker-wrap:hover .smm-ticker-track{animation-play-state:paused;}",
-    ".smm-ticker-seg{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:800;}",
+    ".smm-ticker-unit{",
+    "  display:inline-flex;align-items:center;flex-shrink:0;",
+    "  font-size:13px;font-weight:800;",
+    "}",
+    ".smm-ticker-gap{",
+    "  display:inline-block;flex-shrink:0;min-width:140px;width:18vw;",
+    "}",
     ".smm-ticker-gold{color:#ffffff;text-shadow:0 1px 8px rgba(0,0,0,0.65);}",
     ".smm-ticker-ctrl-btn{",
     "  position:relative;z-index:2;flex:0 0 auto;width:32px;height:32px;border-radius:50%;",
@@ -201,8 +208,8 @@
     ".smm-ed-hide{background:#475569;color:#f8fafc;}",
     ".smm-ed-copy{background:#1e293b;color:#fde68a;border:1px solid rgba(250,204,21,0.35);}",
     ".smm-ed-close{background:#1e293b;color:#e2e8f0;border:1px solid rgba(148,163,184,0.3);}",
-    "@keyframes smmScrollRtl{0%{transform:translateX(-50%);}100%{transform:translateX(0%);}}",
-    "@keyframes smmScrollLtr{0%{transform:translateX(0%);}100%{transform:translateX(-50%);}}",
+    "@keyframes smmCycleRtl{0%{transform:translateX(-50%);}100%{transform:translateX(0%);}}",
+    "@keyframes smmCycleLtr{0%{transform:translateX(0%);}100%{transform:translateX(-50%);}}",
     "@keyframes smmBeamSweep{0%{transform:translateX(-140%);}100%{transform:translateX(360%);}}",
     "@keyframes smmLightPulse{0%,100%{box-shadow:0 0 8px var(--smm-light-soft);}50%{box-shadow:0 0 22px var(--smm-light);}}",
     "@media (prefers-reduced-motion:reduce){",
@@ -314,22 +321,30 @@
     }
 
     wrap.classList.add("active");
-    var firstText = String(validItems[0].text || "").trim();
-    var dir = detectDirection(currentConfig.langDir, firstText);
+    var fullMessage = validItems.map(function (it) {
+      return String(it.text || "").trim();
+    }).join("   •   ");
+
+    var dir = detectDirection(currentConfig.langDir, fullMessage);
     wrap.classList.remove("dir-rtl", "dir-ltr");
     wrap.classList.add("dir-" + dir);
     wrap.setAttribute("dir", dir);
 
-    var speed = (typeof currentConfig.speedSeconds === "number" && currentConfig.speedSeconds >= 8 && currentConfig.speedSeconds <= 90)
+    var baseSpeed = (typeof currentConfig.speedSeconds === "number" && currentConfig.speedSeconds >= 8 && currentConfig.speedSeconds <= 90)
       ? currentConfig.speedSeconds
-      : 24;
+      : 26;
+    var gapSec = (typeof currentConfig.gapSeconds === "number" && currentConfig.gapSeconds >= 4 && currentConfig.gapSeconds <= 5)
+      ? currentConfig.gapSeconds
+      : 4.5;
+    var totalCycleSec = Number((baseSpeed + gapSec).toFixed(1));
+    var gapPx = Math.max(120, Math.round(gapSec * 36));
     var vidSrc = safeMediaSrc(currentConfig.videoUrl);
 
-    var segments = validItems.map(function (it) {
-      return '<span class="smm-ticker-seg"><span class="smm-ticker-gold">' + escHtml(String(it.text || "").trim()) + "</span></span>";
-    }).join('<span class="smm-ticker-gold">•</span>');
+    var singleLoopHtml = [
+      '<span class="smm-ticker-unit"><span class="smm-ticker-gold">' + escHtml(fullMessage) + "</span></span>",
+      '<span class="smm-ticker-gap" style="width:' + gapPx + 'px;"></span>'
+    ].join("");
 
-    var repeated = segments + '<span class="smm-ticker-gold">•</span>' + segments;
     var vidBtnHtml = vidSrc
       ? '<button type="button" class="smm-ticker-ctrl-btn" id="smmTickerVideoBtn" title="تشغيل الفيديو" aria-label="تشغيل الفيديو">▶</button>'
       : "";
@@ -340,8 +355,9 @@
     wrap.innerHTML = [
       rightCrest,
       '<div class="smm-ticker-viewport">',
-      '<div class="smm-ticker-track" style="animation-duration:' + speed + 's;">',
-      repeated,
+      '<div class="smm-ticker-track" style="animation-duration:' + totalCycleSec + 's;">',
+      singleLoopHtml,
+      singleLoopHtml,
       "</div>",
       "</div>",
       vidBtnHtml,
@@ -514,7 +530,8 @@
       enabled: !forceHidden && hasText,
       position: posVal,
       langDir: dirVal,
-      speedSeconds: currentConfig.speedSeconds || 24,
+      speedSeconds: currentConfig.speedSeconds || 26,
+      gapSeconds: currentConfig.gapSeconds || 4.5,
       lightMode: modeVal,
       lightColor: lightCol,
       bgColor: bgCol,

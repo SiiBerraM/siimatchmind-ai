@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T18:49:19.442451+00:00",
+ "updated": "2026-12-01T19:11:19.904343+00:00",
  "items": [
   {
    "lang": "en",
    "source": "The Guardian",
-   "title": "Ukraine v England: Women’s World Cup playoff first leg – live",
+   "title": "Ukraine 0-4 England: Women’s World Cup playoff first leg – live reaction",
    "link": "https://www.theguardian.com/football/live/2026/dec/01/ukraine-v-england-womens-world-cup-playoff-first-leg-live",
-   "date": "2026-12-01T18:35:12+00:00",
+   "date": "2026-12-01T19:05:01+00:00",
    "pred": false
   },
   {
@@ -291,14 +291,6 @@
   },
   {
    "lang": "en",
-   "source": "BBC Sport",
-   "title": "'I have team-mates whose families are on the front line'",
-   "link": "https://www.bbc.co.uk/sport/football/articles/cq772z67r5kxo?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-01T07:20:44+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
    "source": "The Guardian",
    "title": "How Sirius went from ultimate choke to last-gasp Swedish title triumph",
    "link": "https://www.theguardian.com/football/2026/dec/01/ik-sirius-allsvenskan-title-triumph-goteborg-hammarby-vasteras-final-day",
@@ -344,6 +336,14 @@
    "link": "https://www.bbc.co.uk/sport/football/articles/c6j9mvprw0r7o?at_medium=RSS&at_campaign=rss",
    "date": "2026-11-30T13:47:22+00:00",
    "pred": true
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "Did Gabriel foul Donnarumma on Arsenal equaliser?",
+   "link": "https://www.bbc.co.uk/sport/football/videos/cqvg2mx322z5o?at_medium=RSS&at_campaign=rss",
+   "date": "2026-11-30T00:05:05+00:00",
+   "pred": false
   },
   {
    "lang": "en",

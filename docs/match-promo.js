@@ -696,3 +696,119 @@
       .catch(function () {});
   }
 })();
+
+(function () {
+  if (window.__SMM_SOUND_ENGINE_LOADED__) return;
+  window.__SMM_SOUND_ENGINE_LOADED__ = true;
+
+  var MUTE_KEY = "SMM_SOUND_MUTED";
+  var audioEl = null;
+  var soundMap = window.SMM_SOUND_MAP && typeof window.SMM_SOUND_MAP === "object" ? Object.assign({}, window.SMM_SOUND_MAP) : {};
+
+  function isMuted() {
+    try { return localStorage.getItem(MUTE_KEY) === "1"; } catch (e) { return false; }
+  }
+
+  function safeAudioSrc(src) {
+    var s = String(src || "").trim();
+    if (!s) return "";
+    if (/^data:audio\/(mpeg|mp3|wav|ogg|webm);base64,[A-Za-z0-9+/=]+$/i.test(s)) return s;
+    if (/^(javascript:|vbscript:|data:)/i.test(s)) return "";
+    return s;
+  }
+
+  function slugKey(v) {
+    return String(v || "")
+      .trim()
+      .toLowerCase()
+      .replace(/[^\p{L}\p{N}]+/gu, "-")
+      .replace(/^-+|-+$/g, "");
+  }
+
+  function resolveSoundForElement(el) {
+    if (!el) return "";
+    var direct = el.getAttribute("data-sound");
+    if (direct) return direct;
+
+    var candidates = [
+      el.getAttribute("data-league"),
+      el.getAttribute("data-country"),
+      el.getAttribute("data-team"),
+      el.getAttribute("data-id")
+    ].filter(Boolean);
+
+    for (var i = 0; i < candidates.length; i++) {
+      var raw = String(candidates[i]).trim();
+      var k = slugKey(raw);
+      if (soundMap[raw]) return soundMap[raw];
+      if (soundMap[k]) return soundMap[k];
+      if (k) return "audio/" + k + ".mp3";
+    }
+
+    var labelText = String(el.getAttribute("aria-label") || el.textContent || "").trim();
+    var textKey = slugKey(labelText);
+    if (textKey && soundMap[textKey]) return soundMap[textKey];
+
+    return "";
+  }
+
+  window.SMM_REGISTER_SOUNDS = function (mapObj) {
+    if (!mapObj || typeof mapObj !== "object") return;
+    Object.keys(mapObj).forEach(function (k) {
+      soundMap[k] = mapObj[k];
+      var sk = slugKey(k);
+      if (sk) soundMap[sk] = mapObj[k];
+    });
+  };
+
+  window.SMM_SET_SOUND_MUTED = function (muted) {
+    try { localStorage.setItem(MUTE_KEY, muted ? "1" : "0"); } catch (e) {}
+    if (muted && audioEl) {
+      audioEl.pause();
+    }
+  };
+
+  window.SMM_PLAY_SOUND = function (src, opts) {
+    if (isMuted()) return;
+    var safeSrc = safeAudioSrc(src);
+    if (!safeSrc) return;
+    var cfg = (opts && typeof opts === "object") ? opts : {};
+    if (!audioEl) {
+      audioEl = document.createElement("audio");
+      audioEl.id = "smmSoundPlayer";
+      audioEl.preload = "none";
+      document.body.appendChild(audioEl);
+    }
+    try {
+      audioEl.pause();
+      audioEl.src = safeSrc;
+      audioEl.volume = (typeof cfg.volume === "number" && cfg.volume >= 0 && cfg.volume <= 1) ? cfg.volume : 0.85;
+      var p = audioEl.play();
+      if (p && typeof p.catch === "function") {
+        p.catch(function () {});
+      }
+    } catch (e) {}
+  };
+
+  if (typeof fetch === "function") {
+    fetch("data/sounds.json", { cache: "no-store" })
+      .then(function (res) { return res.ok ? res.json() : null; })
+      .then(function (json) {
+        if (json && typeof json === "object") {
+          window.SMM_REGISTER_SOUNDS(json);
+        }
+      })
+      .catch(function () {});
+  }
+
+  document.addEventListener("click", function (ev) {
+    var target = ev.target && ev.target.closest
+      ? ev.target.closest("[data-sound], [data-league], [data-country], [data-team], [data-id]")
+      : null;
+    if (!target) return;
+    var chosen = resolveSoundForElement(target);
+    if (chosen) {
+      window.SMM_PLAY_SOUND(chosen);
+    }
+  }, true);
+})();

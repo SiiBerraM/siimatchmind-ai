@@ -28,20 +28,38 @@
     ]
   };
 
+  var DEVICE_TOKEN_KEY = "SMM_BERRA_DEVICE_TOKEN";
+  var EXPECTED_TOKEN = "BERRA_OWNER_LOCK_V1";
+
   function isOwnerAllowed() {
     try {
-      if (localStorage.getItem(OWNER_KEY) === "1") return true;
+      var tok = localStorage.getItem(DEVICE_TOKEN_KEY);
+      if (tok === EXPECTED_TOKEN) return true;
     } catch (e) {}
-    try {
-      var h = String(window.location.hash || "");
-      var s = String(window.location.search || "");
-      if (h.indexOf("owner") !== -1 || s.indexOf("owner=1") !== -1) {
-        try { localStorage.setItem(OWNER_KEY, "1"); } catch (err) {}
-        return true;
-      }
-    } catch (e2) {}
     return false;
   }
+
+  window.SMM_UNLOCK_BERRA_OWNER = function (code) {
+    if (String(code || "").trim() === "BERRA-2026") {
+      try {
+        localStorage.setItem(DEVICE_TOKEN_KEY, EXPECTED_TOKEN);
+        localStorage.setItem(OWNER_KEY, "1");
+      } catch (e) {}
+      var fab = document.getElementById("smmOwnerTickerFab");
+      if (fab) fab.classList.add("visible");
+      return true;
+    }
+    return false;
+  };
+
+  window.SMM_LOCK_BERRA_OWNER = function () {
+    try {
+      localStorage.removeItem(DEVICE_TOKEN_KEY);
+      localStorage.removeItem(OWNER_KEY);
+    } catch (e) {}
+    var fab = document.getElementById("smmOwnerTickerFab");
+    if (fab) fab.classList.remove("visible");
+  };
 
   function escHtml(v) {
     return String(v || "")

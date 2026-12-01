@@ -1,0 +1,18 @@
+{
+  "morocco": "audio/daima-maghrib.mp3",
+  "المغرب": "audio/daima-maghrib.mp3",
+  "البطولة المغربية": "audio/daima-maghrib.mp3",
+  "البطولة الاحترافية": "audio/daima-maghrib.mp3",
+  "botola": "audio/daima-maghrib.mp3",
+  "منتخب المغرب": "audio/daima-maghrib.mp3",
+  "spain": "audio/league-spain.mp3",
+  "إسبانيا": "audio/league-spain.mp3",
+  "la liga": "audio/league-spain.mp3",
+  "england": "audio/league-england.mp3",
+  "إنجلترا": "audio/league-england.mp3",
+  "premier league": "audio/league-england.mp3",
+  "champions league": "audio/champions-league.mp3",
+  "دوري أبطال أوروبا": "audio/champions-league.mp3",
+  "world cup": "audio/world-cup.mp3",
+  "كأس العالم": "audio/world-cup.mp3"
+}

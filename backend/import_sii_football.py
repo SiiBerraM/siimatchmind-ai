@@ -223,6 +223,21 @@ def _fetch_json(url):
         return json.loads(r.read().decode("utf-8"))
 
 
+def apply_logos(teams_doc):
+    """يحفظ شعارات الفرق القادمة من Sii-Football (حقل logo) في قاعدة البيانات."""
+    n = 0
+    with db.connect() as con:
+        for tm in ((teams_doc or {}).get("teams") or []):
+            logo = str(tm.get("logo") or tm.get("logo_url") or tm.get("crest") or "").strip()
+            name = str(tm.get("name") or "").strip()
+            if not name or not logo.startswith(("http://", "https://")):
+                continue
+            cat = str(tm.get("category") or tm.get("sport") or "general").strip().lower()
+            tid = f"sf:{_slug(cat)}:{_slug(name)}"
+            n += con.execute("UPDATE teams SET logo=? WHERE id=? AND source=?", (logo, tid, SOURCE)).rowcount
+    print(f"شعارات الفرق المحدّثة: {n}")
+
+
 def main():
     matches_doc = _get("matches.json")
     leagues_doc = _get("leagues.json")
@@ -235,6 +250,10 @@ def main():
         print("لا توجد بيانات صالحة؛ لم يتغير شيء.")
         return
     save(rows, teams, leagues)
+    try:
+        apply_logos(teams_doc)
+    except Exception as e:
+        print("logos skipped:", str(e)[:80])
     print(f"تم: {len(rows)} مباراة، {len(teams)} فريقًا، {len(leagues)} بطولة (مصدر {SOURCE}).")
     import_manual()
 

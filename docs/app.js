@@ -885,28 +885,116 @@ let mode = "static", ST = null, TEAMS = [], META = null, TOKEN = null, USER = nu
 /* ===== SiiMatchMind Leagues Hub & World Cup (Hardened) ===== */
 (function () {
   const CATS = [
-    { key: "men", ico: "▣", ar: "دوري الرجال", en: "Men's Leagues", img: "icons/leagues/men.webp" },
-    { key: "women", ico: "◈", ar: "دوري السيدات", en: "Women's Leagues", img: "icons/leagues/women.webp" },
-    { key: "para", ico: "❖", ar: "دوري المعاقين", en: "Para Football", img: "icons/leagues/para.webp" },
-    { key: "youth", ico: "▸", ar: "دوري الشباب", en: "Youth Leagues", img: "icons/leagues/youth.webp" },
-    { key: "wc", ico: "◎", ar: "كأس العالم", en: "World Cup", img: "icons/leagues/wc.webp" },
-    { key: "other", ico: "◫", ar: "رياضات أخرى", en: "Other Sports", img: "icons/leagues/other.webp" }
+    { key: "men", ico: "⚽", ar: "دوري الرجال", en: "Men's Leagues", img: "icons/leagues/men.webp" },
+    { key: "women", ico: "👩", ar: "دوري السيدات", en: "Women's Leagues", img: "icons/leagues/women.webp" },
+    { key: "para", ico: "♿", ar: "دوري المعاقين", en: "Para Football", img: "icons/leagues/para.webp" },
+    { key: "youth", ico: "🌟", ar: "دوري الشباب", en: "Youth Leagues", img: "icons/leagues/youth.webp" },
+    { key: "wc", ico: "🏆", ar: "كأس العالم", en: "World Cup", img: "icons/leagues/wc.webp" },
+    { key: "other", ico: "🏅", ar: "رياضات أخرى", en: "Other Sports", img: "icons/leagues/other.webp" }
   ];
   const ALLOWED_CATS = new Set(CATS.map(c => c.key));
-  const escSafe = (v) => (typeof esc === "function" ? esc(String(v ?? "")) : String(v ?? "").replace(/[&<>"']/g, s => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[s])));
-  const validCode = (c) => /^[A-Za-z0-9_-]{1,32}$/.test(String(c || ""));
+  const escSafe = (v) => (typeof esc === "function" ? esc(String(v ?? "")) : String(v ?? "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch])));
+  const validCode = (c) => /^[A-Za-z0-9_.-]{1,64}$/.test(String(c || ""));
+
+  const COUNTRY_FLAGS = [
+    { keys: ["morocco", "botola", "ma-a10", "maroc"], cc: "ma", flag: "🇲🇦", ar: "المغرب", en: "Morocco" },
+    { keys: ["spain", "laliga", "la liga", "segunda", "asobal", "hl343", "pd"], cc: "es", flag: "🇪🇸", ar: "إسبانيا", en: "Spain" },
+    { keys: ["england", "premier league", "championship", "hl352", "pl", "elc", "fa women"], cc: "gb-eng", flag: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", ar: "إنجلترا", en: "England" },
+    { keys: ["united kingdom", "britain", "wbbl", "elite league"], cc: "gb", flag: "🇬🇧", ar: "بريطانيا", en: "United Kingdom" },
+    { keys: ["italy", "serie a", "serie b", "superlega", "hl344", "sa"], cc: "it", flag: "🇮🇹", ar: "إيطاليا", en: "Italy" },
+    { keys: ["germany", "bundesliga", "hl345", "bl1", "del"], cc: "de", flag: "🇩🇪", ar: "ألمانيا", en: "Germany" },
+    { keys: ["france", "ligue 1", "ligue 2", "coupe de france", "starligue", "top 14", "hl346", "fl1"], cc: "fr", flag: "🇫🇷", ar: "فرنسا", en: "France" },
+    { keys: ["portugal", "primeira", "liga portugal", "proliga", "ppl"], cc: "pt", flag: "🇵🇹", ar: "البرتغال", en: "Portugal" },
+    { keys: ["netherlands", "eredivisie", "eerste divisie", "ded"], cc: "nl", flag: "🇳🇱", ar: "هولندا", en: "Netherlands" },
+    { keys: ["brazil", "brasileir", "carioca", "pernambucano", "paraense", "superliga", "bsa"], cc: "br", flag: "🇧🇷", ar: "البرازيل", en: "Brazil" },
+    { keys: ["argentina", "liga profesional", "primera c", "torneo federal"], cc: "ar", flag: "🇦🇷", ar: "الأرجنتين", en: "Argentina" },
+    { keys: ["saudi", "roshn"], cc: "sa", flag: "🇸🇦", ar: "السعودية", en: "Saudi Arabia" },
+    { keys: ["egypt"], cc: "eg", flag: "🇪🇬", ar: "مصر", en: "Egypt" },
+    { keys: ["tunisia"], cc: "tn", flag: "🇹🇳", ar: "تونس", en: "Tunisia" },
+    { keys: ["qatar"], cc: "qa", flag: "🇶🇦", ar: "قطر", en: "Qatar" },
+    { keys: ["united arab emirates", "uae"], cc: "ae", flag: "🇦🇪", ar: "الإمارات", en: "UAE" },
+    { keys: ["iraq"], cc: "iq", flag: "🇮🇶", ar: "العراق", en: "Iraq" },
+    { keys: ["kuwait"], cc: "kw", flag: "🇰🇼", ar: "الكويت", en: "Kuwait" },
+    { keys: ["bahrain"], cc: "bh", flag: "🇧🇭", ar: "البحرين", en: "Bahrain" },
+    { keys: ["oman"], cc: "om", flag: "🇴🇲", ar: "عُمان", en: "Oman" },
+    { keys: ["lebanon"], cc: "lb", flag: "🇱🇧", ar: "لبنان", en: "Lebanon" },
+    { keys: ["sudan"], cc: "sd", flag: "🇸🇩", ar: "السودان", en: "Sudan" },
+    { keys: ["libya"], cc: "ly", flag: "🇱🇾", ar: "ليبيا", en: "Libya" },
+    { keys: ["mauritania"], cc: "mr", flag: "🇲🇷", ar: "موريتانيا", en: "Mauritania" },
+    { keys: ["turkey", "sper lig", "super lig", "1. lig", "kbsl", "efeler", "sultanlar"], cc: "tr", flag: "🇹🇷", ar: "تركيا", en: "Turkey" },
+    { keys: ["usa", "nba", "nhl", "ncaa", "ahl", "echl", "ushl"], cc: "us", flag: "🇺🇸", ar: "أمريكا", en: "USA" },
+    { keys: ["canada", "ohl", "whl", "qmjhl", "lnah"], cc: "ca", flag: "🇨🇦", ar: "كندا", en: "Canada" },
+    { keys: ["mexico", "liga mx"], cc: "mx", flag: "🇲🇽", ar: "المكسيك", en: "Mexico" },
+    { keys: ["russia", "khl", "vhl", "mhl"], cc: "ru", flag: "🇷🇺", ar: "روسيا", en: "Russia" },
+    { keys: ["ukraine"], cc: "ua", flag: "🇺🇦", ar: "أوكرانيا", en: "Ukraine" },
+    { keys: ["poland", "ekstraklasa", "plusliga", "tauron"], cc: "pl", flag: "🇵🇱", ar: "بولندا", en: "Poland" },
+    { keys: ["belgium", "jupiler", "challenger pro"], cc: "be", flag: "🇧🇪", ar: "بلجيكا", en: "Belgium" },
+    { keys: ["switzerland", "super league"], cc: "ch", flag: "🇨🇭", ar: "سويسرا", en: "Switzerland" },
+    { keys: ["austria"], cc: "at", flag: "🇦🇹", ar: "النمسا", en: "Austria" },
+    { keys: ["greece"], cc: "gr", flag: "🇬🇷", ar: "اليونان", en: "Greece" },
+    { keys: ["scotland", "premiership"], cc: "gb-sct", flag: "🏴󠁧󠁢󠁳󠁣󠁴󠁿", ar: "اسكتلندا", en: "Scotland" },
+    { keys: ["sweden", "allsvenskan", "sdhl", "elitserien", "handbollsligan"], cc: "se", flag: "🇸🇪", ar: "السويد", en: "Sweden" },
+    { keys: ["norway", "eliteserien", "rema 1000"], cc: "no", flag: "🇳🇴", ar: "النرويج", en: "Norway" },
+    { keys: ["denmark", "superliga", "metal ligaen", "volleyligaen"], cc: "dk", flag: "🇩🇰", ar: "الدنمارك", en: "Denmark" },
+    { keys: ["finland", "liiga", "korisliiga", "mestaruusliiga"], cc: "fi", flag: "🇫🇮", ar: "فنلندا", en: "Finland" },
+    { keys: ["czech"], cc: "cz", flag: "🇨🇿", ar: "التشيك", en: "Czech Republic" },
+    { keys: ["croatia", "hnl"], cc: "hr", flag: "🇭🇷", ar: "كرواتيا", en: "Croatia" },
+    { keys: ["serbia"], cc: "rs", flag: "🇷🇸", ar: "صربيا", en: "Serbia" },
+    { keys: ["romania"], cc: "ro", flag: "🇷🇴", ar: "رومانيا", en: "Romania" },
+    { keys: ["hungary"], cc: "hu", flag: "🇭🇺", ar: "المجر", en: "Hungary" },
+    { keys: ["bulgaria"], cc: "bg", flag: "🇧🇬", ar: "بلغاريا", en: "Bulgaria" },
+    { keys: ["slovakia"], cc: "sk", flag: "🇸🇰", ar: "سلوفاكيا", en: "Slovakia" },
+    { keys: ["slovenia"], cc: "si", flag: "🇸🇮", ar: "سلوفينيا", en: "Slovenia" },
+    { keys: ["japan", "sv league"], cc: "jp", flag: "🇯🇵", ar: "اليابان", en: "Japan" },
+    { keys: ["south korea", "wkbl"], cc: "kr", flag: "🇰🇷", ar: "كوريا الجنوبية", en: "South Korea" },
+    { keys: ["china", "wcba", "cvl"], cc: "cn", flag: "🇨🇳", ar: "الصين", en: "China" },
+    { keys: ["australia", "wnbl"], cc: "au", flag: "🇦🇺", ar: "أستراليا", en: "Australia" },
+    { keys: ["new zealand", "tauihi"], cc: "nz", flag: "🇳🇿", ar: "نيوزيلندا", en: "New Zealand" },
+    { keys: ["india", "i-league", "indian super"], cc: "in", flag: "🇮🇳", ar: "الهند", en: "India" },
+    { keys: ["indonesia", "liga 1", "liga 2"], cc: "id", flag: "🇮🇩", ar: "إندونيسيا", en: "Indonesia" },
+    { keys: ["thailand", "thai league"], cc: "th", flag: "🇹🇭", ar: "تايلاند", en: "Thailand" },
+    { keys: ["malaysia"], cc: "my", flag: "🇲🇾", ar: "ماليزيا", en: "Malaysia" },
+    { keys: ["singapore"], cc: "sg", flag: "🇸🇬", ar: "سنغافورة", en: "Singapore" },
+    { keys: ["uzbekistan"], cc: "uz", flag: "🇺🇿", ar: "أوزبكستان", en: "Uzbekistan" },
+    { keys: ["kazakhstan"], cc: "kz", flag: "🇰🇿", ar: "كازاخستان", en: "Kazakhstan" },
+    { keys: ["south africa"], cc: "za", flag: "🇿🇦", ar: "جنوب أفريقيا", en: "South Africa" },
+    { keys: ["nigeria", "npfl"], cc: "ng", flag: "🇳🇬", ar: "نيجيريا", en: "Nigeria" },
+    { keys: ["ghana"], cc: "gh", flag: "🇬🇭", ar: "غانا", en: "Ghana" },
+    { keys: ["ivory coast"], cc: "ci", flag: "🇨🇮", ar: "ساحل العاج", en: "Ivory Coast" },
+    { keys: ["cameroon"], cc: "cm", flag: "🇨🇲", ar: "الكاميرون", en: "Cameroon" },
+    { keys: ["kenya"], cc: "ke", flag: "🇰🇪", ar: "كينيا", en: "Kenya" },
+    { keys: ["tanzania"], cc: "tz", flag: "🇹🇿", ar: "تنزانيا", en: "Tanzania" },
+    { keys: ["zambia"], cc: "zm", flag: "🇿🇲", ar: "زامبيا", en: "Zambia" },
+    { keys: ["angola", "girabola"], cc: "ao", flag: "🇦🇴", ar: "أنغولا", en: "Angola" },
+    { keys: ["ethiopia"], cc: "et", flag: "🇪🇹", ar: "إثيوبيا", en: "Ethiopia" },
+    { keys: ["colombia"], cc: "co", flag: "🇨🇴", ar: "كولومبيا", en: "Colombia" },
+    { keys: ["chile"], cc: "cl", flag: "🇨🇱", ar: "تشيلي", en: "Chile" },
+    { keys: ["peru"], cc: "pe", flag: "🇵🇪", ar: "بيرو", en: "Peru" },
+    { keys: ["paraguay"], cc: "py", flag: "🇵🇾", ar: "باراغواي", en: "Paraguay" },
+    { keys: ["bolivia"], cc: "bo", flag: "🇧🇴", ar: "بوليفيا", en: "Bolivia" },
+    { keys: ["venezuela"], cc: "ve", flag: "🇻🇪", ar: "فنزويلا", en: "Venezuela" },
+    { keys: ["costa rica"], cc: "cr", flag: "🇨🇷", ar: "كوستاريكا", en: "Costa Rica" },
+    { keys: ["jamaica"], cc: "jm", flag: "🇯🇲", ar: "جامايكا", en: "Jamaica" }
+  ];
+
+  function detectCountry(l) {
+    const hay = (String((l && l.code) || "") + " " + String((l && l.name) || "") + " " + String((l && l.country) || "")).toLowerCase();
+    for (let i = 0; i < COUNTRY_FLAGS.length; i++) {
+      const entry = COUNTRY_FLAGS[i];
+      if (entry.keys.some(k => hay.includes(k))) return entry;
+    }
+    return null;
+  }
 
   function classifyLeague(l) {
     const code = String((l && l.code) || "");
     const name = String((l && l.name) || "").toLowerCase();
-    if (code === "WC" || name.includes("world cup")) return "wc";
-    if (code.startsWith("SF-")) {
-      if (/(basketball|volleyball|handball|motorsport|tennis|athletics|multi-sport|multi sport)/i.test(code + " " + name)) return "other";
-      return "para";
-    }
-    if (code === "hlpara" || name.includes("para") || name.includes("blind") || name.includes("amputee") || name.includes("cp football")) return "para";
-    if (["hl12698","hl758174","hl775194","hl630524","hl960712","hl598186","hlnatU23","hlnatU20","hlnatU17"].includes(code) || /\bu(17|19|20|21|23)\b|youth/.test(name)) return "youth";
-    if (["hl38228","hl121626","hl55248","hl70566","hl119073","hl216938","hl595633","hlnatW"].includes(code) || /women|feminine|femenina|frauen|wsl|nwsl/.test(name)) return "women";
+    const hay = (code + " " + name).toLowerCase();
+    if (code === "WC" || code === "EC" || /world cup|world-cup|eurobasket|fiba.*cup|nations championship|caf champions|caf confederation/.test(hay)) return "wc";
+    if (/para|blind|amputee|cp-football|cp football|deaf|short-stature|powerchair|ibsa|waff|fipfa|ifcpf|hlpara/.test(hay)) return "para";
+    if (/(basketball|volleyball|handball|hockey|rugby|motorsport|formula-1|tennis|athletics|multi-sport|multi sport)/i.test(hay)) return "other";
+    if (["hl12698","hl758174","hl775194","hl630524","hl960712","hl598186","hlnatU23","hlnatU20","hlnatU17"].includes(code) || /u(17|19|20|21|23)|youth|junior/.test(hay)) return "youth";
+    if (["hl38228","hl121626","hl55248","hl70566","hl119073","hl216938","hl595633","hlnatW"].includes(code) || /women|feminine|femenina|frauen|wsl|nwsl/.test(hay)) return "women";
     return "men";
   }
 
@@ -924,9 +1012,71 @@ let mode = "static", ST = null, TEAMS = [], META = null, TOKEN = null, USER = nu
     }
   }
 
+  function ensureHubStyles() {
+    if (document.getElementById("smmCatDrillStyle")) return;
+    const st = document.createElement("style");
+    st.id = "smmCatDrillStyle";
+    st.textContent = `
+.smm-hub { display: grid; gap: 16px; padding: 6px 0 18px; }
+.smm-hub-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.smm-hub-title { margin: 0; font-size: 1.22rem; font-weight: 800; }
+.smm-hub-back {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 9px 15px; border-radius: 12px; cursor: pointer;
+  border: 1px solid var(--line, rgba(255,255,255,0.18));
+  background: var(--deep, #0b1220); color: inherit;
+  font-size: 0.92rem; font-weight: 700;
+}
+.smm-hub-back:hover { border-color: var(--green, #22c55e); }
+.smm-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(158px, 1fr));
+  gap: 12px;
+}
+.smm-cat-card, .smm-lg-card {
+  position: relative; overflow: hidden;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 8px; min-height: 152px; padding: 14px 10px;
+  border-radius: 16px; text-align: center; cursor: pointer; color: inherit;
+  border: 1px solid var(--line, rgba(255,255,255,0.16));
+  background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+  transition: transform 0.16s ease, border-color 0.16s ease;
+}
+.smm-cat-card:hover, .smm-lg-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--green, #22c55e);
+}
+.smm-cat-thumb {
+  width: 74px; height: 74px; border-radius: 14px; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+}
+.smm-cat-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.smm-lg-thumb {
+  width: 68px; height: 68px; border-radius: 14px; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.14);
+  padding: 4px;
+}
+.smm-lg-thumb img { width: 100%; height: 100%; object-fit: contain; border-radius: 10px; display: block; }
+.smm-lg-thumb img.is-flag { object-fit: cover; }
+.smm-cat-name, .smm-lg-name {
+  font-size: 0.94rem; font-weight: 800; line-height: 1.32;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.smm-cat-cnt, .smm-lg-meta {
+  font-size: 0.78rem; opacity: 0.82; font-weight: 600;
+}
+`;
+    document.head.appendChild(st);
+  }
+
   function renderLeaguesHub(activeCat) {
     const view = document.getElementById("view");
     if (!view) return;
+    ensureHubStyles();
     const all = (Array.isArray(window.LEAGUES) && window.LEAGUES.length) ? window.LEAGUES : (Array.isArray(LEAGUES) ? LEAGUES : []);
     const isAr = (document.documentElement.lang || "ar").startsWith("ar");
     const grouped = { men: [], women: [], para: [], youth: [], wc: [], other: [] };
@@ -934,45 +1084,82 @@ let mode = "static", ST = null, TEAMS = [], META = null, TOKEN = null, USER = nu
       const k = classifyLeague(l);
       if (grouped[k]) grouped[k].push(l);
     });
-    const safeCat = ALLOWED_CATS.has(activeCat) ? activeCat : null;
-    const chosenCat = safeCat || classifyLeague(all.find(x => x.code === window.LEAGUE)) || "men";
+
+    const chosenCat = ALLOWED_CATS.has(activeCat) ? activeCat : null;
+
+    if (!chosenCat) {
+      const titleText = escSafe(isAr ? "الأقسام والفروع الرياضية" : "Sports Categories & Leagues");
+      const catsHtml = CATS.map(c => {
+        const label = escSafe(isAr ? c.ar : c.en);
+        const cnt = (grouped[c.key] || []).length;
+        return '<button type="button" class="smm-cat-card" data-cat="' + c.key + '">' +
+          '<div class="smm-cat-thumb"><img src="' + escSafe(c.img) + '" alt="' + label + '" loading="lazy" decoding="async" onerror="this.style.display=\'none\';this.parentNode.textContent=\'' + c.ico + '\'"></div>' +
+          '<span class="smm-cat-name">' + label + '</span>' +
+          '<span class="smm-cat-cnt">' + cnt + ' ' + escSafe(isAr ? "بطولة / دوري" : "competitions") + '</span>' +
+          '</button>';
+      }).join("");
+
+      view.innerHTML = '<section class="smm-hub"><div class="smm-hub-head"><h2 class="smm-hub-title">' + titleText + '</h2></div><div class="smm-hub-grid">' + catsHtml + '</div></section>';
+      view.querySelectorAll(".smm-cat-card").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const k = btn.dataset.cat;
+          if (ALLOWED_CATS.has(k)) renderLeaguesHub(k);
+        });
+      });
+      return;
+    }
+
+    const catObj = CATS.find(c => c.key === chosenCat) || CATS[0];
     const items = grouped[chosenCat] || [];
-    const titleText = escSafe(isAr ? "مراكز الدوريات والبطولات" : "Leagues & Competitions Hub");
+    const catLabel = escSafe(isAr ? catObj.ar : catObj.en);
+    const backLabel = escSafe(isAr ? "← العودة للأقسام الستة" : "← Back to 6 Categories");
 
-    const catsHtml = CATS.map(c => {
-      const label = escSafe(isAr ? c.ar : c.en);
-      const cnt = (grouped[c.key] || []).length;
-      const act = c.key === chosenCat ? " active" : "";
-      const imgHtml = c.img ? '<img class="smm-cat-bg" src="' + escSafe(c.img) + '" alt="" loading="lazy" decoding="async" onerror="this.remove()">' : '';
-      return '<button type="button" class="smm-cat-card' + act + '" data-cat="' + c.key + '">' +
-        imgHtml +
-        '<span class="smm-cat-ico">' + c.ico + '</span>' +
-        '<span class="smm-cat-name">' + label + '</span>' +
-        '<span class="smm-cat-cnt">' + cnt + ' ' + escSafe(isAr ? "بطولة" : "leagues") + '</span>' +
-      '</button>';
-    }).join("");
-
-    const listHtml = items.length ? items.map(l => {
+    const cardsHtml = items.length ? items.map(l => {
       const rawCode = validCode(l && l.code) ? l.code : "";
       if (!rawCode) return "";
       const disp = escSafe((typeof lname === "function") ? lname(l) : (l.name || rawCode));
-      const cur = (rawCode === window.LEAGUE) ? " active" : "";
-      const mCnt = (typeof l.matches === "number" && Number.isFinite(l.matches)) ? (Math.max(0, Math.floor(l.matches)) + " " + escSafe(isAr ? "مباراة" : "m")) : "";
-      return '<button type="button" class="smm-lg-btn' + cur + '" data-code="' + rawCode + '">' +
-        '<span>' + disp + '</span>' +
-        '<span class="smm-lg-meta">' + mCnt + '</span>' +
-      '</button>';
+      const country = detectCountry(l);
+      const officialLogo = (l.logo || l.emblem || l.icon || "").trim();
+      const customLocalWebp = "icons/leagues/items/" + encodeURIComponent(rawCode) + ".webp";
+      const customLocalPng = "icons/leagues/items/" + encodeURIComponent(rawCode) + ".png";
+      const flagUrl = country ? ("https://flagcdn.com/w160/" + country.cc + ".png") : "";
+      const fallbackImg = catObj.img;
+      const primarySrc = officialLogo || customLocalWebp;
+      const mCnt = (typeof l.matches === "number" && Number.isFinite(l.matches)) ? (Math.max(0, Math.floor(l.matches)) + " " + escSafe(isAr ? "مباراة" : "matches")) : "";
+      const subMeta = [country ? (country.flag + " " + escSafe(isAr ? country.ar : country.en)) : "", mCnt].filter(Boolean).join(" • ");
+
+      return '<button type="button" class="smm-lg-card" data-code="' + escSafe(rawCode) + '">' +
+        '<div class="smm-lg-thumb"><img src="' + escSafe(primarySrc) + '" data-png="' + escSafe(customLocalPng) + '" data-flag="' + escSafe(flagUrl) + '" data-catimg="' + escSafe(fallbackImg) + '" data-step="0" alt="' + disp + '" loading="lazy" decoding="async"></div>' +
+        '<span class="smm-lg-name">' + disp + '</span>' +
+        (subMeta ? '<span class="smm-lg-meta">' + subMeta + '</span>' : '') +
+        '</button>';
     }).join("") : ('<p class="empty">' + escSafe(isAr ? "لا توجد بطولات حالياً في هذا القسم." : "No competitions in this category.") + '</p>');
 
-    view.innerHTML = '<section class="smm-hub"><h2 class="smm-hub-title">' + titleText + '</h2><div class="smm-hub-grid">' + catsHtml + '</div><div class="smm-lg-list">' + listHtml + '</div></section>';
+    view.innerHTML = '<section class="smm-hub"><div class="smm-hub-head"><button type="button" class="smm-hub-back" id="smmHubBackBtn">' + backLabel + '</button><h2 class="smm-hub-title">' + catObj.ico + ' ' + catLabel + ' (' + items.length + ')</h2></div><div class="smm-hub-grid">' + cardsHtml + '</div></section>';
 
-    view.querySelectorAll(".smm-cat-card").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const k = btn.dataset.cat;
-        if (ALLOWED_CATS.has(k)) renderLeaguesHub(k);
+    view.querySelectorAll(".smm-lg-thumb img").forEach(img => {
+      img.addEventListener("error", function onImgErr() {
+        const step = Number(this.dataset.step || "0");
+        if (step === 0 && this.dataset.png) {
+          this.dataset.step = "1";
+          this.src = this.dataset.png;
+        } else if (step <= 1 && this.dataset.flag) {
+          this.dataset.step = "2";
+          this.classList.add("is-flag");
+          this.src = this.dataset.flag;
+        } else if (step <= 2 && this.dataset.catimg) {
+          this.dataset.step = "3";
+          this.src = this.dataset.catimg;
+        } else {
+          this.removeEventListener("error", onImgErr);
+        }
       });
     });
-    view.querySelectorAll(".smm-lg-btn").forEach(btn => {
+
+    const backBtn = document.getElementById("smmHubBackBtn");
+    if (backBtn) backBtn.addEventListener("click", () => renderLeaguesHub(null));
+
+    view.querySelectorAll(".smm-lg-card").forEach(btn => {
       btn.addEventListener("click", () => selectLeagueCode(btn.dataset.code));
     });
   }
@@ -984,13 +1171,8 @@ let mode = "static", ST = null, TEAMS = [], META = null, TOKEN = null, USER = nu
     if (wcBtn && !wcBtn.dataset.bound) {
       wcBtn.dataset.bound = "1";
       wcBtn.addEventListener("click", () => {
-        const all = (Array.isArray(window.LEAGUES) && window.LEAGUES.length) ? window.LEAGUES : (Array.isArray(LEAGUES) ? LEAGUES : []);
-        if (all.some(l => l.code === "WC")) {
-          selectLeagueCode("WC");
-        } else {
-          location.hash = "#/leagues";
-          renderLeaguesHub("wc");
-        }
+        location.hash = "#/leagues";
+        renderLeaguesHub("wc");
       });
     }
   }
@@ -1001,7 +1183,6 @@ let mode = "static", ST = null, TEAMS = [], META = null, TOKEN = null, USER = nu
     hookHub();
   }
 })();
-
 
 /* SiiMatchMind Sports Hierarchy Renderer */
 function renderSportsHub(container, stateObj) {

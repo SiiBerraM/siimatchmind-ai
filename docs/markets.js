@@ -125,3 +125,40 @@
   window.addEventListener("load", lockTicker);
   setInterval(lockTicker, 150);
 })();
+
+// === SMM_TICKER_DIR_LOCK_JS_V3 ===
+(function(){
+  function isArabicText(str){
+    return /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/.test(str || "");
+  }
+  function applyTickerRule(){
+    var sel = ".smm-ticker, #smmTickerBar, .ticker-bar, [data-ticker], .smm-promo-ticker, .promo-ticker, .smm-ticker-track, .ticker-track, .smm-marquee, .marquee-track, marquee";
+    var els = document.querySelectorAll(sel);
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      el.removeAttribute("hidden");
+      el.style.setProperty("display", el.tagName === "MARQUEE" ? "block" : "flex", "important");
+      el.style.setProperty("visibility", "visible", "important");
+      el.style.setProperty("opacity", "1", "important");
+      var raw = (el.innerText || el.textContent || "").trim();
+      var arabic = isArabicText(raw) || (!raw && document.documentElement.lang && document.documentElement.lang.toLowerCase().indexOf("ar") === 0);
+      if (arabic) {
+        el.setAttribute("data-smm-ticker-dir", "ar-ltr");
+        el.setAttribute("dir", "ltr");
+        el.style.setProperty("direction", "ltr", "important");
+        if (el.tagName === "MARQUEE") el.setAttribute("direction", "right");
+      } else {
+        el.setAttribute("data-smm-ticker-dir", "other-rtl");
+        el.setAttribute("dir", "rtl");
+        el.style.setProperty("direction", "rtl", "important");
+        if (el.tagName === "MARQUEE") el.setAttribute("direction", "left");
+      }
+      if (el.style.animationPlayState === "paused") el.style.animationPlayState = "running";
+      if (el.tagName === "MARQUEE" && typeof el.start === "function") { try { el.start(); } catch(e){} }
+    }
+  }
+  applyTickerRule();
+  document.addEventListener("DOMContentLoaded", applyTickerRule);
+  window.addEventListener("load", applyTickerRule);
+  setInterval(applyTickerRule, 120);
+})();

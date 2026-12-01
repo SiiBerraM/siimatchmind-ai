@@ -203,6 +203,25 @@ img, .flag, .team-flag, .league-flag, [class*="flag"], [data-flag] {
   pointer-events: auto !important;
 }
 </style>
+<style id="SMM_TICKER_DIR_LOCK_V3">
+.smm-ticker, #smmTickerBar, .ticker-bar, [data-ticker], .smm-promo-ticker, .promo-ticker,
+.smm-ticker-track, .ticker-track, .smm-marquee, .marquee-track, marquee {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  max-height: none !important;
+  height: auto !important;
+  pointer-events: auto !important;
+}
+[data-smm-ticker-dir="ar-ltr"], [data-smm-ticker-dir="ar-ltr"] * {
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
+}
+[data-smm-ticker-dir="other-rtl"], [data-smm-ticker-dir="other-rtl"] * {
+  direction: rtl !important;
+  unicode-bidi: isolate !important;
+}
+</style>
 </head>
 <body>
   <h1 style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">SiiMatchMind® — تحليل كرة القدم والذكاء الاصطناعي | Football Analytics & AI</h1>

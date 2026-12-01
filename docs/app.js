@@ -1007,18 +1007,20 @@ let mode = "static", ST = null, TEAMS = [], META = null, TOKEN = null, USER = nu
 function renderSportsHub(container, stateObj) {
   if (!container) return;
   let curLang = "ar";
-  try { if (typeof lang === "string" && curLang) curLang = lang; } catch (e) {}
+  try { if (typeof lang === "string" && lang) curLang = lang; } catch (e) {}
   if (!curLang) {
     try { curLang = localStorage.getItem("smm.lang") || document.documentElement.lang || "ar"; } catch (e) { curLang = "ar"; }
   }
   const isAr = curLang === "ar";
-  const st = stateObj || { sport: "", section: "", country: "" };
+  const st = stateObj || { sport: "", section: "", country: "", category: "all" };
+  const allLeagues = (typeof LEAGUES !== "undefined" && Array.isArray(LEAGUES)) ? LEAGUES : [];
 
   const otherSports = [
-    { id: "basketball", icon: "🏀", name: isAr ? "كرة السلة (باسكي)" : "Basketball", sub: isAr ? "ملف مستقل وأيقونة خاصة لكرة السلة" : "Dedicated basketball sport file & icon" },
-    { id: "volleyball", icon: "🏐", name: isAr ? "الكرة الطائرة" : "Volleyball", sub: isAr ? "ملف مستقل وأيقونة خاصة بالكرة الطائرة" : "Dedicated volleyball sport file & icon" },
-    { id: "handball", icon: "🤾", name: isAr ? "كرة اليد" : "Handball", sub: isAr ? "ملف مستقل وأيقونة خاصة لكرة اليد" : "Dedicated handball sport file & icon" },
-    { id: "futsal", icon: " futsal".trim() ? "🏟️" : "🏟️", name: isAr ? "كرة الصالات" : "Futsal", sub: isAr ? "ملف مستقل وأيقونة خاصة بكرة الصالات" : "Dedicated futsal sport file & icon" }
+    { id: "basketball", icon: "🏀", name: isAr ? "كرة السلة" : "Basketball", sub: isAr ? "ملف وأيقونة مستقلة لكرة السلة" : "Dedicated basketball file & icon" },
+    { id: "volleyball", icon: "🏐", name: isAr ? "الكرة الطائرة" : "Volleyball", sub: isAr ? "ملف وأيقونة مستقلة للكرة الطائرة" : "Dedicated volleyball file & icon" },
+    { id: "handball", icon: "🤾", name: isAr ? "كرة اليد" : "Handball", sub: isAr ? "ملف وأيقونة مستقلة لكرة اليد" : "Dedicated handball file & icon" },
+    { id: "tennis", icon: "🎾", name: isAr ? "التنس" : "Tennis", sub: isAr ? "ملف وأيقونة مستقلة للتنس" : "Dedicated tennis file & icon" },
+    { id: "hockey", icon: "🏒", name: isAr ? "الهوكي" : "Hockey", sub: isAr ? "ملف وأيقونة مستقلة للهوكي" : "Dedicated hockey file & icon" }
   ];
 
   const countryBuckets = [
@@ -1030,15 +1032,15 @@ function renderSportsHub(container, stateObj) {
     { key: "morocco", flag: "🇲🇦", label: isAr ? "المغرب" : "Morocco", matchers: ["mar", "botola", "morocco"] },
     { key: "saudi", flag: "🇸🇦", label: isAr ? "السعودية" : "Saudi Arabia", matchers: ["sau", "saudi", "roshn"] },
     { key: "egypt", flag: "🇪🇬", label: isAr ? "مصر" : "Egypt", matchers: ["egy", "egypt"] },
-    { key: "world_other", flag: "🌐", label: isAr ? "دول أخرى ومنتخبات" : "Other Countries & National", matchers: [] }
+    { key: "other", flag: "🌐", label: isAr ? "باقي الدول والمنتخبات" : "Other Countries & National", matchers: [] }
   ];
 
   const chips = [
-    { label: isAr ? "رياضات" : "Sports", s: { sport: "", section: "", country: "" }, active: !st.sport },
-    ...(st.sport === "football" ? [{ label: isAr ? "⚽ كرة القدم" : "⚽ Football", s: { sport: "football", section: "", country: "" }, active: st.sport === "football" && !st.section }] : []),
+    { label: isAr ? "رياضات" : "Sports", s: { sport: "", section: "", country: "", category: "all" }, active: !st.sport },
+    ...(st.sport === "football" ? [{ label: isAr ? "⚽ كرة القدم (رجال • نساء)" : "⚽ Football (Men • Women)", s: { sport: "football", section: "", country: "", category: "all" }, active: st.sport === "football" && !st.section }] : []),
     ...(st.sport === "football" && st.section ? [{
       label: st.section === "worldcup" ? (isAr ? "🏆 بطولة العالم" : "🏆 World Cup") : (isAr ? "🌍 الدوريات العالمية" : "🌍 World Leagues"),
-      s: { sport: "football", section: st.section, country: "" },
+      s: { sport: "football", section: st.section, country: "", category: "all" },
       active: !!st.section && !st.country
     }] : []),
     ...(st.country ? [{ label: "🏳️ " + st.country, s: st, active: true }] : [])
@@ -1050,18 +1052,18 @@ function renderSportsHub(container, stateObj) {
 
   if (!st.sport) {
     bodyHtml += `<div class="smm-folder-grid">
-      <button type="button" class="smm-folder-card" data-nav='{"sport":"football","section":"","country":""}'>
+      <button type="button" class="smm-folder-card" data-nav='{"sport":"football","section":"","country":"","category":"all"}'>
         <div class="smm-folder-top">
           <span class="smm-folder-icon">⚽</span>
-          <span class="smm-gender-badges" title="${esc(isAr ? "رجال ونساء" : "Men & Women")}">👨 👩</span>
+          <span class="smm-gender-badges">${isAr ? "👨 الرجال • 👩 النساء" : "👨 Men • 👩 Women"}</span>
         </div>
         <div>
-          <div class="smm-folder-title">${esc(isAr ? "ملف كرة القدم" : "Football Folder")}</div>
-          <div class="smm-folder-sub">${esc(isAr ? "بطولة العالم • الدوريات العالمية • رجال ونساء" : "World Cup • Global Leagues • Men & Women")}</div>
+          <div class="smm-folder-title">${esc(isAr ? "كرة القدم" : "Football")}</div>
+          <div class="smm-folder-sub">${esc(isAr ? "بطولة العالم • الدوريات العالمية • رجال ونساء" : "World Cup • World Leagues • Men & Women")}</div>
         </div>
       </button>` +
       otherSports.map(sp => `
-      <button type="button" class="smm-folder-card" data-nav='${esc(JSON.stringify({ sport: sp.id, section: "", country: "" }))}'>
+      <button type="button" class="smm-folder-card" data-nav='${esc(JSON.stringify({ sport: sp.id, section: "", country: "", category: "all" }))}'>
         <div class="smm-folder-top">
           <span class="smm-folder-icon">${sp.icon}</span>
         </div>
@@ -1073,45 +1075,45 @@ function renderSportsHub(container, stateObj) {
     `</div>`;
   } else if (st.sport === "football" && !st.section) {
     bodyHtml += `<div class="smm-folder-grid">
-      <button type="button" class="smm-folder-card" data-nav='{"sport":"football","section":"worldcup","country":""}'>
+      <button type="button" class="smm-folder-card" data-nav='{"sport":"football","section":"worldcup","country":"","category":"all"}'>
         <div class="smm-folder-top">
           <span class="smm-folder-icon">🏆</span>
-          <span class="smm-gender-badges">👨 👩</span>
+          <span class="smm-gender-badges">${isAr ? "👨 الرجال • 👩 النساء" : "👨 Men • 👩 Women"}</span>
         </div>
         <div>
           <div class="smm-folder-title">${esc(isAr ? "بطولة العالم" : "World Cup")}</div>
-          <div class="smm-folder-sub">${esc(isAr ? "ملف مستقل لبطولات العالم والمنتخبات" : "Dedicated file for World Cup & national teams")}</div>
+          <div class="smm-folder-sub">${esc(isAr ? "ملف وأيقونة مستقلة لبطولات العالم والمنتخبات" : "Dedicated World Cup & national file")}</div>
         </div>
       </button>
-      <button type="button" class="smm-folder-card" data-nav='{"sport":"football","section":"world_leagues","country":""}'>
+      <button type="button" class="smm-folder-card" data-nav='{"sport":"football","section":"world_leagues","country":"","category":"all"}'>
         <div class="smm-folder-top">
           <span class="smm-folder-icon">🌍</span>
-          <span class="smm-gender-badges">👨 👩</span>
+          <span class="smm-gender-badges">${isAr ? "👨 الرجال • 👩 النساء" : "👨 Men • 👩 Women"}</span>
         </div>
         <div>
           <div class="smm-folder-title">${esc(isAr ? "الدوريات العالمية" : "World Leagues")}</div>
-          <div class="smm-folder-sub">${esc(isAr ? "ملف كل دولة لوحدها لاختيار الدوري الخاص بها" : "Individual country folders & leagues")}</div>
+          <div class="smm-folder-sub">${esc(isAr ? "كل دولة في ملف وأيقونة مستقلة لاختيار دوريها" : "Each country in its own folder & icon")}</div>
         </div>
       </button>
     </div>`;
   } else if (st.sport === "football" && st.section === "worldcup") {
-    const wcLeagues = (LEAGUES || []).filter(l => /world|cup|nat|wc/i.test(String(l.code || "") + " " + String(l.name || "") + " " + lname(l)));
-    const listToShow = wcLeagues.length ? wcLeagues : (LEAGUES || []);
+    const wcList = allLeagues.filter(l => /world|cup|nat|wc|waff|ibsa|fipfa|ifcpf/i.test(String(l.code || "") + " " + String(l.name || "") + " " + lname(l)));
+    const items = wcList.length ? wcList : allLeagues;
     bodyHtml += `<div class="card" style="padding:12px">
-      <div style="font-weight:700;margin-bottom:8px">${esc(isAr ? "🏆 ملف بطولة العالم (رجال • نساء • منتخبات)" : "🏆 World Cup File (Men • Women • National)")}</div>
+      <div style="font-weight:700;margin-bottom:8px">${esc(isAr ? "🏆 بطولة العالم — الرجال والنساء والمنتخبات" : "🏆 World Cup — Men, Women & National")}</div>
       <div class="smm-folder-grid">` +
-      listToShow.map(l => `<button type="button" class="smm-folder-card" data-pick-league="${esc(l.code)}">
-        <div class="smm-folder-top"><span class="smm-folder-icon">🏅</span><span class="smm-gender-badges">👨 👩</span></div>
+      items.map(l => `<button type="button" class="smm-folder-card" data-pick-league="${esc(l.code)}">
+        <div class="smm-folder-top"><span class="smm-folder-icon">🏅</span><span class="smm-gender-badges">${isAr ? "👨 👩" : "M/W"}</span></div>
         <div class="smm-folder-title">${esc(lname(l))}</div>
       </button>`).join("") +
       `</div></div>`;
   } else if (st.sport === "football" && st.section === "world_leagues" && !st.country) {
     bodyHtml += `<div class="smm-folder-grid">` +
-      countryBuckets.map(cb => `<button type="button" class="smm-folder-card" data-nav='${esc(JSON.stringify({ sport: "football", section: "world_leagues", country: cb.label }))}'>
-        <div class="smm-folder-top"><span class="smm-folder-icon">${cb.flag}</span><span class="smm-gender-badges">👨 👩</span></div>
+      countryBuckets.map(cb => `<button type="button" class="smm-folder-card" data-nav='${esc(JSON.stringify({ sport: "football", section: "world_leagues", country: cb.label, category: "all" }))}'>
+        <div class="smm-folder-top"><span class="smm-folder-icon">${cb.flag}</span><span class="smm-gender-badges">${isAr ? "👨 👩" : "M/W"}</span></div>
         <div>
           <div class="smm-folder-title">${esc(cb.label)}</div>
-          <div class="smm-folder-sub">${esc(isAr ? "فتح ملف الدولة وعرض دوريها" : "Open country folder & league")}</div>
+          <div class="smm-folder-sub">${esc(isAr ? "فتح ملف الدولة لعرض الدوري الخاص بها" : "Open country folder & league")}</div>
         </div>
       </button>`).join("") +
     `</div>`;
@@ -1119,26 +1121,28 @@ function renderSportsHub(container, stateObj) {
     const bucket = countryBuckets.find(b => b.label === st.country);
     let matched = [];
     if (bucket && bucket.matchers.length) {
-      matched = (LEAGUES || []).filter(l => {
+      matched = allLeagues.filter(l => {
         const hay = (String(l.code || "") + " " + String(l.name || "") + " " + lname(l)).toLowerCase();
         return bucket.matchers.some(m => hay.indexOf(m) !== -1);
       });
     }
-    if (!matched.length) matched = LEAGUES || [];
+    if (!matched.length) matched = allLeagues;
     bodyHtml += `<div class="card" style="padding:12px">
-      <div style="font-weight:700;margin-bottom:8px">${esc((isAr ? "الدوري الخاص بدولة: " : "League for: ") + st.country)}</div>
+      <div style="font-weight:700;margin-bottom:8px">${esc((isAr ? "الدوري الخاص بدولة: " : "League for: ") + st.country + (isAr ? " (الرجال • النساء • الفرق)" : " (Men • Women • Teams)"))}</div>
       <div class="smm-folder-grid">` +
       matched.map(l => `<button type="button" class="smm-folder-card" data-pick-league="${esc(l.code)}">
-        <div class="smm-folder-top"><span class="smm-folder-icon">⚽</span><span class="smm-gender-badges">👨 👩</span></div>
+        <div class="smm-folder-top"><span class="smm-folder-icon">⚽</span><span class="smm-gender-badges">${isAr ? "👨 👩" : "M/W"}</span></div>
         <div class="smm-folder-title">${esc(lname(l))}</div>
       </button>`).join("") +
       `</div></div>`;
   } else {
     const spObj = otherSports.find(x => x.id === st.sport) || { icon: "🏅", name: st.sport };
+    const sportLeagues = allLeagues.filter(l => String(l.code || "").toLowerCase().indexOf(st.sport) !== -1);
     bodyHtml += `<div class="card" style="padding:14px">
       <div style="font-size:18px;font-weight:700;margin-bottom:6px">${spObj.icon} ${esc(spObj.name)}</div>
-      <p class="note" style="margin:0">${esc(isAr ? "قسم رياضي مستقل بأيقونته الخاصة دون تداخل مع كرة القدم أو بيانات الاستيراد." : "Dedicated sport section with its own icon, separate from football and data imports.")}</p>
-    </div>`;
+      <p class="note" style="margin-bottom:10px">${esc(isAr ? "ملف رياضي مستقل بأيقونته الخاصة دون المساس بكرة القدم أو بيانات Sii-Football." : "Dedicated sport file with its own icon, separate from football and Sii-Football data.")}</p>` +
+      (sportLeagues.length ? `<div class="smm-folder-grid">` + sportLeagues.map(l => `<button type="button" class="smm-folder-card" data-pick-league="${esc(l.code)}"><div class="smm-folder-top"><span class="smm-folder-icon">${spObj.icon}</span></div><div class="smm-folder-title">${esc(lname(l))}</div></button>`).join("") + `</div>` : "") +
+    `</div>`;
   }
 
   container.innerHTML = `<div class="smm-hub-wrap">${bodyHtml}</div>`;
@@ -1158,7 +1162,7 @@ function renderSportsHub(container, stateObj) {
       try { localStorage.setItem("smm.league", code); } catch (e) {}
       const ls = document.getElementById("leagueSel");
       if (ls) ls.value = code;
-      await paintBanner();
+      if (typeof paintBanner === "function") await paintBanner();
       location.hash = "#/standings";
     };
   });

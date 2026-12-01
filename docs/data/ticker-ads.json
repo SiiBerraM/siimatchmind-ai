@@ -1,7 +1,8 @@
 {
   "enabled": true,
   "position": "top",
-  "speedSeconds": 22,
+  "langDir": "auto",
+  "speedSeconds": 24,
   "lightMode": "glow",
   "lightColor": "#facc15",
   "bgColor": "#0b1326",
@@ -9,13 +10,12 @@
   "bgFit": "cover",
   "bgOpacity": 0.35,
   "videoUrl": "",
+  "team1Logo": "icons/logo.jpg",
+  "team2Logo": "logos/nadi-al-raab.webp",
   "items": [
     {
-      "badge": "⚡ القمة",
-      "text": "AC Ifriquia 04 (السيد كاريمي) ضد نادي الرعب (السيد ناصر) • الثلاثاء، 1 ديسمبر • 16:30 • الجولة 2 • لعبوا بلا تهراس 😉😎 • برعاية مقهى☕  ناصر 🫖",
-      "logo": "logos/nadi-al-raab.webp",
-      "actionLabel": "التحليل",
-      "actionTab": "analysis"
+      "badge": "القمة",
+      "text": "AC Ifriquia 04 (السيد كاريمي) ضد نادي الرعب (السيد ناصر) • الثلاثاء، 1 ديسمبر • 16:30 • الجولة 2 • لعبوا بلا تهراس 😉😎 • برعاية مقهى☕  ناصر 🫖"
     }
   ]
 }

@@ -6,7 +6,8 @@
   var DEFAULT_CONFIG = {
     enabled: true,
     position: "top",
-    speedSeconds: 22,
+    langDir: "auto",
+    speedSeconds: 24,
     lightMode: "glow",
     lightColor: "#facc15",
     bgColor: "#0b1326",
@@ -14,13 +15,12 @@
     bgFit: "cover",
     bgOpacity: 0.35,
     videoUrl: "",
+    team1Logo: "icons/logo.jpg",
+    team2Logo: "logos/nadi-al-raab.webp",
     items: [
       {
-        badge: "⚡ القمة",
-        text: "AC Ifriquia 04 (السيد كاريمي) ضد نادي الرعب (السيد ناصر) • الثلاثاء، 1 ديسمبر • 16:30 • الجولة 2 • لعبوا بلا تهراس 😉😎 • برعاية مقهى☕  ناصر 🫖",
-        logo: "logos/nadi-al-raab.webp",
-        actionLabel: "التحليل",
-        actionTab: "analysis"
+        badge: "القمة",
+        text: "AC Ifriquia 04 (السيد كاريمي) ضد نادي الرعب (السيد ناصر) • الثلاثاء، 1 ديسمبر • 16:30 • الجولة 2 • لعبوا بلا تهراس 😉😎 • برعاية مقهى☕  ناصر 🫖"
       }
     ]
   };
@@ -57,6 +57,12 @@
     return allowed.indexOf(mode) !== -1 ? mode : "glow";
   }
 
+  function detectDirection(langDir, text) {
+    if (langDir === "rtl" || langDir === "ltr") return langDir;
+    var sample = String(text || "");
+    return /[\u0600-\u06FF]/.test(sample) ? "rtl" : "ltr";
+  }
+
   function hexToRgba(hex, alpha) {
     var clean = safeHexColor(hex, "#facc15").replace("#", "");
     if (clean.length === 3) {
@@ -80,11 +86,11 @@
     "  --smm-bg-fit:cover;",
     "  --smm-bg-op:0.35;",
     "  position:relative;display:none;align-items:center;gap:8px;",
-    "  height:46px;padding:0 10px;width:100%;box-sizing:border-box;",
+    "  height:48px;padding:0 10px;width:100%;box-sizing:border-box;",
     "  background-color:var(--smm-bg);",
     "  background-image:linear-gradient(90deg,rgba(8,14,28,0.88),var(--smm-light-soft) 50%,rgba(8,14,28,0.88));",
     "  border-bottom:1px solid var(--smm-light-soft);",
-    "  backdrop-filter:blur(10px);overflow:hidden;direction:rtl;",
+    "  backdrop-filter:blur(10px);overflow:hidden;",
     "  font-family:inherit;color:#f8fafc;transition:box-shadow .25s ease,border-color .25s ease;",
     "}",
     ".smm-ticker-wrap::before{",
@@ -106,34 +112,40 @@
     ".smm-ticker-wrap.pos-top{position:sticky;top:0;left:0;right:0;z-index:990;}",
     ".smm-ticker-wrap.pos-after-header{position:relative;z-index:980;}",
     ".smm-ticker-wrap.pos-bottom{position:fixed;bottom:0;left:0;right:0;z-index:995;border-bottom:0;border-top:1px solid var(--smm-light-soft);}",
-    ".smm-ticker-badge{",
-    "  position:relative;z-index:2;flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;",
-    "  padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800;",
-    "  background:var(--smm-light);color:#0f172a;white-space:nowrap;",
-    "  box-shadow:0 0 12px var(--smm-light-soft);",
+    ".smm-team-crest{",
+    "  position:relative;z-index:2;flex:0 0 auto;",
+    "  width:34px;height:34px;border-radius:50%;object-fit:cover;",
+    "  border:2px solid var(--smm-light);background:#0f172a;",
+    "  box-shadow:0 0 10px var(--smm-light-soft);",
     "}",
     ".smm-ticker-viewport{",
     "  position:relative;z-index:2;flex:1 1 auto;height:100%;overflow:hidden;",
     "  display:flex;align-items:center;",
-    "  mask-image:linear-gradient(90deg,transparent 0%,#000 4%,#000 96%,transparent 100%);",
-    "  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 4%,#000 96%,transparent 100%);",
     "}",
     ".smm-ticker-track{",
-    "  display:inline-flex;align-items:center;gap:32px;white-space:nowrap;",
-    "  will-change:transform;animation:smmTickerScroll 22s linear infinite;",
+    "  display:inline-flex;align-items:center;gap:28px;white-space:nowrap;",
+    "  will-change:transform;",
+    "}",
+    ".smm-ticker-wrap.dir-rtl .smm-ticker-track{",
+    "  direction:rtl;animation:smmScrollRtl 24s linear infinite;",
+    "}",
+    ".smm-ticker-wrap.dir-ltr .smm-ticker-track{",
+    "  direction:ltr;animation:smmScrollLtr 24s linear infinite;",
     "}",
     ".smm-ticker-wrap:hover .smm-ticker-track{animation-play-state:paused;}",
-    ".smm-ticker-seg{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;}",
-    ".smm-ticker-seg img{",
-    "  width:24px;height:24px;border-radius:50%;object-fit:cover;",
-    "  border:1px solid var(--smm-light);background:#0f172a;flex:0 0 auto;",
+    ".smm-ticker-seg{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:800;}",
+    ".smm-ticker-gold{color:#ffffff;text-shadow:0 1px 8px rgba(0,0,0,0.65);}",
+    ".smm-ticker-ctrl-btn{",
+    "  position:relative;z-index:2;flex:0 0 auto;width:32px;height:32px;border-radius:50%;",
+    "  border:1px solid var(--smm-light);background:rgba(15,23,42,0.82);color:#fde047;",
+    "  font-size:14px;cursor:pointer;display:grid;place-items:center;",
     "}",
-    ".smm-ticker-gold{color:#ffffff;text-shadow:0 1px 8px rgba(0,0,0,0.65);font-weight:800;}",
-    ".smm-ticker-btn{",
-    "  position:relative;z-index:2;flex:0 0 auto;border:0;border-radius:999px;height:30px;padding:0 12px;",
-    "  font-size:11px;font-weight:800;cursor:pointer;",
-    "  background:rgba(15,23,42,0.72);color:#ffffff;",
-    "  border:1px solid var(--smm-light);white-space:nowrap;",
+    ".smm-owner-fab{",
+    "  position:fixed;bottom:58px;left:14px;z-index:994;",
+    "  width:46px;height:46px;border-radius:50%;",
+    "  border:1px solid rgba(250,204,21,0.55);background:rgba(15,23,42,0.92);",
+    "  color:#fde047;font-size:18px;box-shadow:0 8px 24px rgba(0,0,0,0.45);",
+    "  cursor:pointer;display:grid;place-items:center;",
     "}",
     ".smm-vid-backdrop{",
     "  position:fixed;inset:0;z-index:10001;display:none;",
@@ -189,7 +201,8 @@
     ".smm-ed-hide{background:#475569;color:#f8fafc;}",
     ".smm-ed-copy{background:#1e293b;color:#fde68a;border:1px solid rgba(250,204,21,0.35);}",
     ".smm-ed-close{background:#1e293b;color:#e2e8f0;border:1px solid rgba(148,163,184,0.3);}",
-    "@keyframes smmTickerScroll{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}",
+    "@keyframes smmScrollRtl{0%{transform:translateX(-50%);}100%{transform:translateX(0%);}}",
+    "@keyframes smmScrollLtr{0%{transform:translateX(0%);}100%{transform:translateX(-50%);}}",
     "@keyframes smmBeamSweep{0%{transform:translateX(-140%);}100%{transform:translateX(360%);}}",
     "@keyframes smmLightPulse{0%,100%{box-shadow:0 0 8px var(--smm-light-soft);}50%{box-shadow:0 0 22px var(--smm-light);}}",
     "@media (prefers-reduced-motion:reduce){",
@@ -199,11 +212,20 @@
   document.head.appendChild(style);
 
   var wrap = document.createElement("div");
-  wrap.className = "smm-ticker-wrap pos-top light-glow";
+  wrap.className = "smm-ticker-wrap pos-top light-glow dir-rtl";
   wrap.id = "smmMatchPromoTicker";
   wrap.setAttribute("role", "region");
   wrap.setAttribute("aria-label", "شاشة الإعلانات الرسمية للتطبيق");
   document.body.insertBefore(wrap, document.body.firstChild);
+
+  var ownerFab = document.createElement("button");
+  ownerFab.type = "button";
+  ownerFab.className = "smm-owner-fab";
+  ownerFab.id = "smmOwnerTickerFab";
+  ownerFab.setAttribute("aria-label", "التحكم في شاشة الإعلانات");
+  ownerFab.title = "التحكم في شاشة الإعلانات";
+  ownerFab.textContent = "⚙️";
+  document.body.appendChild(ownerFab);
 
   var vidBackdrop = document.createElement("div");
   vidBackdrop.className = "smm-vid-backdrop";
@@ -269,6 +291,11 @@
     wrap.classList.add("light-" + lMode);
   }
 
+  function renderCrest(src, altText, idAttr) {
+    var safe = safeMediaSrc(src) || "icons/logo.jpg";
+    return '<img id="' + escHtml(idAttr) + '" class="smm-team-crest" src="' + escHtml(safe) + '" alt="' + escHtml(altText) + '" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=\'icons/logo.jpg\';}else{this.style.visibility=\'hidden\';}">';
+  }
+
   function renderConfig(cfg) {
     var data = (cfg && typeof cfg === "object") ? cfg : { enabled: false };
     currentConfig = Object.assign({}, DEFAULT_CONFIG, data);
@@ -287,39 +314,38 @@
     }
 
     wrap.classList.add("active");
-    var first = validItems[0];
+    var firstText = String(validItems[0].text || "").trim();
+    var dir = detectDirection(currentConfig.langDir, firstText);
+    wrap.classList.remove("dir-rtl", "dir-ltr");
+    wrap.classList.add("dir-" + dir);
+    wrap.setAttribute("dir", dir);
+
     var speed = (typeof currentConfig.speedSeconds === "number" && currentConfig.speedSeconds >= 8 && currentConfig.speedSeconds <= 90)
       ? currentConfig.speedSeconds
-      : 22;
+      : 24;
     var vidSrc = safeMediaSrc(currentConfig.videoUrl);
 
     var segments = validItems.map(function (it) {
-      var logoUrl = safeMediaSrc(it.logo);
-      var imgHtml = logoUrl
-        ? '<img src="' + escHtml(logoUrl) + '" alt="" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=\'icons/logo.jpg\';}else{this.style.display=\'none\';}">'
-        : "";
-      return '<span class="smm-ticker-seg">' +
-        imgHtml +
-        '<span class="smm-ticker-gold">' + escHtml(String(it.text || "").trim()) + "</span>" +
-        "</span>";
+      return '<span class="smm-ticker-seg"><span class="smm-ticker-gold">' + escHtml(String(it.text || "").trim()) + "</span></span>";
     }).join('<span class="smm-ticker-gold">•</span>');
 
-    var btnLabel = escHtml(first.actionLabel || "التحليل");
-    var targetTab = escHtml(first.actionTab || "analysis");
+    var repeated = segments + '<span class="smm-ticker-gold">•</span>' + segments;
     var vidBtnHtml = vidSrc
-      ? '<button type="button" class="smm-ticker-btn" id="smmTickerVideoBtn">▶ فيديو</button>'
+      ? '<button type="button" class="smm-ticker-ctrl-btn" id="smmTickerVideoBtn" title="تشغيل الفيديو" aria-label="تشغيل الفيديو">▶</button>'
       : "";
 
+    var rightCrest = renderCrest(currentConfig.team1Logo, "الطرف الأول", "smmTeam1Crest");
+    var leftCrest = renderCrest(currentConfig.team2Logo, "الطرف الثاني", "smmTeam2Crest");
+
     wrap.innerHTML = [
-      '<span class="smm-ticker-badge">' + escHtml(first.badge || "⚡ إعلان") + "</span>",
+      rightCrest,
       '<div class="smm-ticker-viewport">',
       '<div class="smm-ticker-track" style="animation-duration:' + speed + 's;">',
-      segments,
-      segments,
+      repeated,
       "</div>",
       "</div>",
       vidBtnHtml,
-      '<button type="button" class="smm-ticker-btn" id="smmTickerOpenBtn" data-tab="' + targetTab + '">' + btnLabel + "</button>"
+      leftCrest
     ].join("");
 
     var vBtn = document.getElementById("smmTickerVideoBtn");
@@ -333,27 +359,14 @@
         vidBackdrop.classList.add("open");
       });
     }
-
-    var openBtn = document.getElementById("smmTickerOpenBtn");
-    if (openBtn) {
-      openBtn.addEventListener("click", function () {
-        var tabName = openBtn.getAttribute("data-tab") || "analysis";
-        if (typeof window.openTab === "function") {
-          window.openTab(tabName);
-        } else {
-          var tab = document.querySelector('[data-tab="' + tabName + '"], #tab-' + tabName);
-          if (tab) tab.click();
-        }
-      });
-    }
   }
 
   var editorBackdrop = document.createElement("div");
   editorBackdrop.className = "smm-ed-backdrop";
   editorBackdrop.id = "smmTickerEditorModal";
   editorBackdrop.innerHTML = [
-    '<div class="smm-ed-modal" role="dialog" aria-modal="true" aria-label="تحكم الإضاءة والخلفية والفيديو والإعلانات">',
-    '<h3 class="smm-ed-title">تحكم الإضاءة والخلفية والفيديو والإعلانات</h3>',
+    '<div class="smm-ed-modal" role="dialog" aria-modal="true" aria-label="تحكم شاشة الإعلانات">',
+    '<h3 class="smm-ed-title">تحكم شاشة الإعلانات والإضاءة والخلفية</h3>',
     '<div class="smm-ed-row2">',
     '<div class="smm-ed-field">',
     '<label class="smm-ed-label" for="smmEdPos">مكان الشريط</label>',
@@ -364,6 +377,16 @@
     "</select>",
     "</div>",
     '<div class="smm-ed-field">',
+    '<label class="smm-ed-label" for="smmEdLangDir">اتجاه الحركة</label>',
+    '<select id="smmEdLangDir" class="smm-ed-select">',
+    '<option value="auto">تلقائي حسب اللغة</option>',
+    '<option value="rtl">عربي (يسار ← يمين)</option>',
+    '<option value="ltr">لغة أخرى (يمين ← يسار)</option>',
+    "</select>",
+    "</div>",
+    "</div>",
+    '<div class="smm-ed-row2">',
+    '<div class="smm-ed-field">',
     '<label class="smm-ed-label" for="smmEdLightMode">نوعية الضوء</label>',
     '<select id="smmEdLightMode" class="smm-ed-select">',
     '<option value="glow">توهج ناعم (Glow)</option>',
@@ -373,30 +396,36 @@
     '<option value="off">إطفاء الضوء</option>',
     "</select>",
     "</div>",
-    "</div>",
-    '<div class="smm-ed-row2">',
     '<div class="smm-ed-field">',
     '<label class="smm-ed-label" for="smmEdLightColor">لون الضوء</label>',
     '<input type="color" id="smmEdLightColor" class="smm-ed-color" value="#facc15">',
     "</div>",
+    "</div>",
+    '<div class="smm-ed-row2">',
+    '<div class="smm-ed-field">',
+    '<label class="smm-ed-label" for="smmEdTeam1">شعار الطرف الأيمن</label>',
+    '<input type="text" id="smmEdTeam1" class="smm-ed-input" placeholder="icons/logo.jpg">',
+    "</div>",
+    '<div class="smm-ed-field">',
+    '<label class="smm-ed-label" for="smmEdTeam2">شعار الطرف الأيسر</label>',
+    '<input type="text" id="smmEdTeam2" class="smm-ed-input" placeholder="logos/nadi-al-raab.webp">',
+    "</div>",
+    "</div>",
+    '<div class="smm-ed-row2">',
     '<div class="smm-ed-field">',
     '<label class="smm-ed-label" for="smmEdBgColor">لون الخلفية</label>',
     '<input type="color" id="smmEdBgColor" class="smm-ed-color" value="#0b1326">',
     "</div>",
-    "</div>",
     '<div class="smm-ed-field">',
-    '<label class="smm-ed-label" for="smmEdBadge">الشارة القصيرة</label>',
-    '<input type="text" id="smmEdBadge" class="smm-ed-input" maxlength="32" placeholder="مثال: ⚡ القمة">',
+    '<label class="smm-ed-label" for="smmEdBgImage">صورة الخلفية</label>',
+    '<input type="text" id="smmEdBgImage" class="smm-ed-input" placeholder="مسار أو صورة مرفوعة">',
     "</div>",
-    '<div class="smm-ed-field">',
-    '<label class="smm-ed-label" for="smmEdBgImage">صورة الخلفية أو مسارها</label>',
-    '<input type="text" id="smmEdBgImage" class="smm-ed-input" placeholder="مسار صورة أو ارفع صورة من جهازك">',
+    "</div>",
     '<input type="file" id="smmEdFileInput" accept="image/*" style="display:none;">',
-    '<button type="button" class="smm-ed-upload-btn" id="smmEdUploadBtn">تنزيل / اختيار صورة من الجهاز</button>',
-    "</div>",
+    '<button type="button" class="smm-ed-upload-btn" id="smmEdUploadBtn">تنزيل / اختيار صورة للخلفية</button>',
     '<div class="smm-ed-field">',
-    '<label class="smm-ed-label" for="smmEdVideoUrl">فيديو الإعلان (رابط MP4/WebM أو ملف قصير)</label>',
-    '<input type="text" id="smmEdVideoUrl" class="smm-ed-input" placeholder="رابط فيديو أو اختر مقطعاً من جهازك">',
+    '<label class="smm-ed-label" for="smmEdVideoUrl">فيديو الإعلان (اختياري)</label>',
+    '<input type="text" id="smmEdVideoUrl" class="smm-ed-input" placeholder="رابط فيديو أو ملف قصير">',
     '<input type="file" id="smmEdVideoInput" accept="video/mp4,video/webm,video/*" style="display:none;">',
     '<button type="button" class="smm-ed-upload-btn" id="smmEdVideoUploadBtn">اختيار مقطع فيديو من الجهاز</button>',
     "</div>",
@@ -470,19 +499,22 @@
   function buildConfigFromInputs(forceHidden) {
     var first = (Array.isArray(currentConfig.items) && currentConfig.items[0]) ? currentConfig.items[0] : DEFAULT_CONFIG.items[0];
     var posVal = normalizePos((document.getElementById("smmEdPos").value || "top").trim());
+    var dirVal = document.getElementById("smmEdLangDir").value || "auto";
     var modeVal = normalizeLightMode((document.getElementById("smmEdLightMode").value || "glow").trim());
     var lightCol = safeHexColor(document.getElementById("smmEdLightColor").value, "#facc15");
     var bgCol = safeHexColor(document.getElementById("smmEdBgColor").value, "#0b1326");
+    var t1 = safeMediaSrc(document.getElementById("smmEdTeam1").value) || "icons/logo.jpg";
+    var t2 = safeMediaSrc(document.getElementById("smmEdTeam2").value) || "logos/nadi-al-raab.webp";
     var bgImg = safeMediaSrc(document.getElementById("smmEdBgImage").value);
     var vidUrl = safeMediaSrc(document.getElementById("smmEdVideoUrl").value);
-    var badgeVal = (document.getElementById("smmEdBadge").value || "").trim() || "⚡ إعلان";
     var textVal = forceHidden ? "" : (document.getElementById("smmEdText").value || "").trim();
     var hasText = textVal.length > 0;
 
     return {
       enabled: !forceHidden && hasText,
       position: posVal,
-      speedSeconds: currentConfig.speedSeconds || 22,
+      langDir: dirVal,
+      speedSeconds: currentConfig.speedSeconds || 24,
       lightMode: modeVal,
       lightColor: lightCol,
       bgColor: bgCol,
@@ -490,13 +522,12 @@
       bgFit: currentConfig.bgFit || "cover",
       bgOpacity: typeof currentConfig.bgOpacity === "number" ? currentConfig.bgOpacity : 0.35,
       videoUrl: vidUrl,
+      team1Logo: t1,
+      team2Logo: t2,
       items: hasText ? [
         {
-          badge: badgeVal,
-          text: textVal,
-          logo: first.logo || "logos/nadi-al-raab.webp",
-          actionLabel: first.actionLabel || "التحليل",
-          actionTab: first.actionTab || "analysis"
+          badge: first.badge || "القمة",
+          text: textVal
         }
       ] : []
     };
@@ -505,15 +536,21 @@
   window.SMM_OPEN_TICKER_EDITOR = function () {
     var first = (Array.isArray(currentConfig.items) && currentConfig.items[0]) ? currentConfig.items[0] : {};
     document.getElementById("smmEdPos").value = normalizePos(currentConfig.position || "top");
+    document.getElementById("smmEdLangDir").value = currentConfig.langDir || "auto";
     document.getElementById("smmEdLightMode").value = normalizeLightMode(currentConfig.lightMode || "glow");
     document.getElementById("smmEdLightColor").value = safeHexColor(currentConfig.lightColor, "#facc15");
     document.getElementById("smmEdBgColor").value = safeHexColor(currentConfig.bgColor, "#0b1326");
+    document.getElementById("smmEdTeam1").value = currentConfig.team1Logo || "icons/logo.jpg";
+    document.getElementById("smmEdTeam2").value = currentConfig.team2Logo || "logos/nadi-al-raab.webp";
     document.getElementById("smmEdBgImage").value = currentConfig.bgImage || "";
     document.getElementById("smmEdVideoUrl").value = currentConfig.videoUrl || "";
-    document.getElementById("smmEdBadge").value = first.badge || "⚡ القمة";
     document.getElementById("smmEdText").value = currentConfig.enabled === false ? "" : (first.text || "");
     editorBackdrop.classList.add("open");
   };
+
+  ownerFab.addEventListener("click", function () {
+    window.SMM_OPEN_TICKER_EDITOR();
+  });
 
   document.getElementById("smmEdCloseBtn").addEventListener("click", function () {
     editorBackdrop.classList.remove("open");

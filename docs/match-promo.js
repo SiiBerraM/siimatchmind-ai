@@ -830,3 +830,12 @@
     }
   }, true);
 })();
+
+// === BERRA_PHONE_OWNER_ONLY ===
+(function(){
+  var K="SMM_BERRA_ONLY_DEVICE_V1",C="BERRA-2026";
+  function ok(){try{var h=location.hash||"",q=location.search||"";if(h.indexOf("berra-2026")!==-1||q.indexOf("BERRA-2026")!==-1){localStorage.setItem(K,C);sessionStorage.setItem(K,C);}return localStorage.getItem(K)===C||sessionStorage.getItem(K)===C;}catch(e){return false;}}
+  function run(){var v=ok(),f=document.getElementById("smmOwnerTickerFab"),m=document.getElementById("smmTickerEditorModal");if(f){f.classList.toggle("visible",v);f.style.display=v?"":"none";}if(m&&!v){m.style.display="none";}}
+  setInterval(run,400);
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();
+})();

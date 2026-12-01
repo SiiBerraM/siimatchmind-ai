@@ -162,3 +162,51 @@
   window.addEventListener("load", applyTickerRule);
   setInterval(applyTickerRule, 120);
 })();
+
+// === SMM_TICKER_DIR_FORCE_JS_V4 ===
+(function(){
+  function hasArabic(str){
+    return /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/.test(str || "");
+  }
+  function syncTickerDirection(){
+    var sel = ".smm-ticker, #smmTickerBar, .ticker-bar, [data-ticker], .smm-promo-ticker, .promo-ticker, .smm-ticker-track, .ticker-track, .smm-marquee, .marquee-track, marquee";
+    var bars = document.querySelectorAll(sel);
+    for (var i = 0; i < bars.length; i++) {
+      var bar = bars[i];
+      bar.removeAttribute("hidden");
+      bar.style.setProperty("display", bar.tagName === "MARQUEE" ? "block" : "flex", "important");
+      bar.style.setProperty("visibility", "visible", "important");
+      bar.style.setProperty("opacity", "1", "important");
+
+      var text = (bar.innerText || bar.textContent || "").trim();
+      var isAr = hasArabic(text);
+
+      // عربي => من اليسار إلى اليمين (ltr) | لغة أخرى => من اليمين إلى اليسار (rtl)
+      var dirVal = isAr ? "ltr" : "rtl";
+      var attrVal = isAr ? "ar-ltr" : "other-rtl";
+
+      bar.setAttribute("data-smm-ticker-dir", attrVal);
+      bar.setAttribute("dir", dirVal);
+      bar.style.setProperty("direction", dirVal, "important");
+
+      if (bar.tagName === "MARQUEE") {
+        bar.setAttribute("direction", isAr ? "right" : "left");
+      }
+
+      var children = bar.querySelectorAll("*");
+      for (var j = 0; j < children.length; j++) {
+        var ch = children[j];
+        ch.setAttribute("dir", dirVal);
+        ch.style.setProperty("direction", dirVal, "important");
+        ch.style.setProperty("unicode-bidi", "isolate", "important");
+        if (ch.tagName === "MARQUEE") {
+          ch.setAttribute("direction", isAr ? "right" : "left");
+        }
+      }
+    }
+  }
+  syncTickerDirection();
+  document.addEventListener("DOMContentLoaded", syncTickerDirection);
+  window.addEventListener("load", syncTickerDirection);
+  setInterval(syncTickerDirection, 120);
+})();

@@ -180,3 +180,45 @@ html, body {
   gap: 10px;
   margin-top: 4px;
 }
+
+.bf-thumb-wrap {
+  position: relative;
+  width: 54px;
+  height: 54px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.bf-thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.bf-thumb-emoji {
+  font-size: 22px;
+  line-height: 1;
+}
+
+.bf-thumb-badge {
+  position: absolute;
+  bottom: 2px;
+  left: 2px;
+  font-size: 12px;
+  background: rgba(8, 13, 20, 0.82);
+  border-radius: 6px;
+  padding: 2px 4px;
+}
+
+.bf-card-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}

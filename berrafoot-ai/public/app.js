@@ -2,6 +2,8 @@ import { resolveSession, isOwnerAccount, sanitizeText } from "../src/security/ac
 import { importFromSiiFootball, DEFAULT_SII_FOOTBALL_URL } from "../src/api/sii-football-client.js";
 import { createPredictor } from "../src/engine/predictor-engine.js";
 import { SUBSCRIPTION_PLANS, PAYMENT_GATEWAYS_READY, buildUiState } from "../src/ui/news-and-plans.js";
+import { renderPredictionCard } from "../src/ui/layout-shell.js";
+import { FOOTBALL_SECTIONS, COUNTRY_VISUAL_ASSETS, OTHER_SPORTS_FILES, renderAssetThumb } from "../src/ui/sports-directory.js";
 
 const USAGE_KEY = "berrafoot.free_usage.v1";
 const ACCOUNT_KEY = "berrafoot.account.v1";
@@ -43,6 +45,55 @@ const predictor = createPredictor();
 let activeTab = "predictions";
 let importedFeed = { ok: false, source: "init", data: { matches: [], news: [], teams: [] } };
 
+function renderSportsCards() {
+  const footballCards = FOOTBALL_SECTIONS.map((sec) => `
+    <div class="bf-card">
+      <div class="bf-card-head">
+        <span class="bf-tag">كرة القدم • ${sanitizeText(sec.gendersAr)}</span>
+      </div>
+      <div class="bf-card-row">
+        ${renderAssetThumb(sec)}
+        <div>
+          <h3 class="bf-card-title">${sanitizeText(sec.titleAr)}</h3>
+          <p class="bf-muted">${sanitizeText(sec.descAr)}</p>
+        </div>
+      </div>
+    </div>
+  `).join("");
+
+  const moroccoCard = `
+    <div class="bf-card">
+      <div class="bf-card-head">
+        <span class="bf-tag">الدوريات العالمية • المغرب</span>
+      </div>
+      <div class="bf-card-row">
+        ${renderAssetThumb({ icon: "🇲🇦", ...COUNTRY_VISUAL_ASSETS.morocco })}
+        <div>
+          <h3 class="bf-card-title">دوري المغرب والمنتخبات</h3>
+          <p class="bf-muted">ملف وصورة مخصصة لملف المغرب والدوريات والفرق.</p>
+        </div>
+      </div>
+    </div>
+  `;
+
+  const otherCards = OTHER_SPORTS_FILES.map((sp) => `
+    <div class="bf-card">
+      <div class="bf-card-head">
+        <span class="bf-tag">رياضة مستقلة</span>
+      </div>
+      <div class="bf-card-row">
+        ${renderAssetThumb(sp)}
+        <div>
+          <h3 class="bf-card-title">${sanitizeText(sp.nameAr)}</h3>
+          <p class="bf-muted">${sanitizeText(sp.descAr)}</p>
+        </div>
+      </div>
+    </div>
+  `).join("");
+
+  return `<div class="bf-grid">${footballCards}${moroccoCard}${otherCards}</div>`;
+}
+
 function renderView() {
   const account = loadAccount();
   const usage = loadUsage();
@@ -79,16 +130,11 @@ function renderView() {
       { historicalScore: 0.72, recentForm: 0.68, futureMomentum: 0.65 },
       { historicalScore: 0.58, recentForm: 0.61, futureMomentum: 0.54 }
     );
-    main.innerHTML = `
-      <div class="bf-card">
-        <span class="bf-tag">محرك التنبؤ والتعلّم المستمر</span>
-        <h2 class="bf-card-title">نموذج قراءة التاريخ والمستقبل والمواجهات</h2>
-        <p class="bf-muted">المصدر: ${sanitizeText(importedFeed.source)} • النتيجة المرجحة: <strong>${samplePred.outcome}</strong> (${Math.round(samplePred.probabilities.home * 100)}% فوز صاحب الأرض / ${Math.round(samplePred.probabilities.draw * 100)}% تعادل / ${Math.round(samplePred.probabilities.away * 100)}% فوز الضيف)</p>
-        <div>
-          <button type="button" class="bf-btn primary" id="runPredictionBtn">تشغيل تحليل مباراة ضمن الحد</button>
-        </div>
-      </div>
-    `;
+    main.innerHTML = renderPredictionCard({
+      samplePred,
+      feedSource: sanitizeText(importedFeed.source),
+      canAccess: session.canAccessPredictions
+    });
     const btn = document.getElementById("runPredictionBtn");
     if (btn) {
       btn.onclick = () => {
@@ -114,13 +160,7 @@ function renderView() {
       </article>
     `).join("") + `</div>`;
   } else if (activeTab === "sports") {
-    main.innerHTML = `
-      <div class="bf-grid">
-        <div class="bf-card"><span class="bf-tag">كرة القدم • رجال ونساء</span><h3 class="bf-card-title">🏆 بطولة العالم</h3><p class="bf-muted">ملف وأيقونة مستقلة للمنتخبات العالمية.</p></div>
-        <div class="bf-card"><span class="bf-tag">كرة القدم • رجال ونساء</span><h3 class="bf-card-title">🌍 الدوريات العالمية</h3><p class="bf-muted">كل دولة في ملف وأيقونة مستقلة لدوريها وفرقها.</p></div>
-        <div class="bf-card"><span class="bf-tag">رياضات مستقلة</span><h3 class="bf-card-title">🏀 كرة السلة ورياضات أخرى</h3><p class="bf-muted">أيقونات وملفات مستقلة لكل رياضة.</p></div>
-      </div>
-    `;
+    main.innerHTML = renderSportsCards();
   } else if (activeTab === "plans") {
     main.innerHTML = `
       <div class="bf-grid">` + SUBSCRIPTION_PLANS.map((p) => `

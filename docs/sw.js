@@ -100,3 +100,24 @@ self.addEventListener("fetch", e => {
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", keepTickerAlive);
   setInterval(keepTickerAlive, 300);
 })();
+
+// === SMM_LOCK_TICKER_VISIBLE_JS_V2 ===
+(function(){
+  function lockTicker(){
+    var sel = ".smm-ticker, #smmTickerBar, .ticker-bar, [data-ticker], .smm-promo-ticker, .promo-ticker, .smm-ticker-track, .ticker-track, .smm-marquee, .marquee-track, marquee";
+    var els = document.querySelectorAll(sel);
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      el.removeAttribute("hidden");
+      el.style.setProperty("display", el.tagName === "MARQUEE" ? "block" : "flex", "important");
+      el.style.setProperty("visibility", "visible", "important");
+      el.style.setProperty("opacity", "1", "important");
+      if (el.style.animationPlayState === "paused") el.style.animationPlayState = "running";
+      if (el.tagName === "MARQUEE" && typeof el.start === "function") { try { el.start(); } catch(e){} }
+    }
+  }
+  lockTicker();
+  document.addEventListener("DOMContentLoaded", lockTicker);
+  window.addEventListener("load", lockTicker);
+  setInterval(lockTicker, 150);
+})();

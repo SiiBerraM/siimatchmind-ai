@@ -1,260 +1,147 @@
 (function () {
-  const SHOW_EVERY_MS = 25000;
-  const FIRST_DELAY_MS = 3000;
-  const AUTO_HIDE_MS = 9000;
-  let hideTimer = null;
+  if (window.__SMM_MATCH_PROMO_LOADED__) return;
+  window.__SMM_MATCH_PROMO_LOADED__ = true;
 
-  function ensureStyles() {
-    if (document.getElementById("smmMatchPromoStyle")) return;
-    const st = document.createElement("style");
-    st.id = "smmMatchPromoStyle";
-    st.textContent = `
-.smm-promo-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 9998;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-  background: rgba(3, 10, 22, 0.62);
-  backdrop-filter: blur(4px);
-}
-.smm-promo-backdrop.open {
-  display: flex;
-  animation: smmPromoFadeIn 0.28s ease;
-}
-@keyframes smmPromoFadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-.smm-promo-card {
-  position: relative;
-  width: 100%;
-  max-width: 440px;
-  border-radius: 22px;
-  padding: 20px 18px 18px;
-  color: #f8fafc;
-  background:
-    radial-gradient(circle at top right, rgba(250, 204, 21, 0.22), transparent 48%),
-    radial-gradient(circle at bottom left, rgba(34, 197, 94, 0.20), transparent 52%),
-    linear-gradient(155deg, #0b192c 0%, #071220 65%, #050d18 100%);
-  border: 1px solid rgba(250, 204, 21, 0.42);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.06) inset;
-  direction: rtl;
-  text-align: center;
-}
-.smm-promo-close {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(255, 255, 255, 0.08);
-  color: #f8fafc;
-  font-size: 16px;
-  line-height: 1;
-  cursor: pointer;
-}
-.smm-promo-close:hover {
-  background: rgba(239, 68, 68, 0.25);
-  border-color: rgba(239, 68, 68, 0.6);
-}
-.smm-promo-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 12px;
-  border-radius: 999px;
-  font-size: 11.5px;
-  font-weight: 800;
-  color: #fde047;
-  background: rgba(250, 204, 21, 0.12);
-  border: 1px solid rgba(250, 204, 21, 0.32);
-  margin-bottom: 10px;
-}
-.smm-promo-title {
-  margin: 0 0 4px;
-  font-size: 1.18rem;
-  font-weight: 900;
-  letter-spacing: 0.2px;
-}
-.smm-promo-time {
-  font-size: 0.85rem;
-  color: #86efac;
-  font-weight: 700;
-  margin-bottom: 14px;
-}
-.smm-promo-matchup {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  gap: 10px;
-  padding: 12px 10px;
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  margin-bottom: 12px;
-}
-.smm-promo-team {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-}
-.smm-promo-team img {
-  width: 50px;
-  height: 50px;
-  object-fit: contain;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.06);
-  padding: 4px;
-}
-.smm-promo-tname {
-  font-size: 0.92rem;
-  font-weight: 800;
-  line-height: 1.25;
-}
-.smm-promo-vs {
-  font-size: 0.82rem;
-  font-weight: 900;
-  color: #facc15;
-  padding: 5px 10px;
-  border-radius: 999px;
-  background: rgba(250, 204, 21, 0.14);
-  border: 1px solid rgba(250, 204, 21, 0.35);
-}
-.smm-promo-figures {
-  display: grid;
-  gap: 8px;
-  text-align: right;
-  margin-bottom: 14px;
-}
-.smm-promo-fig {
-  padding: 9px 12px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.035);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  font-size: 0.82rem;
-  line-height: 1.45;
-}
-.smm-promo-fig strong {
-  color: #fde047;
-}
-.smm-promo-actions {
-  display: flex;
-  gap: 10px;
-  justify-content: center;
-}
-.smm-promo-btn {
-  flex: 1;
-  padding: 10px 14px;
-  border-radius: 12px;
-  font-size: 0.88rem;
-  font-weight: 800;
-  cursor: pointer;
-  border: none;
-}
-.smm-promo-btn.primary {
-  background: linear-gradient(135deg, #22c55e, #16a34a);
-  color: #051109;
-}
-.smm-promo-btn.secondary {
-  background: rgba(255, 255, 255, 0.09);
-  color: #f8fafc;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-}
-`;
-    document.head.appendChild(st);
+  var SHOW_EVERY_MS = 60000;
+  var VISIBLE_FOR_MS = 18000;
+  var FIRST_DELAY_MS = 2500;
+
+  var style = document.createElement("style");
+  style.id = "smm-match-promo-ticker-style";
+  style.textContent = [
+    ".smm-ticker-wrap{",
+    "  position:fixed;top:10px;left:10px;right:10px;z-index:9999;",
+    "  display:none;align-items:center;gap:8px;",
+    "  height:48px;padding:0 10px 0 8px;border-radius:999px;",
+    "  background:linear-gradient(90deg,rgba(9,16,32,0.95),rgba(21,36,66,0.95) 50%,rgba(9,16,32,0.95));",
+    "  border:1px solid rgba(250,204,21,0.45);",
+    "  box-shadow:0 10px 28px rgba(0,0,0,0.42),0 0 0 1px rgba(255,255,255,0.06) inset;",
+    "  backdrop-filter:blur(12px);overflow:hidden;direction:rtl;",
+    "  font-family:inherit;color:#f8fafc;",
+    "}",
+    ".smm-ticker-wrap.open{display:flex;animation:smmTickerSlideIn .38s cubic-bezier(.22,1,.36,1) both;}",
+    ".smm-ticker-badge{",
+    "  flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;",
+    "  padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800;",
+    "  background:linear-gradient(135deg,#facc15,#f59e0b);color:#0f172a;white-space:nowrap;",
+    "}",
+    ".smm-ticker-viewport{",
+    "  position:relative;flex:1 1 auto;height:100%;overflow:hidden;",
+    "  display:flex;align-items:center;",
+    "  mask-image:linear-gradient(90deg,transparent 0%,#000 5%,#000 95%,transparent 100%);",
+    "  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 5%,#000 95%,transparent 100%);",
+    "}",
+    ".smm-ticker-track{",
+    "  display:inline-flex;align-items:center;gap:28px;white-space:nowrap;",
+    "  will-change:transform;animation:smmTickerScroll 19s linear infinite;",
+    "}",
+    ".smm-ticker-wrap:hover .smm-ticker-track{animation-play-state:paused;}",
+    ".smm-ticker-seg{",
+    "  display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;",
+    "}",
+    ".smm-ticker-seg img{",
+    "  width:24px;height:24px;border-radius:50%;object-fit:cover;",
+    "  border:1px solid rgba(250,204,21,0.55);background:#0f172a;flex:0 0 auto;",
+    "}",
+    ".smm-ticker-gold{color:#fde047;font-weight:800;}",
+    ".smm-ticker-soft{color:#cbd5e1;font-weight:600;}",
+    ".smm-ticker-sep{color:rgba(250,204,21,0.65);font-weight:900;}",
+    ".smm-ticker-btn{",
+    "  flex:0 0 auto;border:0;border-radius:999px;height:30px;padding:0 11px;",
+    "  font-size:11px;font-weight:800;cursor:pointer;",
+    "  background:rgba(250,204,21,0.16);color:#fde68a;",
+    "  border:1px solid rgba(250,204,21,0.35);white-space:nowrap;",
+    "}",
+    ".smm-ticker-close{",
+    "  flex:0 0 auto;width:28px;height:28px;border-radius:50%;border:0;",
+    "  background:rgba(255,255,255,0.08);color:#e2e8f0;",
+    "  font-size:15px;line-height:1;cursor:pointer;display:grid;place-items:center;",
+    "}",
+    "@keyframes smmTickerSlideIn{",
+    "  0%{opacity:0;transform:translateY(-14px) scale(.98);}",
+    "  100%{opacity:1;transform:translateY(0) scale(1);}",
+    "}",
+    "@keyframes smmTickerScroll{",
+    "  0%{transform:translateX(0);}",
+    "  100%{transform:translateX(-50%);}",
+    "}",
+    "@media (prefers-reduced-motion:reduce){",
+    "  .smm-ticker-wrap.open,.smm-ticker-track{animation:none !important;}",
+    "}"
+  ].join("\n");
+  document.head.appendChild(style);
+
+  var wrap = document.createElement("div");
+  wrap.className = "smm-ticker-wrap";
+  wrap.id = "smmMatchPromoTicker";
+  wrap.setAttribute("role", "region");
+  wrap.setAttribute("aria-label", "شاشة عرض مباراة AC Ifriquia 04 ضد نادي الرعب");
+
+  var segmentHtml = [
+    '<span class="smm-ticker-seg">',
+    '<span class="smm-ticker-gold">AC Ifriquia 04</span>',
+    '<span class="smm-ticker-soft">(السيد كاريمي)</span>',
+    '<span class="smm-ticker-sep">ضد</span>',
+    '<img src="logos/nadi-al-raab.webp" alt="نادي الرعب" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=\'icons/logo.jpg\';}else{this.style.display=\'none\';}">',
+    '<span class="smm-ticker-gold">نادي الرعب</span>',
+    '<span class="smm-ticker-soft">(السيد ناصر)</span>',
+    '<span class="smm-ticker-sep">•</span>',
+    '<span class="smm-ticker-soft">الثلاثاء، 1 ديسمبر • 16:30 • الجولة 2</span>',
+    '<span class="smm-ticker-sep">•</span>',
+    '<span class="smm-ticker-gold">لعبوا بلا تهراس 😉😎</span>',
+    '<span class="smm-ticker-sep">•</span>',
+    '<span class="smm-ticker-gold">برعاية مقهى☕  ناصر 🫖</span>',
+    '</span>'
+  ].join("");
+
+  wrap.innerHTML = [
+    '<span class="smm-ticker-badge">⚡ شاشة القمة</span>',
+    '<div class="smm-ticker-viewport">',
+    '<div class="smm-ticker-track">',
+    segmentHtml,
+    segmentHtml,
+    '</div>',
+    '</div>',
+    '<button type="button" class="smm-ticker-btn" id="smmTickerOpenBtn">التحليل</button>',
+    '<button type="button" class="smm-ticker-close" id="smmTickerCloseBtn" aria-label="إغلاق">×</button>'
+  ].join("");
+
+  document.body.appendChild(wrap);
+
+  var hideTimer = null;
+
+  function hideTicker() {
+    wrap.classList.remove("open");
+    if (hideTimer) {
+      clearTimeout(hideTimer);
+      hideTimer = null;
+    }
   }
 
-  function buildModal() {
-    let el = document.getElementById("smmMatchPromoModal");
-    if (el) return el;
-    el = document.createElement("div");
-    el.id = "smmMatchPromoModal";
-    el.className = "smm-promo-backdrop";
-    el.setAttribute("role", "dialog");
-    el.setAttribute("aria-modal", "true");
-    el.innerHTML = `
-      <div class="smm-promo-card">
-        <button type="button" class="smm-promo-close" id="smmPromoCloseBtn" aria-label="إغلاق">×</button>
-        <div class="smm-promo-kicker">👑 تذكير بلقاء قمة • البطولة المغربية الدرجة 10</div>
-        <h3 class="smm-promo-title">موعد مرتقب لا يُفوَّت</h3>
-        <div class="smm-promo-time">الثلاثاء، 1 ديسمبر • 16:30 • الجولة 2 • لعبوا بلا تهراس 😉😎</div>
-
-        <div class="smm-promo-matchup">
-          <div class="smm-promo-team">
-            <img src="logos/ac-ifriquia-04.webp" alt="AC Ifriquia 04" onerror="this.src='icons/logo.jpg'">
-            <div class="smm-promo-tname">AC Ifriquia 04</div>
-          </div>
-          <div class="smm-promo-vs">ضد</div>
-          <div class="smm-promo-team">
-            <img src="icons/logo.jpg" alt="نادي الرعب" onerror="this.style.display='none'">
-            <div class="smm-promo-tname">نادي الرعب</div>
-          </div>
-        </div>
-
-        <div class="smm-promo-figures">
-          <div class="smm-promo-fig">
-            <strong>AC Ifriquia 04:</strong> المدرب واللاعب والفريق التقني هو <strong>السيد كاريمي</strong>.
-          </div>
-          <div class="smm-promo-fig">
-            <strong>نادي الرعب:</strong> القائد والراعي والأب الروحي هو <strong>السيد ناصر</strong>.
-          </div>
-        </div>
-
-        <div class="smm-promo-actions">
-          <button type="button" class="smm-promo-btn primary" id="smmPromoGoBtn">الذهاب إلى التحليل</button>
-          <button type="button" class="smm-promo-btn secondary" id="smmPromoLaterBtn">حسناً</button>
-        </div>
-      </div>
-    `;
-    document.body.appendChild(el);
-
-    const closeModal = () => {
-      el.classList.remove("open");
-      if (hideTimer) {
-        clearTimeout(hideTimer);
-        hideTimer = null;
-      }
-    };
-
-    el.addEventListener("click", (ev) => {
-      if (ev.target === el) closeModal();
-    });
-    document.getElementById("smmPromoCloseBtn").onclick = closeModal;
-    document.getElementById("smmPromoLaterBtn").onclick = closeModal;
-    document.getElementById("smmPromoGoBtn").onclick = () => {
-      closeModal();
-      location.hash = "#/analyze";
-    };
-
-    return el;
-  }
-
-  function showPromo() {
-    ensureStyles();
-    const modal = buildModal();
-    modal.classList.add("open");
+  function showTicker() {
+    wrap.classList.add("open");
     if (hideTimer) clearTimeout(hideTimer);
-    hideTimer = setTimeout(() => {
-      modal.classList.remove("open");
-    }, AUTO_HIDE_MS);
+    hideTimer = setTimeout(hideTicker, VISIBLE_FOR_MS);
   }
 
-  function startSchedule() {
-    setTimeout(() => {
-      showPromo();
-      setInterval(showPromo, SHOW_EVERY_MS);
-    }, FIRST_DELAY_MS);
+  var closeBtn = document.getElementById("smmTickerCloseBtn");
+  if (closeBtn) closeBtn.addEventListener("click", hideTicker);
+
+  var openBtn = document.getElementById("smmTickerOpenBtn");
+  if (openBtn) {
+    openBtn.addEventListener("click", function () {
+      hideTicker();
+      if (typeof window.openTab === "function") {
+        window.openTab("analysis");
+      } else {
+        var tab = document.querySelector('[data-tab="analysis"], #tab-analysis');
+        if (tab) tab.click();
+      }
+    });
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", startSchedule);
-  } else {
-    startSchedule();
-  }
+  setTimeout(function () {
+    showTicker();
+    setInterval(showTicker, SHOW_EVERY_MS);
+  }, FIRST_DELAY_MS);
 })();

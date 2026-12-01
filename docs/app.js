@@ -246,7 +246,86 @@ let mode = "static", ST = null, TEAMS = [], META = null, TOKEN = null, USER = nu
     document.querySelectorAll(".bar a").forEach(a => a.querySelector("span").textContent = t("nav." + a.dataset.tab));
     document.getElementById("langSel").setAttribute("aria-label", t("lang.label"));
     document.getElementById("themeBtn").setAttribute("aria-label", t("theme.label"));
-    fillLeagueSel();
+
+    if (!document.getElementById("smmSportsHubStyle")) {
+      const stEl = document.createElement("style");
+      stEl.id = "smmSportsHubStyle";
+      stEl.textContent = `
+/* SiiMatchMind Sports Files & Icons Hub */
+.smm-hub-wrap { display: grid; gap: 14px; margin-top: 8px; }
+.smm-hub-breadcrumb { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.smm-hub-chip {
+  border: 1px solid var(--line, rgba(255,255,255,0.16));
+  background: var(--deep, #0b1220);
+  color: inherit;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.smm-hub-chip.active {
+  background: var(--green, #22c55e);
+  color: var(--night, #061018);
+  border-color: transparent;
+}
+.smm-folder-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+  gap: 10px;
+}
+.smm-folder-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 13px;
+  border-radius: 12px;
+  border: 1px solid var(--line, rgba(255,255,255,0.15));
+  background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.015));
+  text-align: start;
+  cursor: pointer;
+  color: inherit;
+}
+.smm-folder-card:hover {
+  border-color: var(--green, #22c55e);
+}
+.smm-folder-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.smm-folder-icon {
+  font-size: 24px;
+  line-height: 1;
+}
+.smm-gender-badges {
+  display: inline-flex;
+  gap: 4px;
+  font-size: 12px;
+}
+.smm-folder-title {
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.35;
+}
+.smm-folder-sub {
+  font-size: 11.5px;
+  opacity: 0.78;
+}
+`;
+      document.head.appendChild(stEl);
+    }
+    if (code === "ar") {
+      const navMap = { home: "الرئيسية", leagues: "رياضات", standings: "الترتيب", analyze: "التحليل", teams: "الفرق", saved: "المحفوظات" };
+      document.querySelectorAll(".bar a").forEach(a => {
+        const sp = a.querySelector("span");
+        if (sp && navMap[a.dataset.tab]) sp.textContent = navMap[a.dataset.tab];
+      });
+    }
+
+        fillLeagueSel();
     paintBanner();
   }
 
@@ -671,7 +750,7 @@ let mode = "static", ST = null, TEAMS = [], META = null, TOKEN = null, USER = nu
     [/^#\/analyze$/, "analyze", () => pageAnalyzeForm()],
     [/^#\/team\/([\w-]+)$/, "teams", m => pageTeam(m[1])],
     [/^#\/teams$/, "teams", () => pageTeams()],
-    [/^#\/leagues$/, "leagues", () => window.SMM_RENDER_LEAGUES && window.SMM_RENDER_LEAGUES()],
+    [/^#\/leagues$/, "leagues", () => { if (typeof renderSportsHub === "function") { renderSportsHub(view, { sport: "", section: "", country: "" }); } if (typeof window.SMM_RENDER_LEAGUES === "function") { window.SMM_RENDER_LEAGUES(); } }],
         [/^#\/standings$/, "standings", () => pageStandings()],
     [/^#\/saved$/, "saved", () => pageSaved()],
     [/^#\/quality$/, "saved", () => pageQuality()],
@@ -922,3 +1001,160 @@ let mode = "static", ST = null, TEAMS = [], META = null, TOKEN = null, USER = nu
     hookHub();
   }
 })();
+
+
+/* SiiMatchMind Sports Hierarchy Renderer */
+function renderSportsHub(container, stateObj) {
+  if (!container) return;
+  const isAr = lang === "ar";
+  const st = stateObj || { sport: "", section: "", country: "" };
+
+  const otherSports = [
+    { id: "basketball", icon: "🏀", name: isAr ? "كرة السلة (باسكي)" : "Basketball", sub: isAr ? "ملف مستقل وأيقونة خاصة لكرة السلة" : "Dedicated basketball sport file & icon" },
+    { id: "volleyball", icon: "🏐", name: isAr ? "الكرة الطائرة" : "Volleyball", sub: isAr ? "ملف مستقل وأيقونة خاصة بالكرة الطائرة" : "Dedicated volleyball sport file & icon" },
+    { id: "handball", icon: "🤾", name: isAr ? "كرة اليد" : "Handball", sub: isAr ? "ملف مستقل وأيقونة خاصة لكرة اليد" : "Dedicated handball sport file & icon" },
+    { id: "futsal", icon: " futsal".trim() ? "🏟️" : "🏟️", name: isAr ? "كرة الصالات" : "Futsal", sub: isAr ? "ملف مستقل وأيقونة خاصة بكرة الصالات" : "Dedicated futsal sport file & icon" }
+  ];
+
+  const countryBuckets = [
+    { key: "england", flag: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", label: isAr ? "إنجلترا" : "England", matchers: ["eng", "premier", "epl", "england", "championship", "hl352"] },
+    { key: "spain", flag: "🇪🇸", label: isAr ? "إسبانيا" : "Spain", matchers: ["esp", "laliga", "spain", "segunda", "hl343"] },
+    { key: "italy", flag: "🇮🇹", label: isAr ? "إيطاليا" : "Italy", matchers: ["ita", "serie", "italy", "hl344"] },
+    { key: "germany", flag: "🇩🇪", label: isAr ? "ألمانيا" : "Germany", matchers: ["ger", "bundesliga", "germany", "hl345"] },
+    { key: "france", flag: "🇫🇷", label: isAr ? "فرنسا" : "France", matchers: ["fra", "ligue", "france", "hl346"] },
+    { key: "morocco", flag: "🇲🇦", label: isAr ? "المغرب" : "Morocco", matchers: ["mar", "botola", "morocco"] },
+    { key: "saudi", flag: "🇸🇦", label: isAr ? "السعودية" : "Saudi Arabia", matchers: ["sau", "saudi", "roshn"] },
+    { key: "egypt", flag: "🇪🇬", label: isAr ? "مصر" : "Egypt", matchers: ["egy", "egypt"] },
+    { key: "world_other", flag: "🌐", label: isAr ? "دول أخرى ومنتخبات" : "Other Countries & National", matchers: [] }
+  ];
+
+  const chips = [
+    { label: isAr ? "رياضات" : "Sports", s: { sport: "", section: "", country: "" }, active: !st.sport },
+    ...(st.sport === "football" ? [{ label: isAr ? "⚽ كرة القدم" : "⚽ Football", s: { sport: "football", section: "", country: "" }, active: st.sport === "football" && !st.section }] : []),
+    ...(st.sport === "football" && st.section ? [{
+      label: st.section === "worldcup" ? (isAr ? "🏆 بطولة العالم" : "🏆 World Cup") : (isAr ? "🌍 الدوريات العالمية" : "🌍 World Leagues"),
+      s: { sport: "football", section: st.section, country: "" },
+      active: !!st.section && !st.country
+    }] : []),
+    ...(st.country ? [{ label: "🏳️ " + st.country, s: st, active: true }] : [])
+  ];
+
+  let bodyHtml = `<div class="smm-hub-breadcrumb">` +
+    chips.map(c => `<button type="button" class="smm-hub-chip ${c.active ? "active" : ""}" data-nav='${esc(JSON.stringify(c.s))}'>${esc(c.label)}</button>`).join("") +
+    `</div>`;
+
+  if (!st.sport) {
+    bodyHtml += `<div class="smm-folder-grid">
+      <button type="button" class="smm-folder-card" data-nav='{"sport":"football","section":"","country":""}'>
+        <div class="smm-folder-top">
+          <span class="smm-folder-icon">⚽</span>
+          <span class="smm-gender-badges" title="${esc(isAr ? "رجال ونساء" : "Men & Women")}">👨 👩</span>
+        </div>
+        <div>
+          <div class="smm-folder-title">${esc(isAr ? "ملف كرة القدم" : "Football Folder")}</div>
+          <div class="smm-folder-sub">${esc(isAr ? "بطولة العالم • الدوريات العالمية • رجال ونساء" : "World Cup • Global Leagues • Men & Women")}</div>
+        </div>
+      </button>` +
+      otherSports.map(sp => `
+      <button type="button" class="smm-folder-card" data-nav='${esc(JSON.stringify({ sport: sp.id, section: "", country: "" }))}'>
+        <div class="smm-folder-top">
+          <span class="smm-folder-icon">${sp.icon}</span>
+        </div>
+        <div>
+          <div class="smm-folder-title">${esc(sp.name)}</div>
+          <div class="smm-folder-sub">${esc(sp.sub)}</div>
+        </div>
+      </button>`).join("") +
+    `</div>`;
+  } else if (st.sport === "football" && !st.section) {
+    bodyHtml += `<div class="smm-folder-grid">
+      <button type="button" class="smm-folder-card" data-nav='{"sport":"football","section":"worldcup","country":""}'>
+        <div class="smm-folder-top">
+          <span class="smm-folder-icon">🏆</span>
+          <span class="smm-gender-badges">👨 👩</span>
+        </div>
+        <div>
+          <div class="smm-folder-title">${esc(isAr ? "بطولة العالم" : "World Cup")}</div>
+          <div class="smm-folder-sub">${esc(isAr ? "ملف مستقل لبطولات العالم والمنتخبات" : "Dedicated file for World Cup & national teams")}</div>
+        </div>
+      </button>
+      <button type="button" class="smm-folder-card" data-nav='{"sport":"football","section":"world_leagues","country":""}'>
+        <div class="smm-folder-top">
+          <span class="smm-folder-icon">🌍</span>
+          <span class="smm-gender-badges">👨 👩</span>
+        </div>
+        <div>
+          <div class="smm-folder-title">${esc(isAr ? "الدوريات العالمية" : "World Leagues")}</div>
+          <div class="smm-folder-sub">${esc(isAr ? "ملف كل دولة لوحدها لاختيار الدوري الخاص بها" : "Individual country folders & leagues")}</div>
+        </div>
+      </button>
+    </div>`;
+  } else if (st.sport === "football" && st.section === "worldcup") {
+    const wcLeagues = (LEAGUES || []).filter(l => /world|cup|nat|wc/i.test(String(l.code || "") + " " + String(l.name || "") + " " + lname(l)));
+    const listToShow = wcLeagues.length ? wcLeagues : (LEAGUES || []);
+    bodyHtml += `<div class="card" style="padding:12px">
+      <div style="font-weight:700;margin-bottom:8px">${esc(isAr ? "🏆 ملف بطولة العالم (رجال • نساء • منتخبات)" : "🏆 World Cup File (Men • Women • National)")}</div>
+      <div class="smm-folder-grid">` +
+      listToShow.map(l => `<button type="button" class="smm-folder-card" data-pick-league="${esc(l.code)}">
+        <div class="smm-folder-top"><span class="smm-folder-icon">🏅</span><span class="smm-gender-badges">👨 👩</span></div>
+        <div class="smm-folder-title">${esc(lname(l))}</div>
+      </button>`).join("") +
+      `</div></div>`;
+  } else if (st.sport === "football" && st.section === "world_leagues" && !st.country) {
+    bodyHtml += `<div class="smm-folder-grid">` +
+      countryBuckets.map(cb => `<button type="button" class="smm-folder-card" data-nav='${esc(JSON.stringify({ sport: "football", section: "world_leagues", country: cb.label }))}'>
+        <div class="smm-folder-top"><span class="smm-folder-icon">${cb.flag}</span><span class="smm-gender-badges">👨 👩</span></div>
+        <div>
+          <div class="smm-folder-title">${esc(cb.label)}</div>
+          <div class="smm-folder-sub">${esc(isAr ? "فتح ملف الدولة وعرض دوريها" : "Open country folder & league")}</div>
+        </div>
+      </button>`).join("") +
+    `</div>`;
+  } else if (st.sport === "football" && st.section === "world_leagues" && st.country) {
+    const bucket = countryBuckets.find(b => b.label === st.country);
+    let matched = [];
+    if (bucket && bucket.matchers.length) {
+      matched = (LEAGUES || []).filter(l => {
+        const hay = (String(l.code || "") + " " + String(l.name || "") + " " + lname(l)).toLowerCase();
+        return bucket.matchers.some(m => hay.indexOf(m) !== -1);
+      });
+    }
+    if (!matched.length) matched = LEAGUES || [];
+    bodyHtml += `<div class="card" style="padding:12px">
+      <div style="font-weight:700;margin-bottom:8px">${esc((isAr ? "الدوري الخاص بدولة: " : "League for: ") + st.country)}</div>
+      <div class="smm-folder-grid">` +
+      matched.map(l => `<button type="button" class="smm-folder-card" data-pick-league="${esc(l.code)}">
+        <div class="smm-folder-top"><span class="smm-folder-icon">⚽</span><span class="smm-gender-badges">👨 👩</span></div>
+        <div class="smm-folder-title">${esc(lname(l))}</div>
+      </button>`).join("") +
+      `</div></div>`;
+  } else {
+    const spObj = otherSports.find(x => x.id === st.sport) || { icon: "🏅", name: st.sport };
+    bodyHtml += `<div class="card" style="padding:14px">
+      <div style="font-size:18px;font-weight:700;margin-bottom:6px">${spObj.icon} ${esc(spObj.name)}</div>
+      <p class="note" style="margin:0">${esc(isAr ? "قسم رياضي مستقل بأيقونته الخاصة دون تداخل مع كرة القدم أو بيانات الاستيراد." : "Dedicated sport section with its own icon, separate from football and data imports.")}</p>
+    </div>`;
+  }
+
+  container.innerHTML = `<div class="smm-hub-wrap">${bodyHtml}</div>`;
+  container.querySelectorAll("[data-nav]").forEach(btn => {
+    btn.onclick = () => {
+      try {
+        const next = JSON.parse(btn.getAttribute("data-nav"));
+        renderSportsHub(container, next);
+      } catch (e) {}
+    };
+  });
+  container.querySelectorAll("[data-pick-league]").forEach(btn => {
+    btn.onclick = async () => {
+      const code = btn.getAttribute("data-pick-league");
+      if (!code) return;
+      LEAGUE = code;
+      try { localStorage.setItem("smm.league", code); } catch (e) {}
+      const ls = document.getElementById("leagueSel");
+      if (ls) ls.value = code;
+      await paintBanner();
+      location.hash = "#/standings";
+    };
+  });
+}

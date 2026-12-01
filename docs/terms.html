@@ -9,6 +9,24 @@ img, .flag, .team-flag, .league-flag, [class*="flag"], [data-flag] {
   animation: none !important;
 }
 </style>
+<style id="SMM_CONTINUOUS_TICKER_CSS">
+@keyframes smmLoopScroll {
+  0% { transform: translateX(0%); opacity: 1; }
+  99% { transform: translateX(-100%); opacity: 1; }
+  100% { transform: translateX(0%); opacity: 1; }
+}
+.smm-ticker, #smmTickerBar, .ticker-bar, [data-ticker], .smm-promo-ticker, .promo-ticker {
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: flex !important;
+}
+.smm-ticker-track, .ticker-track, .smm-marquee, .marquee-track {
+  opacity: 1 !important;
+  visibility: visible !important;
+  animation: smmLoopScroll 26s linear infinite !important;
+  animation-delay: 0s !important;
+}
+</style>
 </head>
 <body><main>
 <section lang="ar"><h1>شروط الاستخدام</h1>

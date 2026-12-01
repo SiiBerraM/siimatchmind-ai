@@ -322,3 +322,27 @@
   window.addEventListener("load", forceInstantFlags);
   setInterval(forceInstantFlags, 250);
 })();
+
+// === SMM_CONTINUOUS_TICKER_JS ===
+(function(){
+  function keepTickerAlive(){
+    var bars = document.querySelectorAll(".smm-ticker, #smmTickerBar, .ticker-bar, [data-ticker], .smm-promo-ticker, .promo-ticker");
+    for (var i = 0; i < bars.length; i++) {
+      var b = bars[i];
+      b.style.opacity = "1";
+      b.style.visibility = "visible";
+      if (getComputedStyle(b).display === "none") b.style.display = "flex";
+      var tracks = b.querySelectorAll(".smm-ticker-track, .ticker-track, .smm-marquee, .marquee-track, marquee");
+      for (var j = 0; j < tracks.length; j++) {
+        var t = tracks[j];
+        t.style.opacity = "1";
+        t.style.visibility = "visible";
+        t.style.animationPlayState = "running";
+        if (t.tagName === "MARQUEE" && typeof t.start === "function") { try { t.start(); } catch(e){} }
+      }
+    }
+  }
+  keepTickerAlive();
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", keepTickerAlive);
+  setInterval(keepTickerAlive, 300);
+})();

@@ -407,7 +407,33 @@
     return fetch(url).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
   }
 
-  function fetchAll(force) {
+  
+function enrichLedgerWithEngine(sObj, lObj) {
+  if (!window.smmPredictMatch || !lObj || !lObj.predictions || !sObj) return Promise.resolve(lObj);
+  var teamsMap = sObj.teams || sObj.team_detail || {};
+  var preds = lObj.predictions;
+  var keys = Object.keys(preds).slice(0, 8);
+  var tasks = keys.map(function (k) {
+    var entry = preds[k];
+    var m = (entry && entry.match) || entry || {};
+    var h = teamsMap[m.home] || { id: m.home, name: m.home_name };
+    var a = teamsMap[m.away] || { id: m.away, name: m.away_name };
+    return window.smmPredictMatch(h, a).then(function (remotePred) {
+      if (!remotePred || !remotePred.percent) return;
+      entry.prediction = Object.assign({}, entry.prediction || {}, {
+        percent: remotePred.percent,
+        expected_goals: remotePred.expected_goals,
+        most_likely_score: remotePred.most_likely_score,
+        confidence: remotePred.confidence,
+        score_matrix: remotePred.score_matrix,
+        source: "hf-engine"
+      });
+    });
+  });
+  return Promise.all(tasks).then(function () { return lObj; }).catch(function () { return lObj; });
+}
+
+function fetchAll(force) {
     if (!staticCache && window.SMM_STATIC && typeof window.SMM_STATIC === "object") {
       staticCache = window.SMM_STATIC;
     }
@@ -429,6 +455,7 @@
         window.SMM_STATIC = staticCache;
       }
       ledgerCache = res[1] || ledgerCache || { predictions: {}, summary: {} };
+        return enrichLedgerWithEngine(staticCache, ledgerCache).then(function (enriched) { ledgerCache = enriched; return [staticCache, ledgerCache]; });
       loadPromise = null;
       return [staticCache, ledgerCache];
     });

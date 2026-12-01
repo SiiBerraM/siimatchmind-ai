@@ -48,7 +48,30 @@
   }
 
   // ---------- البيانات: خادم إن وُجد وإلا الملف الثابت ----------
-  let mode = "static", ST = null, TEAMS = [], META = null, TOKEN = null, USER = null, LEAGUES = [], LEAGUE = null;
+  const SMM_ENGINE_URL = "https://siiberra-siimatchmind-docker.hf.space";
+async function smmPredictMatch(homeObj, awayObj) {
+  if (!homeObj || !awayObj) return null;
+  const ctrl = new AbortController();
+  const tm = setTimeout(() => ctrl.abort(), 2500);
+  try {
+    const res = await fetch(SMM_ENGINE_URL + "/predict", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ home: homeObj, away: awayObj }),
+      signal: ctrl.signal
+    });
+    clearTimeout(tm);
+    if (!res.ok) return null;
+    return await res.json();
+  } catch (e) {
+    clearTimeout(tm);
+    return null;
+  }
+}
+window.SMM_ENGINE_URL = SMM_ENGINE_URL;
+window.smmPredictMatch = smmPredictMatch;
+
+let mode = "static", ST = null, TEAMS = [], META = null, TOKEN = null, USER = null, LEAGUES = [], LEAGUE = null;
   try { TOKEN = localStorage.getItem("smm.token"); } catch (e) { }
 
   async function detect() {

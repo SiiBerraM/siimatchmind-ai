@@ -48,28 +48,24 @@
   }
 
   // ---------- البيانات: خادم إن وُجد وإلا الملف الثابت ----------
-  const SMM_ENGINE_URL = "https://siiberra-siimatchmind-docker.hf.space";
+  const SMM_ENGINE_URL = null;
 async function smmPredictMatch(homeObj, awayObj) {
   if (!homeObj || !awayObj) return null;
-  const ctrl = new AbortController();
-  const tm = setTimeout(() => ctrl.abort(), 2500);
-  try {
-    const res = await fetch(SMM_ENGINE_URL + "/predict", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ home: homeObj, away: awayObj }),
-      signal: ctrl.signal
-    });
-    clearTimeout(tm);
-    if (!res.ok) return null;
-    return await res.json();
-  } catch (e) {
-    clearTimeout(tm);
-    return null;
+  if (window.SiiMatchMindEngine && typeof window.SiiMatchMindEngine.predictMatch === "function") {
+    return window.SiiMatchMindEngine.predictMatch(homeObj, awayObj);
   }
+  return null;
+}
+function smmSubmitFeedback(payload) {
+  if (!payload) return null;
+  if (window.SiiMatchMindEngine && typeof window.SiiMatchMindEngine.submitFeedback === "function") {
+    return window.SiiMatchMindEngine.submitFeedback(payload);
+  }
+  return null;
 }
 window.SMM_ENGINE_URL = SMM_ENGINE_URL;
 window.smmPredictMatch = smmPredictMatch;
+window.smmSubmitFeedback = smmSubmitFeedback;
 
 let mode = "static", ST = null, TEAMS = [], META = null, TOKEN = null, USER = null, LEAGUES = [], LEAGUE = null;
   try { TOKEN = localStorage.getItem("smm.token"); } catch (e) { }

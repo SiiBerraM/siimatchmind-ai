@@ -51,3 +51,22 @@
   };
   if (location.hash === "#/watch") window.dispatchEvent(new Event("hashchange"));
 })();
+
+// === SMM_INSTANT_FLAGS_JS ===
+(function(){
+  function forceInstantFlags(){
+    var imgs = document.querySelectorAll("img");
+    for (var i = 0; i < imgs.length; i++) {
+      var img = imgs[i];
+      if (img.getAttribute("loading") === "lazy") img.setAttribute("loading", "eager");
+      var ds = img.getAttribute("data-src") || img.getAttribute("data-flag-src");
+      if (ds && (!img.getAttribute("src") || img.getAttribute("src") !== ds)) img.setAttribute("src", ds);
+      img.style.opacity = "1";
+      img.style.visibility = "visible";
+    }
+  }
+  forceInstantFlags();
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", forceInstantFlags);
+  window.addEventListener("load", forceInstantFlags);
+  setInterval(forceInstantFlags, 250);
+})();

@@ -750,7 +750,7 @@ let mode = "static", ST = null, TEAMS = [], META = null, TOKEN = null, USER = nu
     [/^#\/analyze$/, "analyze", () => pageAnalyzeForm()],
     [/^#\/team\/([\w-]+)$/, "teams", m => pageTeam(m[1])],
     [/^#\/teams$/, "teams", () => pageTeams()],
-    [/^#\/leagues$/, "leagues", () => { if (typeof renderSportsHub === "function") { renderSportsHub(view, { sport: "", section: "", country: "" }); } if (typeof window.SMM_RENDER_LEAGUES === "function") { window.SMM_RENDER_LEAGUES(); } }],
+    [/^#\/leagues$/, "leagues", () => { if (typeof renderSportsHub === "function") { try { renderSportsHub(view, { sport: "", section: "", country: "" }); } catch (err) { view.innerHTML = "<div class=\"card\" style=\"padding:14px\">⚠️ " + String(err && err.message || err) + "</div>"; } } if (typeof window.SMM_RENDER_LEAGUES === "function") { window.SMM_RENDER_LEAGUES(); } }],
         [/^#\/standings$/, "standings", () => pageStandings()],
     [/^#\/saved$/, "saved", () => pageSaved()],
     [/^#\/quality$/, "saved", () => pageQuality()],
@@ -1006,7 +1006,12 @@ let mode = "static", ST = null, TEAMS = [], META = null, TOKEN = null, USER = nu
 /* SiiMatchMind Sports Hierarchy Renderer */
 function renderSportsHub(container, stateObj) {
   if (!container) return;
-  const isAr = lang === "ar";
+  let curLang = "ar";
+  try { if (typeof lang === "string" && curLang) curLang = lang; } catch (e) {}
+  if (!curLang) {
+    try { curLang = localStorage.getItem("smm.lang") || document.documentElement.lang || "ar"; } catch (e) { curLang = "ar"; }
+  }
+  const isAr = curLang === "ar";
   const st = stateObj || { sport: "", section: "", country: "" };
 
   const otherSports = [

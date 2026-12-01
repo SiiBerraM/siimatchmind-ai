@@ -435,6 +435,7 @@
     var ownerMode = OWNER_OK && !!readJson(STORAGE_KEYS.ownerMode, false);
     var isParaSelected = leagueCode.toLowerCase().indexOf("para") !== -1 || leagueCode === "hlpara" ||
       (favTeam && String(favTeam.league || "").toLowerCase().indexOf("para") !== -1);
+
     view.innerHTML = [
       '<div class="wrap">',
         '<div class="card" style="margin-bottom:12px;padding:14px">',
@@ -445,8 +446,7 @@
           '<div id="favTeamBox" style="margin-top:8px">',
             (favTeam
               ? ('<div><b>' + esc(favTeam.name) + '</b>' + (favTeam.league ? (' <small style="opacity:.75">[' + esc(favTeam.league) + ']</small>') : '') + '</div>')
-              : ('<div id="challengeGuideBox" style="display:none;padding:10px 12px;margin-bottom:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.14);background:rgba(255,255,255,0.03)">' + '<p style="margin:0 0 6px;font-weight:700">' + esc(isAr ? "خطوات التحدي بين الأصدقاء:" : "Steps to Challenge Friends:") + '</p>' + '<ul style="margin:0;padding-inline-start:18px;line-height:1.6">' + '<li>' + esc(isAr ? "1. ابحث عن المباراة أو الفريق عبر 🔎 واختر المباراة ثم حدّد فريقك (Home أو Away)." : "1. Search via 🔎, pick the match, and choose your side (Home or Away).") + '</li>' + '<li>' + esc(isAr ? "2. اختر صديقك أو اكتب اسمه، ثم أدخل مبلغ التحدي (يجب أن يدخل الطرف الثاني نفس المبلغ بالضبط)." : "2. Pick or type your friend's name, then enter the stake (opponent must enter the exact same amount).") + '</li>' + '<li>' + esc(isAr ? "3. أنشئ التحدي لتوليد كود الدعوة ومشاركته؛ وتُخصم نسبة التطبيق آلياً عند التسوية." : "3. Create the challenge to get and share the invite code; platform fee is deducted automatically on settlement.") + '</li>' + '</ul>' + '</div>',
-                  '<p class="note" style="margin:4px 0 0">' + esc(isAr ? "لم تحدد فريقاً مفضلاً بعد. اختر فريقاً من قائمة الفرق أدناه." : "No favorite team selected yet. Pick one below.") + '</p>')
+              : ('<p class="note" style="margin:4px 0 0">' + esc(isAr ? "لم تحدد فريقاً مفضلاً بعد. اختر فريقاً من قائمة الفرق أدناه." : "No favorite team selected yet. Pick one below.") + '</p>')
             ),
           '</div>',
           '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">',
@@ -544,8 +544,13 @@
                       : ("Pick a match and your team, then enter stake amount (e.g. 1). Opponent must match the exact same amount. App fee (" + (PLATFORM_FEE_RATE * 100) + "%) applies on win or draw.")) +
                   '</p>' +
                   '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px">' +
-                    '<div style="display:flex;gap:6px;align-items:center;min-width:0;grid-column:1 / -1">', '<span aria-hidden="true" style="padding:0 2px;font-size:14px;flex:0 0 auto">🔍</span>', '<input type="search" id="chMatchSearchInput" placeholder="' + esc(isAr ? "ابحث عن مباراة أو فريق..." : "Search match or team...") + '" autocomplete="off" style="flex:1;min-width:0;width:100%;padding:8px;border-radius:8px">', '<button type="button" id="clearChMatchSearchBtn" class="btn" aria-label="' + esc(isAr ? "مسح بحث المباراة" : "Clear match search") + '" title="' + esc(isAr ? "مسح بحث المباراة" : "Clear match search") + '" style="padding:8px 10px;flex:0 0 auto">✕</button>', '</div>', '<select id="chMatchSelect" style="padding:8px;border-radius:8px;min-width:0;grid-column:1 / -1">',
-                      '<option value="">' + esc(isAr ? "جاري تحميل المباريات..." : "Loading matches...") + '</option>' +
+                    '<div style="display:flex;gap:6px;align-items:center;min-width:0;grid-column:1 / -1">' +
+                      '<span aria-hidden="true" style="padding:0 2px;font-size:14px;flex:0 0 auto">🔍</span>' +
+                      '<input type="search" id="chMatchSearchInput" placeholder="' + esc(isAr ? "ابحث عن مباراة أو فريق..." : "Search match or team...") + '" autocomplete="off" style="flex:1;min-width:0;width:100%;padding:8px;border-radius:8px">' +
+                      '<button type="button" id="clearChMatchSearchBtn" class="btn" aria-label="' + esc(isAr ? "مسح بحث المباراة" : "Clear match search") + '" title="' + esc(isAr ? "مسح بحث المباراة" : "Clear match search") + '" style="padding:8px 10px;flex:0 0 auto">✕</button>' +
+                    '</div>' +
+                    '<select id="chMatchSelect" style="padding:8px;border-radius:8px;min-width:0;grid-column:1 / -1">' +
+                      '<option value="">' + esc(isAr ? "اختر مباراة..." : "Select a match...") + '</option>' +
                     '</select>' +
                     '<select id="chSideSelect" style="padding:8px;border-radius:8px">' +
                       '<option value="home">' + esc(isAr ? "أختار الفريق الأول (Home)" : "Pick Home Team") + '</option>' +
@@ -554,22 +559,20 @@
                     '<input type="number" id="chStakeInput" min="0.5" step="0.5" value="1" placeholder="' + esc(isAr ? "قيمة التحدي ($)" : "Stake amount ($)") + '" style="padding:8px;border-radius:8px">' +
                     '<input type="text" id="chOpponentName" placeholder="' + esc(isAr ? "اسم المتحدَّى من القائمة أو يدوياً" : "Selected or typed opponent") + '" style="padding:8px;border-radius:8px">' +
                   '</div>' +
-                  '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">' +
-                    '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0">',
-                      '<button type="button" id="toggleChallengeGuideBtn" class="btn" style="padding:6px 12px">' + esc(isAr ? "كيف يعمل التحدي؟" : "How Challenge Works?") + '</button>',
-                    '</div>',
-                    '<div id="challengeGuideBox" style="display:none;padding:10px 12px;margin:0 0 10px;border-radius:8px;border:1px solid rgba(255,255,255,0.14);background:rgba(255,255,255,0.03)">' +
-                      '<p style="margin:0 0 6px;font-weight:700">' + esc(isAr ? "خطوات التحدي بين الأصدقاء:" : "Steps to Challenge Friends:") + '</p>' +
-                      '<ul style="margin:0;padding-inline-start:18px;line-height:1.6">' +
-                        '<li>' + esc(isAr ? "1. ابحث عن المباراة أو الفريق عبر 🔎 واختر المباراة ثم حدّد فريقك (Home أو Away)." : "1. Search via 🔎, pick the match, and choose your side (Home or Away).") + '</li>' +
-                        '<li>' + esc(isAr ? "2. اختر صديقك أو اكتب اسمه، ثم أدخل مبلغ التحدي (يجب أن يدخل الطرف الثاني نفس المبلغ بالضبط)." : "2. Pick or type your friend\'s name, then enter the stake (opponent must enter the exact same amount).") + '</li>' +
-                        '<li>' + esc(isAr ? "3. أنشئ التحدي لتوليد كود الدعوة ومشاركته؛ وتُخصم نسبة التطبيق آلياً عند التسوية." : "3. Create the challenge to get and share the invite code; platform fee is deducted automatically on settlement.") + '</li>' +
-                      '</ul>' +
-                    '</div>',
+                  '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center">' +
+                    '<button type="button" id="toggleChallengeGuideBtn" class="btn" style="padding:6px 12px">' + esc(isAr ? "كيف يعمل التحدي؟" : "How Challenge Works?") + '</button>' +
                     '<button type="button" id="createChallengeBtn" class="btn">' + esc(isAr ? "إرسال/إنشاء التحدي وتوليد كود الدعوة" : "Send/Create Challenge & Code") + '</button>' +
                     '<a class="btn" href="#/pay" style="padding:8px 12px">' +
                       esc(isAr ? ("إرسال مبلغ التحدي إلى PayPal (" + OWNER_NAME + ")") : ("Send Stake to PayPal (" + OWNER_NAME + ")")) +
                     '</a>' +
+                  '</div>' +
+                  '<div id="challengeGuideBox" style="display:none;padding:10px 12px;margin-top:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.14);background:rgba(255,255,255,0.03)">' +
+                    '<p style="margin:0 0 6px;font-weight:700">' + esc(isAr ? "خطوات التحدي بين الأصدقاء:" : "Steps to Challenge Friends:") + '</p>' +
+                    '<ul style="margin:0;padding-inline-start:18px;line-height:1.6">' +
+                      '<li>' + esc(isAr ? "1. ابحث عن المباراة أو الفريق عبر 🔎 واختر المباراة ثم حدّد فريقك (Home أو Away)." : "1. Search via 🔎, pick the match, and choose your side (Home or Away).") + '</li>' +
+                      '<li>' + esc(isAr ? "2. اختر صديقك أو اكتب اسمه، ثم أدخل مبلغ التحدي (يجب أن يدخل الطرف الثاني نفس المبلغ بالضبط)." : "2. Pick or type your friend's name, then enter the stake (opponent must enter the exact same amount).") + '</li>' +
+                      '<li>' + esc(isAr ? "3. أنشئ التحدي لتوليد كود الدعوة ومشاركته؛ وتُخصم نسبة التطبيق آلياً عند التسوية." : "3. Create the challenge to get and share the invite code; platform fee is deducted automatically on settlement.") + '</li>' +
+                    '</ul>' +
                   '</div>' +
                   '<div id="challengeInviteBox" style="margin-top:10px"></div>' +
                   '<div style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.12)">' +
@@ -580,6 +583,7 @@
                       '<input type="text" id="acceptOpponentName" placeholder="' + esc(isAr ? "اسمك كمتحدٍ ثانٍ" : "Your opponent name") + '" style="width:160px;padding:8px;border-radius:8px">' +
                       '<button type="button" id="acceptChallengeBtn" class="btn">' + esc(isAr ? "تأكيد ومطابقة المبلغ" : "Match & Join") + '</button>' +
                     '</div>' +
+                    '<div id="acceptChallengeStatus" class="note" style="margin-top:6px"></div>' +
                   '</div>' +
                 '</div>'
               )
@@ -600,17 +604,257 @@
             )
           : ''
         ),
-        '<div class="card" style="padding:14px">',
-          '<b>🏆 ' + esc(isAr ? "سجل التحديات الحالية والنتائج" : "Active & Settled Challenges") + '</b>',
-          '<div id="challengesList" style="margin-top:8px"></div>',
-        '</div>',
+        '<div class="card" style="padding:14px">' +
+          '<b>🏆 ' + esc(isAr ? "سجل التحديات الحالية والنتائج" : "Active & Settled Challenges") + '</b>' +
+          '<div id="challengesList" style="margin-top:8px"></div>' +
+        '</div>' +
       '</div>'
     ].join("");
+
+    var fallbackTeams = [
+      { id: "wydad", name: "الوداد الرياضي (Wydad AC)", league: "Botola Pro" },
+      { id: "raja", name: "الرجاء الرياضي (Raja CA)", league: "Botola Pro" },
+      { id: "far", name: "الجيش الملكي (AS FAR)", league: "Botola Pro" },
+      { id: "rsb", name: "نهضة بركان (RS Berkane)", league: "Botola Pro" },
+      { id: "real-madrid", name: "Real Madrid", league: "La Liga" },
+      { id: "barcelona", name: "FC Barcelona", league: "La Liga" },
+      { id: "man-city", name: "Manchester City", league: "Premier League" },
+      { id: "arsenal", name: "Arsenal", league: "Premier League" }
+    ];
+    var fallbackMatches = [
+      { id: "m-derby-botola", league: "Botola Pro", homeId: "wydad", awayId: "raja", homeName: "الوداد الرياضي (Wydad AC)", awayName: "الرجاء الرياضي (Raja CA)", date: "Today" },
+      { id: "m-clasico", league: "La Liga", homeId: "real-madrid", awayId: "barcelona", homeName: "Real Madrid", awayName: "FC Barcelona", date: "Today" },
+      { id: "m-epl", league: "Premier League", homeId: "man-city", awayId: "arsenal", homeName: "Manchester City", awayName: "Arsenal", date: "Upcoming" }
+    ];
+
+    var allTeams = fallbackTeams.slice();
+    var allMatches = fallbackMatches.slice();
+
+    function populateTeamsSelect(filterText) {
+      var sel = view.querySelector("#favTeamSelect");
+      if (!sel) return;
+      var q = String(filterText || "").trim().toLowerCase();
+      var lg = String(leagueCode || "").trim().toLowerCase();
+      var byLeague = allTeams;
+      if (lg && lg !== "all") {
+        var matchedLg = allTeams.filter(function (t) {
+          var tLg = String(t.league || "").toLowerCase();
+          var tId = String(t.id || "").toLowerCase();
+          return tLg.indexOf(lg) !== -1 || tId.indexOf(lg) !== -1;
+        });
+        if (matchedLg.length) byLeague = matchedLg;
+      }
+      var list = byLeague.filter(function (t) {
+        if (!q) return true;
+        return String(t.name || "").toLowerCase().indexOf(q) !== -1 || String(t.league || "").toLowerCase().indexOf(q) !== -1;
+      });
+      if (!list.length && q) {
+        list = allTeams.filter(function (t) {
+          return String(t.name || "").toLowerCase().indexOf(q) !== -1 || String(t.league || "").toLowerCase().indexOf(q) !== -1;
+        });
+      }
+      if (!list.length) list = byLeague.length ? byLeague : allTeams;
+      var currentVal = (favTeam && favTeam.id) || sel.value || "";
+      var opts = ["<option value=\"\">" + esc(isAr ? "اختر فريقك المفضل..." : "Select favorite team...") + "</option>"];
+      list.forEach(function (t) {
+        var selected = currentVal && String(currentVal) === String(t.id) ? " selected" : "";
+        opts.push("<option value=\"" + esc(t.id) + "\" data-name=\"" + esc(t.name) + "\" data-league=\"" + esc(t.league || "") + "\"" + selected + ">" + esc(t.name + (t.league ? (" (" + t.league + ")") : "")) + "</option>");
+      });
+      sel.innerHTML = opts.join("");
+    }
+
+    function populateMatchesSelect(filterText) {
+      var sel = view.querySelector("#chMatchSelect");
+      if (!sel) return;
+      var q = String(filterText || "").trim().toLowerCase();
+      var list = allMatches.filter(function (m) {
+        if (!q) return true;
+        var label = [m.homeName, m.awayName, m.league].filter(Boolean).join(" ").toLowerCase();
+        return label.indexOf(q) !== -1;
+      });
+      var opts = ['<option value="">' + esc(isAr ? "اختر مباراة..." : "Select a match...") + '</option>'];
+      list.forEach(function (m) {
+        var label = (m.homeName || "Home") + " vs " + (m.awayName || "Away") + (m.league ? (" [" + m.league + "]") : "");
+        opts.push('<option value="' + esc(m.id) + '" data-home="' + esc(m.homeName || "Home") + '" data-away="' + esc(m.awayName || "Away") + '" data-league="' + esc(m.league || "") + '">' + esc(label) + '</option>');
+      });
+      sel.innerHTML = opts.join("");
+    }
+
+    function applyDataSource(rawData) {
+      if (!rawData || typeof rawData !== "object") return;
+      var tMap = buildTeamsMap(rawData);
+      var collected = collectMatches(rawData, tMap, "");
+      if (collected && collected.length) {
+        allMatches = collected;
+        var seenTeams = Object.create(null);
+        var extractedTeams = [];
+        Object.keys(tMap).forEach(function (k) {
+          var entry = tMap[k];
+          if (!entry || !entry.name) return;
+          var key = String(entry.name).toLowerCase();
+          if (seenTeams[key]) return;
+          seenTeams[key] = true;
+          extractedTeams.push({ id: k, name: entry.name, league: entry.league || "" });
+        });
+        if (extractedTeams.length) allTeams = extractedTeams;
+      }
+      populateTeamsSelect((view.querySelector("#favTeamSearchInput") && view.querySelector("#favTeamSearchInput").value) || "");
+      populateMatchesSelect((view.querySelector("#chMatchSearchInput") && view.querySelector("#chMatchSearchInput").value) || "");
+    }
+
+    function renderChallenges() {
+      var listEl = view.querySelector("#challengesList");
+      if (listEl) {
+        challenges = readJson(STORAGE_KEYS.challenges, []);
+        if (!challenges.length) {
+          listEl.innerHTML = '<p class="note" style="margin:4px 0 0">' + esc(isAr ? "لا توجد تحديات مسجلة بعد." : "No challenges recorded yet.") + '</p>';
+        } else {
+          listEl.innerHTML = challenges.map(function (ch) {
+            var sCalc = calcSettlement(ch.stake, ch.feeRate);
+            var statusLabel = ch.status === "settled"
+              ? (isAr ? "محسوم" : "Settled")
+              : (ch.matched ? (isAr ? "متطابق وجاهز" : "Matched") : (isAr ? "بانتظار مطابقة المبلغ" : "Awaiting Match"));
+            return (
+              '<div style="padding:10px;margin-bottom:8px;border-radius:8px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);font-size:12px">' +
+                '<div><b>' + esc(ch.matchLabel || ch.id) + '</b> — <span style="opacity:.8">' + esc(statusLabel) + '</span></div>' +
+                '<div style="margin-top:4px;opacity:.9">' +
+                  esc((isAr ? "الطرف الأول: " : "Creator: ") + (ch.creatorName || "-") + " (" + (ch.creatorSide || "home") + ") | " + (isAr ? "الطرف الثاني: " : "Opponent: ") + (ch.opponentName || "-") + " | " + (isAr ? "المبلغ: $" : "Stake: $") + ch.stake + " | " + (isAr ? "صافي الفائز: $" : "Net Win: $") + sCalc.winnerPayout) +
+                '</div>' +
+                '<div style="margin-top:4px;font-family:monospace;opacity:.85">ID: ' + esc(ch.id) + '</div>' +
+              '</div>'
+            );
+          }).join("");
+        }
+      }
+
+      var ownerBox = view.querySelector("#ownerSettlementList");
+      if (ownerBox) {
+        var settledList = (readJson(STORAGE_KEYS.challenges, []) || []);
+        if (!settledList.length) {
+          ownerBox.innerHTML = '<p class="note">' + esc(isAr ? "لا توجد تحديات للتسوية." : "No challenges to settle.") + '</p>';
+        } else {
+          ownerBox.innerHTML = settledList.map(function (ch) {
+            var ev = evaluateChallenge(ch, null);
+            return (
+              '<div style="padding:8px 10px;margin-bottom:6px;border-radius:8px;background:rgba(56,189,248,.08);font-size:12px">' +
+                '<b>' + esc(ch.id) + '</b>: ' + esc(ch.matchLabel || "") + ' — ' +
+                esc((isAr ? "المبلغ: $" : "Stake: $") + ev.stake + " | " + (isAr ? "صافي الفائز: $" : "Winner Net: $") + ev.winnerPayout + " | " + (isAr ? "عمولة التطبيق: $" : "Fee: $") + ev.feeAmount) +
+              '</div>'
+            );
+          }).join("");
+        }
+      }
+    }
+
+    populateTeamsSelect("");
+    populateMatchesSelect("");
+    renderChallenges();
+
+    if (window.SMM_STATIC_DATA) {
+      applyDataSource(window.SMM_STATIC_DATA);
+    } else if (typeof fetch === "function") {
+      fetch("./data/static.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+        if (d) applyDataSource(d);
+      }).catch(function () {});
+    }
+
+
+    (function applyBalancedButtonSizing() {
+      var btns = view.querySelectorAll("button.btn, a.btn");
+      btns.forEach(function (el) {
+        if (el.id === "clearFavTeamSearchBtn" || el.id === "clearChMatchSearchBtn") {
+          el.style.setProperty("width", "36px", "important");
+          el.style.setProperty("min-width", "36px", "important");
+          el.style.setProperty("max-width", "36px", "important");
+          el.style.setProperty("height", "36px", "important");
+          el.style.setProperty("padding", "0", "important");
+          el.style.setProperty("font-size", "13px", "important");
+          el.style.setProperty("line-height", "1", "important");
+          el.style.setProperty("flex", "0 0 36px", "important");
+          el.style.setProperty("display", "inline-flex", "important");
+          el.style.setProperty("align-items", "center", "important");
+          el.style.setProperty("justify-content", "center", "important");
+          return;
+        }
+        if (el.id === "openChallengePanelBtn") {
+          el.style.setProperty("width", "auto", "important");
+          el.style.setProperty("min-width", "200px", "important");
+          el.style.setProperty("max-width", "100%", "important");
+          el.style.setProperty("height", "auto", "important");
+          el.style.setProperty("padding", "8px 14px", "important");
+          el.style.setProperty("font-size", "13px", "important");
+          el.style.setProperty("line-height", "1.35", "important");
+          el.style.setProperty("display", "inline-flex", "important");
+          el.style.setProperty("align-items", "center", "important");
+          el.style.setProperty("justify-content", "center", "important");
+          return;
+        }
+        el.style.setProperty("width", "auto", "important");
+        el.style.setProperty("max-width", "100%", "important");
+        el.style.setProperty("height", "auto", "important");
+        el.style.setProperty("padding", "7px 12px", "important");
+        el.style.setProperty("font-size", "13px", "important");
+        el.style.setProperty("line-height", "1.35", "important");
+        el.style.setProperty("white-space", "normal", "important");
+        el.style.setProperty("text-align", "center", "important");
+        if (el.tagName === "A") {
+          el.style.setProperty("display", "inline-flex", "important");
+          el.style.setProperty("align-items", "center", "important");
+          el.style.setProperty("justify-content", "center", "important");
+        }
+      });
+    })();
+
     var saveFavBtn = view.querySelector("#saveFavTeamBtn");
     var favSel = view.querySelector("#favTeamSelect");
+    var searchInp = view.querySelector("#favTeamSearchInput");
+    var clearSearchBtn = view.querySelector("#clearFavTeamSearchBtn");
+    var toggleGuideBtn = view.querySelector("#toggleChallengeGuideBtn");
+    var guideBox = view.querySelector("#challengeGuideBox");
     var toggleOwnerBtn = view.querySelector("#toggleOwnerBtn");
     var activateSubBtn = view.querySelector("#activateSubBtn");
     var deactivateSubBtn = view.querySelector("#deactivateSubBtn");
+    var openChallengePanelBtn = view.querySelector("#openChallengePanelBtn");
+    var challengePanel = view.querySelector("#challengePanel");
+    var chMatchSearchInput = view.querySelector("#chMatchSearchInput");
+    var clearChMatchSearchBtn = view.querySelector("#clearChMatchSearchBtn");
+    var createChallengeBtn = view.querySelector("#createChallengeBtn");
+    var acceptChallengeBtn = view.querySelector("#acceptChallengeBtn");
+
+    if (searchInp) {
+      searchInp.addEventListener("input", function () {
+        populateTeamsSelect(searchInp.value);
+      });
+    }
+    if (clearSearchBtn && searchInp) {
+      clearSearchBtn.addEventListener("click", function () {
+        searchInp.value = "";
+        populateTeamsSelect("");
+        searchInp.focus();
+      });
+    }
+    if (chMatchSearchInput) {
+      chMatchSearchInput.addEventListener("input", function () {
+        populateMatchesSelect(chMatchSearchInput.value);
+      });
+    }
+    if (clearChMatchSearchBtn && chMatchSearchInput) {
+      clearChMatchSearchBtn.addEventListener("click", function () {
+        chMatchSearchInput.value = "";
+        populateMatchesSelect("");
+        chMatchSearchInput.focus();
+      });
+    }
+    if (openChallengePanelBtn && challengePanel) {
+      openChallengePanelBtn.addEventListener("click", function () {
+        challengePanel.style.display = (challengePanel.style.display === "none") ? "block" : "none";
+      });
+    }
+    if (toggleGuideBtn && guideBox) {
+      toggleGuideBtn.addEventListener("click", function () {
+        guideBox.style.display = (guideBox.style.display === "none" || !guideBox.style.display) ? "block" : "none";
+      });
+    }
     if (saveFavBtn && favSel) {
       saveFavBtn.addEventListener("click", function () {
         var opt = favSel.options[favSel.selectedIndex];
@@ -620,8 +864,8 @@
         } else {
           writeJson(STORAGE_KEYS.favTeam, {
             id: val,
-            name: opt ? opt.getAttribute("data-name") || opt.textContent : val,
-            league: opt ? opt.getAttribute("data-league") || "" : ""
+            name: (opt && (opt.getAttribute("data-name") || opt.textContent)) || val,
+            league: (opt && opt.getAttribute("data-league")) || ""
           });
         }
         emitState({ favTeamId: val });
@@ -679,425 +923,102 @@
         }
       });
     });
-  var SIIFOOTBALL_API_URL = "";
-  function mergeSiifootballData(baseData, extra) {
-    var out = Object.assign({}, baseData || {});
-    if (!extra || typeof extra !== "object") return out;
-    out.teams = Object.assign({}, (baseData && baseData.teams) || {}, extra.teams || {});
-    var baseMbl = (baseData && baseData.matches_by_league) || {};
-    var extraMbl = extra.matches_by_league || {};
-    var mergedMbl = Object.assign({}, baseMbl);
-    Object.keys(extraMbl).forEach(function (lg) {
-      var a = Array.isArray(mergedMbl[lg]) ? mergedMbl[lg] : [];
-      var b = Array.isArray(extraMbl[lg]) ? extraMbl[lg] : [];
-      mergedMbl[lg] = a.concat(b);
-    });
-    out.matches_by_league = mergedMbl;
-    var baseMatches = Array.isArray(baseData && baseData.matches) ? baseData.matches : [];
-    var extraMatches = Array.isArray(extra.matches) ? extra.matches : [];
-    out.matches = baseMatches.concat(extraMatches);
-    return out;
-  }
-  function loadCombinedMatchData() {
-    var apiUrl = String((typeof window !== "undefined" && window.SIIFOOTBALL_API_URL) || SIIFOOTBALL_API_URL || (typeof localStorage !== "undefined" && localStorage.getItem("smm.siifootballApiUrl")) || "").trim();
-    if (window.SMM_STATIC && Array.isArray(window.SMM_STATIC.teams)) return Promise.resolve(window.SMM_STATIC);
-    return fetch("data/static.json", { cache: "no-store" })
-      .then(function (r) { return r.ok ? r.json() : {}; })
-      .catch(function () { return {}; })
-      .then(function (baseData) {
-        if (!apiUrl) return baseData;
-        return fetch(apiUrl, { cache: "no-store" })
-          .then(function (r) { return r.ok ? r.json() : null; })
-          .then(function (extData) { return mergeSiifootballData(baseData, extData); })
-          .catch(function () { return baseData; });
-      });
-  }
-
-    loadCombinedMatchData()
-      .then(function (r) { return r.ok ? r.json() : {}; })
-      .then(function (data) {
-        var teamsMap = buildTeamsMap(data || {});
-        var matches = collectMatches(data || {}, teamsMap, leagueCode);
-        if (!matches.length && leagueCode) {
-          matches = collectMatches(data || {}, teamsMap, "");
-        }
-        if (favSel) {
-          var allTeamOptions = [];
-          Object.keys(teamsMap).forEach(function (k) {
-            var item = teamsMap[k];
-            if (!item) return;
-            var tName = item.name || k;
-            var tLeague = item.league || "";
-            allTeamOptions.push({
-              id: String(item.id || k),
-              name: String(tName),
-              league: String(tLeague)
-            });
-          });
-          allTeamOptions.sort(function (a, b) {
-            return a.name.localeCompare(b.name, isAr ? "ar" : "en");
-          });
-
-          var searchInput = view.querySelector("#favTeamSearchInput");
-          var clearSearchBtn = view.querySelector("#clearFavTeamSearchBtn");
-          var savedFavId = (favTeam && favTeam.id) ? String(favTeam.id) : "";
-
-          function renderTeamOptions(queryText, autoPickFirst) {
-            var q = String(queryText || "").trim().toLowerCase();
-            var filtered = !q
-              ? allTeamOptions
-              : allTeamOptions.filter(function (t) {
-                  return t.name.toLowerCase().indexOf(q) !== -1 ||
-                         t.league.toLowerCase().indexOf(q) !== -1 ||
-                         t.id.toLowerCase().indexOf(q) !== -1;
-                });
-
-            var optsHtml = ['<option value="">' + esc(isAr ? "اختر فريقك المفضل..." : "Select favorite team...") + '</option>'];
-            filtered.forEach(function (t) {
-              var label = t.name + (t.league ? " [" + t.league + "]" : "");
-              optsHtml.push(
-                '<option value="' + esc(t.id) + '" data-name="' + esc(t.name) + '" data-league="' + esc(t.league) + '">' +
-                  esc(label) +
-                '</option>'
-              );
-            });
-            favSel.innerHTML = optsHtml.join("");
-
-            if (q && autoPickFirst && filtered.length > 0) {
-              favSel.value = filtered[0].id;
-            } else if (savedFavId && filtered.some(function (t) { return t.id === savedFavId; })) {
-              favSel.value = savedFavId;
-            } else if (filtered.length === 1) {
-              favSel.value = filtered[0].id;
-            } else {
-              favSel.value = "";
-            }
-          }
-
-          renderTeamOptions(searchInput ? searchInput.value : "", false);
-
-          if (searchInput && !searchInput.dataset.boundFilter) {
-            searchInput.dataset.boundFilter = "1";
-            searchInput.addEventListener("input", function () {
-              renderTeamOptions(searchInput.value, true);
-            });
-            searchInput.addEventListener("keydown", function (ev) {
-              if (ev.key === "Enter" && favSel.value && saveFavBtn) {
-                ev.preventDefault();
-                saveFavBtn.click();
-              }
-            });
-          }
-
-          if (clearSearchBtn && !clearSearchBtn.dataset.boundClear) {
-            clearSearchBtn.dataset.boundClear = "1";
-            clearSearchBtn.addEventListener("click", function () {
-              if (searchInput) {
-                searchInput.value = "";
-                searchInput.focus();
-              }
-              renderTeamOptions("", false);
-            });
-          }
-        }
-        var matchSel = view.querySelector("#chMatchSelect");
+    if (createChallengeBtn) {
+      createChallengeBtn.addEventListener("click", function () {
+        var mSel = view.querySelector("#chMatchSelect");
         var sideSel = view.querySelector("#chSideSelect");
         var stakeInp = view.querySelector("#chStakeInput");
-        var calcBox = view.querySelector("#chCalcPreview");
-        var createBtn = view.querySelector("#createChallengeBtn");
-        var guideBtn = view.querySelector("#toggleChallengeGuideBtn");
-        var guideBox = view.querySelector("#challengeGuideBox");
-        if (guideBtn && guideBox) {
-          guideBtn.addEventListener("click", function () {
-            var isHidden = guideBox.style.display === "none";
-            guideBox.style.display = isHidden ? "" : "none";
-          });
-        }
-        var openPanelBtn = view.querySelector("#openChallengePanelBtn");
-        var panelEl = view.querySelector("#challengePanel");
-        if (openPanelBtn && panelEl) {
-          openPanelBtn.addEventListener("click", function () {
-            var hidden = panelEl.style.display === "none";
-            panelEl.style.display = hidden ? "" : "none";
-          });
-        }
-        if (matchSel) {
-          var matchSearchInp = view.querySelector("#chMatchSearchInput");
-          var clearMatchSearchBtn = view.querySelector("#clearChMatchSearchBtn");
-
-          function renderMatchOptions(queryText) {
-            var q = String(queryText || "").trim().toLowerCase();
-            var filteredMatches = !matches.length
-              ? []
-              : (!q
-                  ? matches
-                  : matches.filter(function (m) {
-                      var label = (m.label || (m.homeName || "") + " vs " + (m.awayName || "") || m.id || "").toLowerCase();
-                      return label.indexOf(q) !== -1;
-                    }));
-
-            if (!matches.length) {
-              matchSel.innerHTML = '<option value="">' + esc(isAr ? "لا توجد مباريات متاحة حالياً" : "No matches available") + '</option>';
-              return;
-            }
-
-            if (!filteredMatches.length) {
-              matchSel.innerHTML = '<option value="">' + esc(isAr ? "لا توجد مباريات مطابقة للبحث" : "No matching matches") + '</option>';
-              return;
-            }
-
-            matchSel.innerHTML = filteredMatches.map(function (m) {
-              return '<option value="' + esc(m.id) + '">' + esc(m.label) + '</option>';
-            }).join("");
-
-            if (q && filteredMatches.length > 0) {
-              matchSel.value = filteredMatches[0].id;
-            }
+        var oppInp = view.querySelector("#chOpponentName");
+        var inviteBox = view.querySelector("#challengeInviteBox");
+        var mOpt = mSel && mSel.options[mSel.selectedIndex];
+        var matchId = (mSel && mSel.value) || "";
+        var homeName = (mOpt && mOpt.getAttribute("data-home")) || "Home";
+        var awayName = (mOpt && mOpt.getAttribute("data-away")) || "Away";
+        var leagueLg = (mOpt && mOpt.getAttribute("data-league")) || leagueCode;
+        var stakeVal = Number(stakeInp && stakeInp.value);
+        if (!matchId || !Number.isFinite(stakeVal) || stakeVal < 0.5) {
+          if (inviteBox) {
+            inviteBox.innerHTML = '<p class="note" style="color:#f87171">' + esc(isAr ? "اختر مباراة وأدخل مبلغ تحدٍ صالح (0.5 أو أكثر)." : "Pick a match and enter a valid stake (>= 0.5).") + '</p>';
           }
-
-          renderMatchOptions(matchSearchInp ? matchSearchInp.value : "");
-
-          if (matchSearchInp && !matchSearchInp.dataset.boundMatchFilter) {
-            matchSearchInp.dataset.boundMatchFilter = "1";
-            matchSearchInp.addEventListener("input", function () {
-              renderMatchOptions(matchSearchInp.value);
-            });
-          }
-
-          if (clearMatchSearchBtn && !clearMatchSearchBtn.dataset.boundClearMatch) {
-            clearMatchSearchBtn.dataset.boundClearMatch = "1";
-            clearMatchSearchBtn.addEventListener("click", function () {
-              if (matchSearchInp) {
-                matchSearchInp.value = "";
-                matchSearchInp.focus();
-              }
-              renderMatchOptions("");
-            });
-          }
+          return;
         }
-        function refreshSideLabelsAndCalc() {
-          var selectedMatch = matches.find(function (m) { return m.id === (matchSel && matchSel.value); }) || matches[0];
-          if (sideSel && selectedMatch) {
-            var prevVal = sideSel.value || "home";
-            sideSel.innerHTML =
-              '<option value="home"' + (prevVal === "home" ? " selected" : "") + '>' + esc((isAr ? "الفريق الأول: " : "Home: ") + selectedMatch.homeName) + '</option>' +
-              '<option value="away"' + (prevVal === "away" ? " selected" : "") + '>' + esc((isAr ? "الفريق الثاني: " : "Away: ") + selectedMatch.awayName) + '</option>';
-          }
-          if (calcBox) {
-            var s = calcSettlement(stakeInp ? stakeInp.value : 1, PLATFORM_FEE_RATE);
-            calcBox.innerHTML = isAr
-              ? ('قيمة كل طرف: <b>$' + s.stake + '</b> (يجب أن يدفع الطرف الثاني نفس القيمة <b>$' + s.stake + '</b>) | ' +
-                 'إجمالي الرهان: <b>$' + s.totalPool + '</b> | عمولة التطبيق (' + s.ratePercent + '%): <b>$' + s.feeAmount + '</b><br>' +
-                 '🏆 عند الفوز يستلم الفائز: <b>$' + s.winnerPayout + '</b> | 🤝 عند التعادل يسترد كل طرف: <b>$' + s.drawRefundEach + '</b>')
-              : ('Each side stake: <b>$' + s.stake + '</b> (exact match required) | Pool: <b>$' + s.totalPool + '</b> | Fee (' + s.ratePercent + '%): <b>$' + s.feeAmount + '</b><br>' +
-                 '🏆 Winner net payout: <b>$' + s.winnerPayout + '</b> | 🤝 Draw refund each: <b>$' + s.drawRefundEach + '</b>');
-          }
+        var chId = "CH-" + Date.now().toString(36).toUpperCase();
+        var chObj = normalizeChallenge({
+          id: chId,
+          matchId: matchId,
+          matchLabel: homeName + " vs " + awayName,
+          homeName: homeName,
+          awayName: awayName,
+          league: leagueLg,
+          creatorName: sub.memberName || (isAr ? "مشترك" : "Member"),
+          creatorSide: (sideSel && sideSel.value) || "home",
+          creatorMethod: sub.payoutMethod || "PayPal",
+          creatorAccount: sub.payoutAccount || "",
+          opponentName: (oppInp && oppInp.value.trim()) || "",
+          opponentMethod: (oppInp && oppInp.getAttribute("data-payout-method")) || "PayPal",
+          opponentAccount: (oppInp && oppInp.getAttribute("data-payout-account")) || "",
+          stake: stakeVal,
+          feeRate: PLATFORM_FEE_RATE,
+          status: "open",
+          matched: false,
+          createdAt: new Date().toISOString()
+        });
+        var curList = readJson(STORAGE_KEYS.challenges, []);
+        curList.unshift(chObj);
+        writeJson(STORAGE_KEYS.challenges, curList);
+        if (typeof sbUpsertChallenge === "function") {
+          try { sbUpsertChallenge(chObj); } catch (e) {}
         }
-        refreshSideLabelsAndCalc();
-        if (matchSel) matchSel.addEventListener("change", refreshSideLabelsAndCalc);
-        if (stakeInp) stakeInp.addEventListener("input", refreshSideLabelsAndCalc);
-        if (createBtn) {
-          createBtn.addEventListener("click", function () {
-            var mObj = matches.find(function (m) { return m.id === (matchSel && matchSel.value); }) || matches[0];
-            var stakeVal = Number(stakeInp && stakeInp.value);
-            if (!mObj || !Number.isFinite(stakeVal) || stakeVal <= 0) return;
-            var sideVal = (sideSel && sideSel.value) || "home";
-            var oppInput = view.querySelector("#chOpponentName");
-            var oppName = (oppInput && oppInput.value.trim()) || "";
-            var oppMethod = (oppInput && oppInput.getAttribute("data-payout-method")) || "PayPal";
-            var oppAccount = (oppInput && oppInput.getAttribute("data-payout-account")) || "";
-            var newCh = {
-              id: "CH-" + Date.now().toString(36).toUpperCase(),
-              matchId: mObj.id,
-              matchLabel: mObj.homeName + " vs " + mObj.awayName,
-              homeName: mObj.homeName,
-              awayName: mObj.awayName,
-              creatorName: sub.memberName || (isAr ? "مستخدم" : "User"),
-              creatorMethod: sub.payoutMethod || "PayPal",
-              creatorAccount: sub.payoutAccount || "",
-              opponentName: oppName,
-              opponentMethod: oppMethod,
-              opponentAccount: oppAccount,
-              opponentMatched: false,
-              creatorSide: sideVal,
-              stake: stakeVal,
-              feeRate: PLATFORM_FEE_RATE,
-              createdAt: new Date().toISOString()
-            };
-            newCh.inviteCode = makeChallengeCode(newCh);
-            var updated = [newCh].concat(readJson(STORAGE_KEYS.challenges, []));
-            writeJson(STORAGE_KEYS.challenges, updated);
-          sbUpsertChallenge(newCh);
-            emitState({ challengeCreated: newCh.id });
-            render(view);
-          });
+        var inviteCode = makeChallengeCode(chObj);
+        if (inviteBox) {
+          inviteBox.innerHTML =
+            '<div style="padding:10px;border-radius:8px;border:1px solid rgba(34,197,94,.4);background:rgba(34,197,94,.08);font-size:12px">' +
+              '<div><b>' + esc(isAr ? "تم إنشاء التحدي — كود الدعوة:" : "Challenge Created — Invite Code:") + '</b></div>' +
+              '<div style="display:flex;gap:8px;align-items:center;margin-top:6px;flex-wrap:wrap">' +
+                '<input type="text" id="challengeInviteCode" readonly value="' + esc(chObj.id) + '" style="flex:1;min-width:140px;padding:6px 8px;border-radius:6px;font-family:monospace">' +
+                '<button type="button" id="copyChallengeCodeBtn" class="btn" style="padding:6px 10px">' + esc(isAr ? "نسخ الكود" : "Copy Code") + '</button>' +
+                '<span id="copyChallengeCodeStatus" class="note"></span>' +
+              '</div>' +
+              '<div class="note" style="margin-top:6px;word-break:break-all">Token: ' + esc(inviteCode) + '</div>' +
+            '</div>';
         }
-        var acceptBtn = view.querySelector("#acceptChallengeBtn");
-        if (acceptBtn) {
-          acceptBtn.addEventListener("click", function () {
-            var cid = (view.querySelector("#acceptChallengeId") && view.querySelector("#acceptChallengeId").value.trim()) || "";
-            var enteredStake = Number(view.querySelector("#acceptStakeInput") && view.querySelector("#acceptStakeInput").value);
-            var oppName = (view.querySelector("#acceptOpponentName") && view.querySelector("#acceptOpponentName").value.trim()) || (sub.memberName || (isAr ? "المتحدي الثاني" : "Opponent"));
-            var msgEl = view.querySelector("#acceptMsg");
-            var list = readJson(STORAGE_KEYS.challenges, []);
-            var target = list.find(function (item) {
-              return item.id.toLowerCase() === cid.toLowerCase() || (item.inviteCode && item.inviteCode.toLowerCase() === cid.toLowerCase());
-            });
-            if (!target) {
-              if (msgEl) msgEl.innerHTML = '<span style="color:#f87171">' + esc(isAr ? "لم يتم العثور على التحدي بهذا المعرّف." : "Challenge ID not found.") + '</span>';
-              return;
-            }
-            if (!Number.isFinite(enteredStake) || Math.abs(enteredStake - Number(target.stake)) > 0.0001) {
-              if (msgEl) {
-                msgEl.innerHTML = '<span style="color:#f87171">' + esc(
-                  isAr
-                    ? ("يجب إدخال نفس قيمة التحدي بالضبط ($" + target.stake + ") لقبول التحدي.")
-                    : ("You must enter the exact same stake amount ($" + target.stake + ").")
-                ) + '</span>';
-              }
-              return;
-            }
-            target.opponentMatched = true;
-            target.opponentName = oppName;
-            target.opponentMethod = sub.payoutMethod || "PayPal";
-            target.opponentAccount = sub.payoutAccount || "";
-            writeJson(STORAGE_KEYS.challenges, list);
-          sbUpsertChallenge(target);
-            emitState({ challengeAccepted: target.id });
-            render(view);
-          });
-        }
-        var matchById = Object.create(null);
-        matches.forEach(function (m) { matchById[m.id] = m; });
-        var currentChallenges = mergeChallenges(readJson(STORAGE_KEYS.challenges, []), []);
-        writeJson(STORAGE_KEYS.challenges, currentChallenges);
-        if (!view.__sbPulled) {
-          view.__sbPulled = true;
-          sbPullChallenges().then(function (remoteList) {
-            if (!Array.isArray(remoteList)) return;
-            var merged = mergeChallenges(readJson(STORAGE_KEYS.challenges, []), remoteList);
-            writeJson(STORAGE_KEYS.challenges, merged);
-            if (view && view.isConnected) render(view);
-          });
-        }
-        var listBox = view.querySelector("#challengesList");
-        if (listBox) {
-          if (!currentChallenges.length) {
-            listBox.innerHTML = '<p class="empty">' + esc(isAr ? "لا توجد تحديات مسجلة بعد." : "No challenges recorded yet.") + '</p>';
-          } else {
-            listBox.innerHTML = currentChallenges.map(function (rawCh) {
-              var ch = normalizeChallenge(rawCh);
-              if (!ch) return "";
-              var mObj = matchById[ch.matchId] || null;
-              var ev;
-              try {
-                ev = evaluateChallenge(ch, mObj) || { status: "pending" };
-              } catch (e) {
-                ev = { status: "pending" };
-              }
-              var pickedTeam = ch.creatorSide === "home" ? ch.homeName : ch.awayName;
-              var oppTeam = ch.creatorSide === "home" ? ch.awayName : ch.homeName;
-              var statusBadge = "";
-              if (ev.status === "pending") {
-                statusBadge = isAr ? "⏳ بانتظار نتيجة المباراة" : "⏳ Awaiting match result";
-              } else if (ev.outcome === "draw") {
-                statusBadge = isAr ? ("🤝 تعادل — استرداد $" + ev.refundEach + " لكل طرف (بعد خصم $" + ev.fee + ")") : ("🤝 Draw — $" + ev.refundEach + " refund each");
-              } else {
-                statusBadge = isAr ? ("🏆 الفائز: " + ev.winnerName + " — صافي المستحق: $" + ev.payout + " (عمولة $" + ev.fee + ")") : ("🏆 Winner: " + ev.winnerName + " — Net: $" + ev.payout);
-              }
-              return (
-                '<div class="card" style="margin-bottom:10px;padding:12px">' +
-                  '<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">' +
-                    '<b>' + esc(ch.matchLabel) + '</b>' +
-                    '<span style="font-size:12px;opacity:.85">' + esc(ch.id) + ' | $' + esc(ch.stake) + ' × 2</span>' +
-                  '</div>' +
-                  '<div style="font-size:12px;margin-top:6px">' +
-                    esc(isAr
-                      ? (ch.creatorName + " اختار: " + pickedTeam + " | الطرف المنافس (" + (ch.opponentName || "بانتظار الانضمام") + "): " + oppTeam + (ch.opponentMatched ? " [مطابق للمبلغ ✅]" : " [بانتظار مطابقة المبلغ]"))
-                      : (ch.creatorName + " picked: " + pickedTeam + " vs " + oppTeam)) +
-                  '</div>' +
-                  '<div style="font-size:12px;margin-top:4px;font-weight:700">' + esc(statusBadge) + '</div>' +
-                  '<div style="font-size:11px;margin-top:6px;opacity:.8;word-break:break-all">' +
-                    esc(isAr ? "كود الدعوة: " : "Invite Code: ") + '<code>' + esc(ch.inviteCode || ch.id) + '</code>' +
-                  '</div>' +
-                '</div>'
-              );
-            }).join("");
-          }
-        }
-        var paidInp = view.querySelector("#ownerPaidAmountInput");
-        var modeSel = view.querySelector("#ownerTxModeSelect");
-        var calcRes = view.querySelector("#ownerAutoCalcResult");
-        function updateOwnerAutoCalc() {
-          if (!calcRes) return;
-          var amt = Math.max(0, Number(paidInp && paidInp.value) || 0);
-          var mode = (modeSel && modeSel.value) || "refund";
-          var rate = PLATFORM_FEE_RATE;
-          if (mode === "win_pool") {
-            var pool = +(amt * 2).toFixed(2);
-            var fee = +(pool * rate).toFixed(2);
-            var net = +(pool - fee).toFixed(2);
-            calcRes.innerHTML = "المقتطع للتطبيق: $" + fee + " | الواجب إرساله للفائز: $" + net;
-          } else if (mode === "draw_pool") {
-            var feeEach = +(amt * rate).toFixed(2);
-            var refundEach = +(amt - feeEach).toFixed(2);
-            calcRes.innerHTML = "المقتطع لكل طرف: $" + feeEach + " | الواجب رده لكل طرف: $" + refundEach;
-          } else {
-            var feeOne = +(amt * rate).toFixed(2);
-            var refundOne = +(amt - feeOne).toFixed(2);
-            calcRes.innerHTML = "المقتطع للتطبيق: $" + feeOne + " | الواجب رده للمستخدم: $" + refundOne;
-          }
-        }
-        updateOwnerAutoCalc();
-        if (paidInp) paidInp.addEventListener("input", updateOwnerAutoCalc);
-        if (modeSel) modeSel.addEventListener("change", updateOwnerAutoCalc);
-        var ownerBox = view.querySelector("#ownerSettlementList");
-        if (ownerBox) {
-          if (!currentChallenges.length) {
-            ownerBox.innerHTML = '<p class="empty">' + esc(isAr ? "لا توجد تحديات لتسويتها حالياً." : "No challenges to settle yet.") + '</p>';
-          } else {
-            ownerBox.innerHTML = currentChallenges.map(function (ch) {
-              var mObj = matchById[ch.matchId] || null;
-              var ev = evaluateChallenge(ch, mObj);
-              var winnerSide = ev.winnerSide;
-              var recipientName = "";
-              var recipientMethod = "";
-              var recipientAcc = "";
-              if (winnerSide && winnerSide === ch.creatorSide) {
-                recipientName = ch.creatorName;
-                recipientMethod = ch.creatorMethod || "PayPal";
-                recipientAcc = ch.creatorAccount || (isAr ? "غير مسجل" : "N/A");
-              } else if (winnerSide && winnerSide !== ch.creatorSide) {
-                recipientName = ch.opponentName || (isAr ? "الطرف الثاني" : "Opponent");
-                recipientMethod = ch.opponentMethod || "PayPal";
-                recipientAcc = ch.opponentAccount || (isAr ? "غير مسجل" : "N/A");
-              }
-              var settlementLine = "";
-              if (ev.status === "pending") {
-                settlementLine = isAr ? "المباراة لم تُحسم بعد في static.json." : "Match result not available yet.";
-              } else if (ev.outcome === "draw") {
-                settlementLine = isAr
-                  ? ("إرجاع $" + ev.refundEach + " إلى " + ch.creatorName + " (" + (ch.creatorMethod || "PayPal") + ": " + (ch.creatorAccount || "-") + ") وإرجاع $" + ev.refundEach + " إلى " + (ch.opponentName || "الطرف الثاني") + " (" + (ch.opponentMethod || "PayPal") + ": " + (ch.opponentAccount || "-") + ") | عمولة المالك (" + OWNER_NAME + "): $" + ev.fee)
-                  : ("Refund $" + ev.refundEach + " to each side | Owner fee: $" + ev.fee);
-              } else {
-                settlementLine = isAr
-                  ? ("إرسال $" + ev.payout + " إلى الفائز " + recipientName + " عبر " + recipientMethod + " (" + recipientAcc + ") | عمولة المالك (" + OWNER_NAME + "): $" + ev.fee)
-                  : ("Send $" + ev.payout + " to " + recipientName + " via " + recipientMethod + " (" + recipientAcc + ") | Owner fee: $" + ev.fee);
-              }
-              return (
-                '<div style="padding:8px 10px;margin-bottom:8px;border-radius:8px;background:rgba(255,255,255,.04);font-size:12px">' +
-                  '<div><b>' + esc(ch.id) + ' — ' + esc(ch.matchLabel) + '</b></div>' +
-                  '<div style="margin-top:4px">' + esc(settlementLine) + '</div>' +
-                '</div>'
-              );
-            }).join("");
-          }
-        }
-      })
-      .catch(function () {
-        var listBox = view.querySelector("#challengesList");
-        if (listBox) listBox.innerHTML = '<p class="empty">' + esc(isAr ? "تعذر تحميل بيانات المباريات والفرق." : "Failed to load matches/teams data.") + '</p>';
+        renderChallenges();
       });
+    }
+    if (acceptChallengeBtn) {
+      acceptChallengeBtn.addEventListener("click", function () {
+        var idInp = view.querySelector("#acceptChallengeId");
+        var stakeInp = view.querySelector("#acceptStakeInput");
+        var nameInp = view.querySelector("#acceptOpponentName");
+        var statusEl = view.querySelector("#acceptChallengeStatus");
+        var targetId = String((idInp && idInp.value) || "").trim();
+        var enteredStake = Number(stakeInp && stakeInp.value);
+        var oppName = String((nameInp && nameInp.value) || sub.memberName || "").trim();
+        var curList = readJson(STORAGE_KEYS.challenges, []);
+        var idx = curList.findIndex(function (item) { return String(item.id) === targetId; });
+        if (idx === -1) {
+          if (statusEl) statusEl.textContent = isAr ? "لم يتم العثور على معرّف التحدي." : "Challenge ID not found.";
+          return;
+        }
+        var target = curList[idx];
+        if (!Number.isFinite(enteredStake) || Math.abs(enteredStake - Number(target.stake)) > 0.0001) {
+          if (statusEl) statusEl.textContent = isAr ? ("يجب إدخال نفس مبلغ التحدي بالضبط ($" + target.stake + ").") : ("Must enter exact same stake ($" + target.stake + ").");
+          return;
+        }
+        target.matched = true;
+        target.status = "matched";
+        target.opponentName = oppName || target.opponentName || (isAr ? "منافس" : "Challenger");
+        target.opponentMethod = sub.payoutMethod || target.opponentMethod || "PayPal";
+        target.opponentAccount = sub.payoutAccount || target.opponentAccount || "";
+        curList[idx] = target;
+        writeJson(STORAGE_KEYS.challenges, curList);
+        if (typeof sbUpsertChallenge === "function") {
+          try { sbUpsertChallenge(target); } catch (e) {}
+        }
+        if (statusEl) statusEl.textContent = isAr ? "تمت مطابقة المبلغ وتأكيد الانضمام للتحدي بنجاح." : "Stake matched and challenge joined.";
+        renderChallenges();
+      });
+    }
   }
   view.addEventListener("click", function (ev) {
   var btn = ev.target && ev.target.closest && ev.target.closest("#copyChallengeCodeBtn");

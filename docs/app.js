@@ -974,7 +974,24 @@ let mode = "static", ST = null, TEAMS = [], META = null, TOKEN = null, USER = nu
     { keys: ["bolivia"], cc: "bo", flag: "🇧🇴", ar: "بوليفيا", en: "Bolivia" },
     { keys: ["venezuela"], cc: "ve", flag: "🇻🇪", ar: "فنزويلا", en: "Venezuela" },
     { keys: ["costa rica"], cc: "cr", flag: "🇨🇷", ar: "كوستاريكا", en: "Costa Rica" },
-    { keys: ["jamaica"], cc: "jm", flag: "🇯🇲", ar: "جامايكا", en: "Jamaica" }
+    { keys: ["jamaica"], cc: "jm", flag: "🇯🇲", ar: "جامايكا", en: "Jamaica" },
+    { keys: ["andorra"], cc: "ad", flag: "🇦🇩", ar: "أندورا", en: "Andorra" },
+    { keys: ["azerbaijan"], cc: "az", flag: "🇦🇿", ar: "أذربيجان", en: "Azerbaijan" },
+    { keys: ["bosnia"], cc: "ba", flag: "🇧🇦", ar: "البوسنة والهرسك", en: "Bosnia & Herzegovina" },
+    { keys: ["lithuania"], cc: "lt", flag: "🇱🇹", ar: "ليتوانيا", en: "Lithuania" },
+    { keys: ["belarus"], cc: "by", flag: "🇧🇾", ar: "بيلاروسيا", en: "Belarus" },
+    { keys: ["montenegro"], cc: "me", flag: "🇲🇪", ar: "الجبل الأسود", en: "Montenegro" },
+    { keys: ["albania"], cc: "al", flag: "🇦🇱", ar: "ألبانيا", en: "Albania" },
+    { keys: ["san marino"], cc: "sm", flag: "🇸🇲", ar: "سان مارينو", en: "San Marino" },
+    { keys: ["malta"], cc: "mt", flag: "🇲🇹", ar: "مالطا", en: "Malta" },
+    { keys: ["benin"], cc: "bj", flag: "🇧🇯", ar: "بنين", en: "Benin" },
+    { keys: ["cyprus"], cc: "cy", flag: "🇨🇾", ar: "قبرص", en: "Cyprus" },
+    { keys: ["latvia"], cc: "lv", flag: "🇱🇻", ar: "لاتفيا", en: "Latvia" },
+    { keys: ["dominican"], cc: "do", flag: "🇩🇴", ar: "الدومينيكان", en: "Dominican Republic" },
+    { keys: ["\bbl1\b"], cc: "de", flag: "🇩🇪", ar: "ألمانيا", en: "Germany" },
+    { keys: ["\bbsa\b"], cc: "br", flag: "🇧🇷", ar: "البرازيل", en: "Brazil" },
+    { keys: ["\belc\b"], cc: "gb-eng", flag: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", ar: "إنجلترا", en: "England" },
+    { keys: ["\bded\b"], cc: "nl", flag: "🇳🇱", ar: "هولندا", en: "Netherlands" }
   ];
 
   function detectCountry(l) {
@@ -990,11 +1007,11 @@ let mode = "static", ST = null, TEAMS = [], META = null, TOKEN = null, USER = nu
     const code = String((l && l.code) || "");
     const name = String((l && l.name) || "").toLowerCase();
     const hay = (code + " " + name).toLowerCase();
-    if (code === "WC" || code === "EC" || /world cup|world-cup|eurobasket|fiba.*cup|nations championship|caf champions|caf confederation/.test(hay)) return "wc";
-    if (/para|blind|amputee|cp-football|cp football|deaf|short-stature|powerchair|ibsa|waff|fipfa|ifcpf|hlpara/.test(hay)) return "para";
+    if (/\b(para[- ]?football|blind|amputee|cp[- ]?football|deaf|short[- ]?stature|powerchair|ibsa)\b|hlpara/i.test(hay)) return "para";
+    if (code === "WC" || /\b(world[- ]?cup|fiba.*world cup|waff world cup)\b/i.test(hay)) return "wc";
     if (/(basketball|volleyball|handball|hockey|rugby|motorsport|formula-1|tennis|athletics|multi-sport|multi sport)/i.test(hay)) return "other";
-    if (["hl12698","hl758174","hl775194","hl630524","hl960712","hl598186","hlnatU23","hlnatU20","hlnatU17"].includes(code) || /u(17|19|20|21|23)|youth|junior/.test(hay)) return "youth";
-    if (["hl38228","hl121626","hl55248","hl70566","hl119073","hl216938","hl595633","hlnatW"].includes(code) || /women|feminine|femenina|frauen|wsl|nwsl/.test(hay)) return "women";
+    if (["hl12698","hl758174","hl775194","hl630524","hl960712","hl598186","hlnatU23","hlnatU20","hlnatU17"].includes(code) || /\bu(17|19|20|21|23)\b|youth|junior/i.test(hay)) return "youth";
+    if (["hl38228","hl121626","hl55248","hl70566","hl119073","hl216938","hl595633","hlnatW"].includes(code) || /women|feminine|femenina|frauen|wsl|nwsl/i.test(hay)) return "women";
     return "men";
   }
 

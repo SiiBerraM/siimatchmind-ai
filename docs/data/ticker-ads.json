@@ -1,0 +1,21 @@
+{
+  "enabled": true,
+  "position": "top",
+  "speedSeconds": 22,
+  "lightMode": "glow",
+  "lightColor": "#facc15",
+  "bgColor": "#0b1326",
+  "bgImage": "",
+  "bgFit": "cover",
+  "bgOpacity": 0.35,
+  "videoUrl": "",
+  "items": [
+    {
+      "badge": "⚡ القمة",
+      "text": "AC Ifriquia 04 (السيد كاريمي) ضد نادي الرعب (السيد ناصر) • الثلاثاء، 1 ديسمبر • 16:30 • الجولة 2 • لعبوا بلا تهراس 😉😎 • برعاية مقهى☕  ناصر 🫖",
+      "logo": "logos/nadi-al-raab.webp",
+      "actionLabel": "التحليل",
+      "actionTab": "analysis"
+    }
+  ]
+}

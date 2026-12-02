@@ -1566,7 +1566,7 @@
       var w = track.scrollWidth / 2;
       if (w > 20) {
         var cur = parseFloat(track.dataset.pos || "0") || 0;
-        cur += 0.25;
+        cur += 0.15;
         if (cur >= w) cur = 0;
         track.dataset.pos = String(cur);
         track.style.transform = "translateX(" + (-cur) + "px)";
@@ -1612,99 +1612,11 @@
     } catch (e) {}
   }
   refreshToday();
-  setInterval(refreshToday, 60000);
+  
 })();
 
 
-(function(){
-  if (window.__SMM_CFG_PATCH_V1) return;
-  window.__SMM_CFG_PATCH_V1 = true;
-  var now = new Date();
-  var todayStr = now.getFullYear() + "-" + String(now.getMonth()+1).padStart(2,"0") + "-" + String(now.getDate()).padStart(2,"0");
-  function fmtMatch(m) {
-    if (!m || typeof m !== "object") return "";
-    var h = m.home_name || m.home || "";
-    var a = m.away_name || m.away || "";
-    if (!h || !a) return "";
-    var hasScore = m.hg !== null && m.hg !== undefined && m.hg !== "" && m.ag !== null && m.ag !== undefined && m.ag !== "";
-    var mid = hasScore ? (m.hg + " - " + m.ag) : (m.time || "اليوم");
-    return String(h).trim() + " [" + String(mid).trim() + "] " + String(a).trim();
-  }
-  async function syncTicker() {
-    try {
-      var res = await fetch("data/static.json?_=" + Date.now(), { cache: "no-store" });
-      var data = await res.json();
-      var matches = (data && data.matches) || {};
-      var resList = Array.isArray(matches.results) ? matches.results.filter(function(x){ return x && x.date === todayStr; }) : [];
-      var todList = Array.isArray(matches.today) ? matches.today : [];
-      var lines = Array.from(new Set((resList.length ? resList : todList).map(fmtMatch).filter(Boolean)));
-      if (!lines.length) return;
-      var text = lines.join("  •  ");
-      var cfg = {
-        enabled: true,
-        position: "top",
-        langDir: "auto",
-        speedSeconds: 24,
-        gapSeconds: 4.5,
-        lightMode: "pulse",
-        lightColor: "#ff0000",
-        bgColor: "#0b1326",
-        bgImage: "",
-        bgFit: "cover",
-        bgOpacity: 0.35,
-        videoUrl: "",
-        team1Logo: "logos/botola-pro-morocco.webp",
-        team2Logo: "logos/ac-ifriquia-04.webp",
-        items: lines,
-        text: text,
-        updatedAt: Date.now()
-      };
-      localStorage.setItem("smm_ticker_auto_today_v1", "1");
-      localStorage.setItem("SMM_TICKER_ADS_OVERRIDE", JSON.stringify(cfg));
-      var wrap = document.getElementById("smmTickerWrap") || document.querySelector(".smm-ticker-wrap");
-      var target = wrap && (wrap.querySelector(".smm-ticker-gold") || wrap.querySelector(".smm-ticker-track") || wrap.firstElementChild);
-      if (wrap) {
-        wrap.classList.add("active");
-        wrap.style.setProperty("display", "flex", "important");
-        wrap.style.setProperty("visibility", "visible", "important");
-        wrap.style.setProperty("opacity", "1", "important");
-      }
-      if (target) {
-        delete target.dataset.origHtml;
-        delete target.dataset.pos;
-        target.textContent = text;
-        target.dataset.origHtml = target.innerHTML;
-      }
-    } catch (e) {}
-  }
-  syncTicker();
-  setInterval(syncTicker, 60000);
-})();
 
 
-(function(){
-  if (window.__SMM_SLOW_TICKER_V1) return;
-  window.__SMM_SLOW_TICKER_V1 = true;
-  var pos = 0;
-  var lastTs = 0;
-  var pxPerSec = 18;
-  function step(ts) {
-    if (!lastTs) lastTs = ts;
-    var dt = Math.min((ts - lastTs) / 1000, 0.1);
-    lastTs = ts;
-    var wrap = document.getElementById("smmTickerWrap") || document.querySelector(".smm-ticker-wrap");
-    var track = wrap && (wrap.querySelector(".smm-ticker-track") || wrap.querySelector(".smm-ticker-gold") || wrap.firstElementChild);
-    if (wrap && track) {
-      track.style.setProperty("animation", "none", "important");
-      track.style.setProperty("transition", "none", "important");
-      var w = track.scrollWidth / 2;
-      if (w > 20) {
-        pos += pxPerSec * dt;
-        if (pos >= w) pos = 0;
-        track.style.setProperty("transform", "translate3d(" + (-pos) + "px, 0, 0)", "important");
-      }
-    }
-    requestAnimationFrame(step);
-  }
-  requestAnimationFrame(step);
-})();
+
+

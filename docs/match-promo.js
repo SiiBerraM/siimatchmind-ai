@@ -516,11 +516,11 @@
     '<div class="smm-ed-row2">',
     '<div class="smm-ed-field">',
     '<label class="smm-ed-label" for="smmEdTeam1">شعار الطرف الأيمن</label>',
-    '<input type="text" id="smmEdTeam1" class="smm-ed-input" placeholder="icons/logo.jpg">',
+    '<input type="text" id="smmEdTeam1" class="smm-ed-input" placeholder="icons/logo.jpg"><select id="smmEdTeam1Pick" class="smm-ed-input" style="margin-top:6px"><option value="">-- اختر شعاراً جاهزاً --</option><option value="icons/logo.jpg">icons/logo.jpg</option><option value="logos/nadi-al-raab.webp">logos/nadi-al-raab.webp</option><option value="logos/ac-ifriquia-04.webp">logos/ac-ifriquia-04.webp</option></select>',
     "</div>",
     '<div class="smm-ed-field">',
     '<label class="smm-ed-label" for="smmEdTeam2">شعار الطرف الأيسر</label>',
-    '<input type="text" id="smmEdTeam2" class="smm-ed-input" placeholder="logos/nadi-al-raab.webp">',
+    '<input type="text" id="smmEdTeam2" class="smm-ed-input" placeholder="logos/nadi-al-raab.webp"><select id="smmEdTeam2Pick" class="smm-ed-input" style="margin-top:6px"><option value="">-- اختر شعاراً جاهزاً --</option><option value="icons/logo.jpg">icons/logo.jpg</option><option value="logos/nadi-al-raab.webp">logos/nadi-al-raab.webp</option><option value="logos/ac-ifriquia-04.webp">logos/ac-ifriquia-04.webp</option></select>',
     "</div>",
     "</div>",
     '<div class="smm-ed-row2">',
@@ -543,7 +543,7 @@
     "</div>",
     '<div class="smm-ed-field">',
     '<label class="smm-ed-label" for="smmEdText">نص الإعلان (اتركه فارغاً لإخفاء الشريط)</label>',
-    '<textarea id="smmEdText" class="smm-ed-textarea" placeholder="اكتب إعلانك هنا... أو اتركه فارغاً لإخفائه"></textarea>',
+    '<div class="smm-ed-field"><label class="smm-ed-label" for="smmEdJsonSrc">ملف JSON للمباريات والنتائج</label><div style="display:flex;gap:6px"><input type="text" id="smmEdJsonSrc" class="smm-ed-input" value="data/static.json" placeholder="data/static.json"><button type="button" id="smmEdFetchJsonBtn" class="smm-ed-btn" style="white-space:nowrap">سحب من JSON</button></div></div><textarea id="smmEdText" class="smm-ed-textarea" placeholder="اكتب إعلانك هنا... أو اتركه فارغاً لإخفائه"></textarea>',
     "</div>",
     '<div class="smm-ed-actions">',
     '<button type="button" class="smm-ed-btn smm-ed-save" id="smmEdSaveBtn">حفظ وعرض</button>',
@@ -987,4 +987,87 @@
   document.addEventListener("DOMContentLoaded", syncTickerDirection);
   window.addEventListener("load", syncTickerDirection);
   setInterval(syncTickerDirection, 120);
+})();
+
+(function attachSmmJsonAndCrestHelpers(){
+  if (window.__SMM_JSON_CREST_HELPER_BOUND) return;
+  window.__SMM_JSON_CREST_HELPER_BOUND = true;
+
+  function bindCrestSelect(selectId, inputId) {
+    var sel = document.getElementById(selectId);
+    var inp = document.getElementById(inputId);
+    if (!sel || !inp) return;
+    sel.addEventListener("change", function () {
+      if (sel.value) inp.value = sel.value;
+    });
+  }
+
+  function extractMatchSummaries(raw) {
+    var list = [];
+    if (!raw) return list;
+    if (Array.isArray(raw.matches)) list = list.concat(raw.matches);
+    if (Array.isArray(raw.fixtures)) list = list.concat(raw.fixtures);
+    if (raw.teams && typeof raw.teams === "object") {
+      Object.keys(raw.teams).forEach(function (k) {
+        var t = raw.teams[k];
+        if (!t) return;
+        if (Array.isArray(t.last_results)) {
+          t.last_results.slice(0, 3).forEach(function (r) {
+            var opp = r.opponent_name || r.opponent || "";
+            var name = (t.team && t.team.name) || k;
+            var g1 = (r.gf !== undefined && r.gf !== null) ? r.gf : "";
+            var g2 = (r.ga !== undefined && r.ga !== null) ? r.ga : "";
+            var sc = (g1 !== "" && g2 !== "") ? (g1 + "-" + g2) : (r.result || "نتيجة");
+            if (name && opp) list.push(name + " [" + sc + "] " + opp);
+          });
+        }
+        if (Array.isArray(t.upcoming)) {
+          t.upcoming.slice(0, 2).forEach(function (u) {
+            var h = u.home_name || u.home || "";
+            var a = u.away_name || u.away || "";
+            var sc = (u.hg !== null && u.hg !== undefined && u.ag !== null && u.ag !== undefined)
+              ? (u.hg + "-" + u.ag)
+              : (u.time || u.date || "VS");
+            if (h && a) list.push(h + " [" + sc + "] " + a);
+          });
+        }
+      });
+    }
+    if (raw.analyses && typeof raw.analyses === "object") {
+      Object.keys(raw.analyses).slice(0, 12).forEach(function (k) {
+        var item = raw.analyses[k];
+        var h = item && item.home && item.home.name;
+        var a = item && item.away && item.away.name;
+        var mls = item && item.prediction && item.prediction.most_likely_score;
+        var sc = (mls && mls.home !== undefined && mls.away !== undefined)
+          ? (mls.home + "-" + mls.away)
+          : "VS";
+        if (h && a) list.push(h + " [" + sc + "] " + a);
+      });
+    }
+    return Array.from(new Set(list)).slice(0, 20);
+  }
+
+  document.addEventListener("click", function (e) {
+    if (!e.target || e.target.id !== "smmEdFetchJsonBtn") return;
+    var srcInput = document.getElementById("smmEdJsonSrc");
+    var txtArea = document.getElementById("smmEdText");
+    var url = (srcInput && srcInput.value.trim()) || "data/static.json";
+    fetch(url + (url.indexOf("?") === -1 ? "?t=" : "&t=") + Date.now(), { cache: "no-store" })
+      .then(function (res) { if (!res.ok) throw new Error("HTTP " + res.status); return res.json(); })
+      .then(function (json) {
+        var lines = extractMatchSummaries(json);
+        if (txtArea && lines.length) {
+          txtArea.value = lines.join(" • ");
+        }
+      })
+      .catch(function (err) {
+        console.warn("SMM JSON sync error:", err);
+      });
+  });
+
+  document.addEventListener("DOMContentLoaded", function () {
+    bindCrestSelect("smmEdTeam1Pick", "smmEdTeam1");
+    bindCrestSelect("smmEdTeam2Pick", "smmEdTeam2");
+  });
 })();

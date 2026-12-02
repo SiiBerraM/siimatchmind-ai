@@ -1396,3 +1396,185 @@
   }
   setTimeout(loadAllTeamsIntoSelectors, 800);
 })();
+
+
+(function(){
+  if (window.__SMM_AUTO_TODAY_MODE_BOUND) return;
+  window.__SMM_AUTO_TODAY_MODE_BOUND = true;
+
+  var STORAGE_KEY = "smm_ticker_auto_today_v1";
+
+  function getTodayKeys() {
+    var now = new Date();
+    var yyyy = now.getFullYear();
+    var mm = String(now.getMonth() + 1).padStart(2, "0");
+    var dd = String(now.getDate()).padStart(2, "0");
+    var mNoZero = String(now.getMonth() + 1);
+    var dNoZero = String(now.getDate());
+    return [
+      yyyy + "-" + mm + "-" + dd,
+      dd + "/" + mm + "/" + yyyy,
+      yyyy + "/" + mm + "/" + dd,
+      dd + "-" + mm + "-" + yyyy,
+      yyyy + "-" + mNoZero + "-" + dNoZero
+    ];
+  }
+
+  function matchesTodayDate(obj, keys) {
+    if (!obj || typeof obj !== "object") return false;
+    var candidates = [
+      obj.date, obj.match_date, obj.fixture_date, obj.day,
+      obj.timestamp, obj.time, obj.kickoff, obj.utcDate, obj.start_time
+    ];
+    for (var i = 0; i < candidates.length; i++) {
+      var val = candidates[i];
+      if (!val) continue;
+      var s = String(val);
+      for (var k = 0; k < keys.length; k++) {
+        if (s.indexOf(keys[k]) !== -1) return true;
+      }
+    }
+    return false;
+  }
+
+  function formatTodayMatch(item) {
+    if (!item || typeof item !== "object") return "";
+    var home = item.home_name || item.home || item.homeTeam || item.team1 || (item.home_team && item.home_team.name) || "";
+    var away = item.away_name || item.away || item.awayTeam || item.team2 || (item.away_team && item.away_team.name) || "";
+    var hg = item.hg !== undefined ? item.hg : (item.home_goals !== undefined ? item.home_goals : (item.goals_home !== undefined ? item.goals_home : item.gf));
+    var ag = item.ag !== undefined ? item.ag : (item.away_goals !== undefined ? item.away_goals : (item.goals_away !== undefined ? item.goals_away : item.ga));
+    var status = item.status || item.state || item.time || "";
+    if (!home || !away) return "";
+    var scorePart = (hg !== null && hg !== undefined && hg !== "" && ag !== null && ag !== undefined && ag !== "")
+      ? (hg + " - " + ag)
+      : (status || "اليوم");
+    return String(home).trim() + " [" + String(scorePart).trim() + "] " + String(away).trim();
+  }
+
+  function extractTodayLines(data) {
+    var keys = getTodayKeys();
+    var todayLines = [];
+    var fallbackLines = [];
+    if (!data || typeof data !== "object") return [];
+
+    ["matches", "results", "fixtures", "live_matches", "recent_matches", "upcoming_matches"].forEach(function(arrKey){
+      if (!Array.isArray(data[arrKey])) return;
+      data[arrKey].forEach(function(item){
+        var line = formatTodayMatch(item);
+        if (!line) return;
+        fallbackLines.push(line);
+        if (matchesTodayDate(item, keys)) todayLines.push(line);
+      });
+    });
+
+    if (data.teams && typeof data.teams === "object") {
+      var entries = Array.isArray(data.teams)
+        ? data.teams.map(function(v, i){ return [String(i), v]; })
+        : Object.keys(data.teams).map(function(k){ return [k, data.teams[k]]; });
+
+      entries.forEach(function(pair){
+        var entry = pair[1];
+        if (!entry || typeof entry !== "object") return;
+        var tm = (entry.team && typeof entry.team === "object") ? entry.team : entry;
+        var tName = tm.name || tm.team_name || tm.title || pair[0];
+
+        ["last_results", "upcoming", "matches", "fixtures"].forEach(function(subKey){
+          if (!Array.isArray(entry[subKey])) return;
+          entry[subKey].forEach(function(r){
+            if (!r || typeof r !== "object") return;
+            var opp = r.opponent_name || r.opponent || r.away_name || r.away || "";
+            var h = r.home_name || r.home || tName;
+            var a = r.away_name || r.away || opp;
+            var sc = (r.gf !== undefined && r.ga !== undefined)
+              ? (r.gf + "-" + r.ga)
+              : ((r.hg !== undefined && r.ag !== undefined) ? (r.hg + "-" + r.ag) : (r.score || r.result || r.time || ""));
+            if (h && a) {
+              var line = String(h).trim() + (sc ? " [" + sc + "] " : " vs ") + String(a).trim();
+              fallbackLines.push(line);
+              if (matchesTodayDate(r, keys)) todayLines.push(line);
+            }
+          });
+        });
+      });
+    }
+
+    var chosen = todayLines.length ? todayLines : fallbackLines.slice(0, 15);
+    return Array.from(new Set(chosen)).slice(0, 25);
+  }
+
+  function applyAutoTodayText(text) {
+    var txtArea = document.getElementById("smmEdText");
+    if (txtArea) {
+      txtArea.value = text;
+      txtArea.dispatchEvent(new Event("input", { bubbles: true }));
+      txtArea.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+    document.querySelectorAll("[data-smm-ticker], .smm-ticker-text, .smm-promo-text, #smmTickerText").forEach(function(el){
+      el.textContent = text;
+    });
+  }
+
+  function runAutoTodaySync() {
+    var srcInp = document.getElementById("smmEdJsonSrc");
+    var raw = (srcInp && srcInp.value && srcInp.value.trim()) || "data/static.json";
+    var url = raw.indexOf("docs/") === 0 ? raw.slice(5) : raw;
+    url = url + (url.indexOf("?") === -1 ? "?t=" : "&t=") + Date.now();
+
+    fetch(url, { cache: "no-store" })
+      .then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function(data){
+        var lines = extractTodayLines(data);
+        if (lines.length) applyAutoTodayText(lines.join("  •  "));
+      })
+      .catch(function(){});
+  }
+
+  function updateBtnState(btn, enabled) {
+    if (!btn) return;
+    btn.setAttribute("aria-pressed", enabled ? "true" : "false");
+    btn.textContent = enabled ? "الوضع التلقائي لليوم: مفعّل" : "تلقائي لنتائج اليوم";
+    btn.style.outline = enabled ? "2px solid #22c55e" : "";
+  }
+
+  function injectAutoTodayButton() {
+    if (document.getElementById("smmEdAutoTodayBtn")) return;
+    var fetchBtn = document.getElementById("smmEdFetchJsonBtn");
+    var anchor = (fetchBtn && fetchBtn.parentElement) || document.getElementById("smmEdText");
+    if (!anchor) return;
+
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.id = "smmEdAutoTodayBtn";
+    btn.className = (fetchBtn && fetchBtn.className) || "smm-ed-btn";
+    btn.style.whiteSpace = "nowrap";
+
+    var enabled = localStorage.getItem(STORAGE_KEY) === "1";
+    updateBtnState(btn, enabled);
+
+    btn.addEventListener("click", function(e){
+      e.preventDefault();
+      var nextState = localStorage.getItem(STORAGE_KEY) !== "1";
+      localStorage.setItem(STORAGE_KEY, nextState ? "1" : "0");
+      updateBtnState(btn, nextState);
+      if (nextState) runAutoTodaySync();
+    });
+
+    if (fetchBtn && fetchBtn.parentElement) {
+      fetchBtn.parentElement.appendChild(btn);
+    } else if (anchor.parentElement) {
+      anchor.parentElement.insertBefore(btn, anchor);
+    }
+
+    if (enabled) runAutoTodaySync();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", injectAutoTodayButton);
+  } else {
+    injectAutoTodayButton();
+  }
+  setTimeout(injectAutoTodayButton, 700);
+  setInterval(function(){
+    if (localStorage.getItem(STORAGE_KEY) === "1") runAutoTodaySync();
+  }, 180000);
+})();

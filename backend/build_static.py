@@ -52,6 +52,9 @@ def build():
         if t.get("league"):
             by_league.setdefault(t["league"], []).append(t["id"])
     for code, ids in by_league.items():
+        if len(ids) > 60:
+            print("skip", code, len(ids), "teams (too many pairs)")
+            continue
         pack = {}
         for h in ids:
             for w in ids:

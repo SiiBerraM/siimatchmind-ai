@@ -1545,8 +1545,8 @@
 
 
 (function(){
-  if (window.__SMM_FORCE_LOOP_V4) return;
-  window.__SMM_FORCE_LOOP_V4 = true;
+  if (window.__SMM_FORCE_LOOP_V5) return;
+  window.__SMM_FORCE_LOOP_V5 = true;
   setInterval(function(){
     var wrap = document.getElementById("smmTickerWrap") || document.querySelector(".smm-ticker-wrap");
     var track = wrap && (wrap.querySelector(".smm-ticker-track") || wrap.querySelector(".smm-ticker-gold") || wrap.firstElementChild);
@@ -1679,4 +1679,32 @@
   }
   syncTicker();
   setInterval(syncTicker, 60000);
+})();
+
+
+(function(){
+  if (window.__SMM_SLOW_TICKER_V1) return;
+  window.__SMM_SLOW_TICKER_V1 = true;
+  var pos = 0;
+  var lastTs = 0;
+  var pxPerSec = 18;
+  function step(ts) {
+    if (!lastTs) lastTs = ts;
+    var dt = Math.min((ts - lastTs) / 1000, 0.1);
+    lastTs = ts;
+    var wrap = document.getElementById("smmTickerWrap") || document.querySelector(".smm-ticker-wrap");
+    var track = wrap && (wrap.querySelector(".smm-ticker-track") || wrap.querySelector(".smm-ticker-gold") || wrap.firstElementChild);
+    if (wrap && track) {
+      track.style.setProperty("animation", "none", "important");
+      track.style.setProperty("transition", "none", "important");
+      var w = track.scrollWidth / 2;
+      if (w > 20) {
+        pos += pxPerSec * dt;
+        if (pos >= w) pos = 0;
+        track.style.setProperty("transform", "translate3d(" + (-pos) + "px, 0, 0)", "important");
+      }
+    }
+    requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
 })();

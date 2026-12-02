@@ -1,6 +1,102 @@
 {
- "updated": "2026-12-02T06:59:22.378537+00:00",
+ "updated": "2026-12-02T08:44:36.177890+00:00",
  "items": [
+  {
+   "lang": "en",
+   "source": "The Guardian",
+   "title": "Australia v Colombia: second international women’s football friendly – live",
+   "link": "https://www.theguardian.com/football/live/2026/dec/02/australia-matildas-v-colombia-second-womens-international-football-friendly-live",
+   "date": "2026-12-02T08:24:47+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "'Every cap gets better' - O'Sullivan equals Republic of Ireland record",
+   "link": "https://www.bbc.co.uk/sport/football/articles/cwx2edg02362o?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-02T08:07:20+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "The Guardian",
+   "title": "‘Toxic’ and ‘ludicrous’: Dire form is feeding Manchester United fans’ sense of doom",
+   "link": "https://www.theguardian.com/football/2026/dec/02/toxic-and-ludicrous-dire-form-is-feeding-manchester-united-fans-sense-of-doom",
+   "date": "2026-12-02T08:00:26+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "The Guardian",
+   "title": "Football prophecies: the grandchildren who were correctly predicted to play for their country | The Knowledge",
+   "link": "https://www.theguardian.com/football/2026/dec/02/football-prophecies-the-grandchildren-who-were-correctly-predicted-to-play-for-their-country",
+   "date": "2026-12-02T08:00:25+00:00",
+   "pred": true
+  },
+  {
+   "lang": "en",
+   "source": "The Guardian",
+   "title": "Oli McBurnie works tirelessly for Hull City – now he’s the most in-form striker in Europe",
+   "link": "https://www.theguardian.com/football/2026/dec/02/oli-mcburnie-hull-city-striker-premier-league-table",
+   "date": "2026-12-02T08:00:24+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Contrôlé positif à un test antidopage, Jorginho sera bientôt fixé sur son sort",
+   "link": "https://www.lequipe.fr/Football/Actualites/Controle-positif-a-un-test-antidopage-jorginho-sera-bientot-fixe-sur-son-sort/1747876#at_medium=RSS_feeds",
+   "date": "2026-12-02T07:50:45+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "À quelle heure et sur quelle chaîne voir Francfort-Dortmund en Coupe d'Allemagne ?",
+   "link": "https://www.lequipe.fr/Football/Actualites/A-quelle-heure-et-sur-quelle-chaine-voir-francfort-dortmund-en-coupe-d-allemagne/1747468#at_medium=RSS_feeds",
+   "date": "2026-12-02T07:35:00+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "À quelle heure et sur quelle chaîne voir Real Sociedad - Real Madrid en Liga ?",
+   "link": "https://www.lequipe.fr/Football/Actualites/A-quelle-heure-et-sur-quelle-chaine-voir-real-sociedad-real-madrid-en-liga/1747451#at_medium=RSS_feeds",
+   "date": "2026-12-02T07:20:00+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Comment Éric Cantona a conquis le football anglais",
+   "link": "https://www.lequipe.fr/Football/Actualites/Comment-eric-cantona-a-conquis-le-football-anglais/1747744#at_medium=RSS_feeds",
+   "date": "2026-12-02T07:15:00+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "Lack of cutting edge proves costly for 'surprised' Scotland",
+   "link": "https://www.bbc.co.uk/sport/football/articles/cmqj5gqzw1vqo?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-02T07:11:04+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "À quelle heure et sur quelle chaîne voir Barcelone-Atlético de Madrid en Liga ?",
+   "link": "https://www.lequipe.fr/Football/Actualites/A-quelle-heure-et-sur-quelle-chaine-voir-barcelone-atletico-madrid-en-liga/1747447#at_medium=RSS_feeds",
+   "date": "2026-12-02T07:00:00+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "Title race, Tynecastle teaser & tight margins - Premiership key issues",
+   "link": "https://www.bbc.co.uk/sport/football/articles/cr86876121z2o?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-02T06:57:05+00:00",
+   "pred": false
+  },
   {
    "lang": "en",
    "source": "BBC Sport",
@@ -162,38 +258,6 @@
    "pred": false
   },
   {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "L'Inter Milan remporte son huitième de finale contre le Genoa grâce à un but de Benjamin Pavard",
-   "link": "https://www.lequipe.fr/Football/Actualites/L-inter-milan-remporte-son-huitieme-de-finale-contre-le-genoa-grace-a-un-but-de-benjamin-pavard/1747854#at_medium=RSS_feeds",
-   "date": "2026-12-01T22:21:39+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Le résumé de Bayern Munich - Hertha Berlin en vidéo",
-   "link": "https://www.lequipe.fr/Football/Video/Coupe-d-allemagne-le-resume-de-bayern-munich-hertha-berlin-en-coupe-d-allemagne/20246786#at_medium=RSS_feeds",
-   "date": "2026-12-01T22:14:00+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Mourinho ne digère pas l'expulsion de Bellingham contre Alavés",
-   "link": "https://www.lequipe.fr/Football/Video/Liga-real-madrid-jose-mourinho-ne-digere-toujours-pas-l-expulsion-de-jude-bellingham-contre-alaves-le-pere-de-bellingham-depuis-l-allemagne-a-vu-davantage-de-ch/20246789#at_medium=RSS_feeds",
-   "date": "2026-12-01T22:12:00+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Une finale entre Walid Regragui, Thiago Motta et Dino Toppmöller pour succéder à Franck Haise à la tête du Stade Rennais ?",
-   "link": "https://www.lequipe.fr/Football/Actualites/Une-finale-entre-walid-regragui-thiago-motta-et-dino-toppmoller-pour-succeder-a-franck-haise-a-la-tete-du-stade-rennais/1747853#at_medium=RSS_feeds",
-   "date": "2026-12-01T22:07:35+00:00",
-   "pred": false
-  },
-  {
    "lang": "en",
    "source": "The Guardian",
    "title": "Thomas-Asante keeps up Coventry’s home comforts against stalling Ipswich",
@@ -202,43 +266,11 @@
    "pred": false
   },
   {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "La Tamponnaise jouera son 32e de finale de Coupe de France contre Montpellier à la Mosson plutôt qu'en région parisienne",
-   "link": "https://www.lequipe.fr/Football/Actualites/La-tamponnaise-jouera-son-32e-de-finale-de-coupe-de-france-contre-montpellier-a-la-mosson-plutot-qu-en-region-parisienne/1747851#at_medium=RSS_feeds",
-   "date": "2026-12-01T22:03:28+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "The Guardian",
-   "title": "Scotland face struggle to qualify for Women’s World Cup after Vinberg lifts Sweden",
-   "link": "https://www.theguardian.com/football/2026/dec/01/scotland-sweden-womens-world-cup-playoff-first-leg-match-report",
-   "date": "2026-12-01T21:51:24+00:00",
-   "pred": false
-  },
-  {
    "lang": "en",
    "source": "BBC Sport",
    "title": "Have England made most of lengthy World Cup qualification?",
    "link": "https://www.bbc.co.uk/sport/football/articles/ckyvdgp70qllo?at_medium=RSS&at_campaign=rss",
    "date": "2026-12-01T21:38:17+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "Republic of Ireland's first-leg display 'deserves credit' - Ward",
-   "link": "https://www.bbc.co.uk/sport/articles/cwvg2k15nve0o?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-01T21:24:15+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "The Guardian",
-   "title": "Wilcox the latest fall guy under Ratcliffe as exit exposes cracks at Manchester United  | Jamie Jackson",
-   "link": "https://www.theguardian.com/football/2026/dec/01/wilcox-the-latest-fall-guy-under-ratcliffe-as-exit-exposes-cracks-at-manchester-united",
-   "date": "2026-12-01T19:55:53+00:00",
    "pred": false
   },
   {
@@ -266,14 +298,6 @@
    "pred": false
   },
   {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "Chelsea fans 'entitled' to boo Fofana, says boss Alonso",
-   "link": "https://www.bbc.co.uk/sport/football/articles/c6gm3ny71ydxo?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-01T17:19:10+00:00",
-   "pred": false
-  },
-  {
    "lang": "ar",
    "source": "Hespress Sport",
    "title": "منتخب الشاطئية يهزم أنغولا بـ\"الكان\"",
@@ -287,14 +311,6 @@
    "title": "Clubs could receive vital windfalls for developing Champions League stars",
    "link": "https://www.theguardian.com/football/2026/dec/01/clubs-could-receive-vital-windfalls-for-developing-champions-league-stars",
    "date": "2026-12-01T16:44:54+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "Arsenal 'owed a lot' by VAR - Arteta",
-   "link": "https://www.bbc.co.uk/sport/football/articles/cj1dvzpd63zlo?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-01T16:26:36+00:00",
    "pred": false
   },
   {
@@ -316,14 +332,6 @@
   {
    "lang": "en",
    "source": "The Guardian",
-   "title": "Managers to be allowed VAR-style challenges to refereeing decisions in EFL Trophy",
-   "link": "https://www.theguardian.com/football/2026/dec/01/managers-var-style-challenges-referee-decisions-efl-trophy-football-video-support-fvs",
-   "date": "2026-12-01T10:32:09+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "The Guardian",
    "title": "USWNT World Cup squad projection: who will Emma Hayes take to Brazil?",
    "link": "https://www.theguardian.com/football/2026/dec/01/uswnt-womens-world-cup-squad-projection-roster",
    "date": "2026-12-01T10:00:20+00:00",
@@ -335,14 +343,6 @@
    "title": "Man City's guilty verdict and the growing concerns of their players",
    "link": "https://www.bbc.co.uk/sport/football/articles/cm702j22zwp3o?at_medium=RSS&at_campaign=rss",
    "date": "2026-12-01T09:20:30+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "The Guardian",
-   "title": "How Sirius went from ultimate choke to last-gasp Swedish title triumph",
-   "link": "https://www.theguardian.com/football/2026/dec/01/ik-sirius-allsvenskan-title-triumph-goteborg-hammarby-vasteras-final-day",
-   "date": "2026-12-01T07:00:18+00:00",
    "pred": false
   },
   {

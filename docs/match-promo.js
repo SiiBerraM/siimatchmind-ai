@@ -1566,13 +1566,13 @@
       var w = track.scrollWidth / 2;
       if (w > 20) {
         var cur = parseFloat(track.dataset.pos || "0") || 0;
-        cur += 0.35;
+        cur += 0.25;
         if (cur >= w) cur = 0;
         track.dataset.pos = String(cur);
         track.style.transform = "translateX(" + (-cur) + "px)";
       }
     }
-  }, 24);
+  }, 50);
 })();
 
 

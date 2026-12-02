@@ -246,9 +246,16 @@ def apply_logos(teams_doc):
         lg = str(tm.get("logo") or tm.get("badge") or "").strip()
         if lg.startswith(("http://", "https://")):
             by.setdefault(_n(tm.get("name")), lg)
+    try:
+        for k, v in ((_get("logos.json") or {}).get("teams") or {}).items():
+            lg = str(v.get("badge") or v.get("logo") or "").strip()
+            if lg.startswith(("http://", "https://")):
+                by.setdefault(k.split("|", 1)[-1], lg)
+    except Exception as e:
+        print("logos.json skipped:", str(e)[:80])
     m = 0
     with db.connect() as con:
-        for tid, name in con.execute("SELECT id, name FROM teams WHERE source!=? AND (logo IS NULL OR logo='')", (SOURCE,)).fetchall():
+        for tid, name in con.execute("SELECT id, name FROM teams WHERE source!=? AND (logo IS NULL OR logo='' OR logo LIKE 'https://highlightly.net%')", (SOURCE,)).fetchall():
             lg = by.get(_n(name))
             if lg:
                 m += con.execute("UPDATE teams SET logo=? WHERE id=?", (lg, tid)).rowcount

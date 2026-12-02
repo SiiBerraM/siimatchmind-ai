@@ -1545,8 +1545,8 @@
 
 
 (function(){
-  if (window.__SMM_FORCE_LOOP_V2) return;
-  window.__SMM_FORCE_LOOP_V2 = true;
+  if (window.__SMM_FORCE_LOOP_V3) return;
+  window.__SMM_FORCE_LOOP_V3 = true;
   setInterval(function(){
     var wrap = document.getElementById("smmTickerWrap") || document.querySelector(".smm-ticker-wrap");
     var track = wrap && (wrap.querySelector(".smm-ticker-track") || wrap.querySelector(".smm-ticker-gold") || wrap.firstElementChild);
@@ -1573,4 +1573,44 @@
       }
     }
   }, 24);
+})();
+
+
+(function(){
+  var now = new Date();
+  var todayStr = now.getFullYear() + "-" + String(now.getMonth()+1).padStart(2,"0") + "-" + String(now.getDate()).padStart(2,"0");
+  function fmtMatch(m) {
+    if (!m || typeof m !== "object") return "";
+    var h = m.home_name || m.home || "";
+    var a = m.away_name || m.away || "";
+    if (!h || !a) return "";
+    var hasScore = m.hg !== null && m.hg !== undefined && m.hg !== "" && m.ag !== null && m.ag !== undefined && m.ag !== "";
+    var mid = hasScore ? (m.hg + " - " + m.ag) : (m.time || "اليوم");
+    return String(h).trim() + " [" + String(mid).trim() + "] " + String(a).trim();
+  }
+  async function refreshToday() {
+    try {
+      var res = await fetch("data/static.json?_=" + Date.now(), { cache: "no-store" });
+      var data = await res.json();
+      var matches = (data && data.matches) || {};
+      var resList = Array.isArray(matches.results) ? matches.results.filter(function(x){ return x && x.date === todayStr; }) : [];
+      var todList = Array.isArray(matches.today) ? matches.today : [];
+      var raw = (resList.length ? resList : todList).map(fmtMatch).filter(Boolean);
+      var lines = Array.from(new Set(raw));
+      if (!lines.length) return;
+      var text = lines.join("  •  ");
+      localStorage.setItem("smm_ticker_auto_today_v1", "1");
+      localStorage.setItem("SMM_TICKER_ADS_OVERRIDE", JSON.stringify({ enabled: true, items: lines, text: text, updatedAt: Date.now() }));
+      var wrap = document.getElementById("smmTickerWrap") || document.querySelector(".smm-ticker-wrap");
+      var target = wrap && (wrap.querySelector(".smm-ticker-gold") || wrap.querySelector(".smm-ticker-track") || wrap.firstElementChild);
+      if (wrap) wrap.classList.add("active");
+      if (target) {
+        delete target.dataset.origHtml;
+        target.textContent = text;
+        target.dataset.origHtml = target.innerHTML;
+      }
+    } catch (e) {}
+  }
+  refreshToday();
+  setInterval(refreshToday, 60000);
 })();

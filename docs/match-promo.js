@@ -285,15 +285,12 @@
   var currentConfig = Object.assign({}, DEFAULT_CONFIG);
   var rafId = null;
 
-  function stopScrollLoop() {
-    if (rafId !== null) {
-      cancelAnimationFrame(rafId);
-      rafId = null;
-    }
+  function stopScrollLoop(){
+    if (typeof startScrollLoop === "function") { try { startScrollLoop(); } catch (e) {} }
   }
 
   function startScrollLoop(track, viewport, dir, speedSec, gapSec) {
-    stopScrollLoop();
+    /* keep continuous scroll */
     if (!track || !viewport) return;
     if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       track.style.transform = "translateX(0px)";
@@ -403,7 +400,7 @@
   }
 
   function renderConfig(cfg) {
-    stopScrollLoop();
+    /* keep continuous scroll */
     var data = (cfg && typeof cfg === "object") ? cfg : { enabled: false };
     currentConfig = Object.assign({}, DEFAULT_CONFIG, data);
     placeTicker(currentConfig.position);
@@ -674,6 +671,7 @@
   document.getElementById("smmEdSaveBtn").addEventListener("click", function () {
     var nextCfg = buildConfigFromInputs(false);
     renderConfig(nextCfg);
+    if (typeof startScrollLoop === "function") { try { startScrollLoop(); } catch (e) {} }
     try { localStorage.setItem(OVERRIDE_KEY, JSON.stringify(nextCfg)); } catch (e) {}
     editorBackdrop.classList.remove("open");
   });
@@ -681,6 +679,7 @@
   document.getElementById("smmEdHideBtn").addEventListener("click", function () {
     var nextCfg = buildConfigFromInputs(true);
     renderConfig(nextCfg);
+    if (typeof startScrollLoop === "function") { try { startScrollLoop(); } catch (e) {} }
     try { localStorage.setItem(OVERRIDE_KEY, JSON.stringify(nextCfg)); } catch (e) {}
     editorBackdrop.classList.remove("open");
   });

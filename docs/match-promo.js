@@ -1071,3 +1071,51 @@
     bindCrestSelect("smmEdTeam2Pick", "smmEdTeam2");
   });
 })();
+
+(function(){
+  if (window.__SMM_AUTO_JSON_SYNC_BOUND) return;
+  window.__SMM_AUTO_JSON_SYNC_BOUND = true;
+  function runAutoJsonSync() {
+    var inp = document.getElementById("smmEdJsonSrc");
+    var txt = document.getElementById("smmEdText");
+    var url = (inp && inp.value && inp.value.trim()) || "data/static.json";
+    if (!txt || (txt.value && txt.value.trim().length > 0)) return;
+    fetch(url + (url.indexOf("?") === -1 ? "?t=" : "&t=") + Date.now(), { cache: "no-store" })
+      .then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); })
+      .then(function(data){
+        var list = [];
+        if (Array.isArray(data.matches)) list = list.concat(data.matches);
+        if (Array.isArray(data.fixtures)) list = list.concat(data.fixtures);
+        if (data.teams && typeof data.teams === "object") {
+          Object.keys(data.teams).forEach(function(k){
+            var t = data.teams[k];
+            if (!t) return;
+            if (Array.isArray(t.last_results)) {
+              t.last_results.slice(0,2).forEach(function(r){
+                var n = (t.team && t.team.name) || k;
+                var o = r.opponent_name || r.opponent || "";
+                var sc = (r.gf !== undefined && r.ga !== undefined) ? (r.gf + "-" + r.ga) : (r.result || "نتيجة");
+                if (n && o) list.push(n + " [" + sc + "] " + o);
+              });
+            }
+            if (Array.isArray(t.upcoming)) {
+              t.upcoming.slice(0,1).forEach(function(u){
+                var h = u.home_name || u.home || "";
+                var a = u.away_name || u.away || "";
+                var sc = (u.hg !== null && u.hg !== undefined && u.ag !== null && u.ag !== undefined) ? (u.hg + "-" + u.ag) : (u.time || "VS");
+                if (h && a) list.push(h + " [" + sc + "] " + a);
+              });
+            }
+          });
+        }
+        list = Array.from(new Set(list)).slice(0, 15);
+        if (list.length) txt.value = list.join(" • ");
+      })
+      .catch(function(){});
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", runAutoJsonSync);
+  } else {
+    runAutoJsonSync();
+  }
+})();

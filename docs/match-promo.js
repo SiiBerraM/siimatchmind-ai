@@ -1404,6 +1404,8 @@
 
 
 
+
+
 (function(){
   if (window.__SMM_AUTO_TODAY_MODE_BOUND) return;
   window.__SMM_AUTO_TODAY_MODE_BOUND = true;
@@ -1471,9 +1473,7 @@
     if (wrap) {
       if (enableBanner && text) {
         wrap.classList.add("active");
-        wrap.style.display = "flex";
-        var gold = wrap.querySelector(".smm-ticker-gold");
-        if (gold) gold.textContent = text;
+        wrap.style.removeProperty("display");
       } else {
         wrap.classList.remove("active");
         wrap.style.display = "none";

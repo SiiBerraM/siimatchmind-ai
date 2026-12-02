@@ -126,7 +126,7 @@
     "  background-color:var(--smm-bg);",
     "  background-image:linear-gradient(90deg,rgba(8,14,28,0.88),var(--smm-light-soft) 50%,rgba(8,14,28,0.88));",
     "  border-bottom:1px solid var(--smm-light-soft);",
-    "  backdrop-filter:blur(10px);overflow: visible;",
+    "  backdrop-filter:blur(10px);overflow: hidden;",
     "  font-family:inherit;color:#f8fafc;transition:box-shadow .25s ease,border-color .25s ease;",
     "}",
     ".smm-ticker-wrap::before{",
@@ -155,7 +155,7 @@
     "  box-shadow:0 0 10px var(--smm-light-soft);",
     "}",
     ".smm-ticker-viewport{",
-    "  position:relative;z-index:2;flex:1 1 auto;min-width: auto;height:100%;overflow: visible;",
+    "  position:relative;z-index:2;flex:1 1 auto;min-width: auto;height:100%;overflow: hidden;",
     "  display:flex;align-items:center;",
     "}",
     ".smm-ticker-track{",
@@ -1541,4 +1541,36 @@
   setInterval(function(){
     if (localStorage.getItem(STORAGE_KEY) === "1") runAutoTodaySync();
   }, 180000);
+})();
+
+
+(function(){
+  if (window.__SMM_FORCE_LOOP_V2) return;
+  window.__SMM_FORCE_LOOP_V2 = true;
+  setInterval(function(){
+    var wrap = document.getElementById("smmTickerWrap") || document.querySelector(".smm-ticker-wrap");
+    var track = wrap && (wrap.querySelector(".smm-ticker-track") || wrap.querySelector(".smm-ticker-gold") || wrap.firstElementChild);
+    if (!wrap) return;
+    wrap.style.setProperty("display", "flex", "important");
+    wrap.style.setProperty("visibility", "visible", "important");
+    wrap.style.setProperty("opacity", "1", "important");
+    if (track) {
+      if (!track.dataset.origHtml && track.innerHTML.trim()) {
+        track.dataset.origHtml = track.innerHTML;
+      }
+      if (track.dataset.origHtml && track.innerHTML.indexOf("smm-loop-dup") === -1) {
+        track.innerHTML = track.dataset.origHtml + " <span class=\"smm-loop-dup\" style=\"margin-inline-start:3rem\">" + track.dataset.origHtml + "</span>";
+      }
+      track.style.setProperty("display", "inline-flex", "important");
+      track.style.setProperty("white-space", "nowrap", "important");
+      var w = track.scrollWidth / 2;
+      if (w > 20) {
+        var cur = parseFloat(track.dataset.pos || "0") || 0;
+        cur += 1.2;
+        if (cur >= w) cur = 0;
+        track.dataset.pos = String(cur);
+        track.style.transform = "translateX(" + (-cur) + "px)";
+      }
+    }
+  }, 24);
 })();

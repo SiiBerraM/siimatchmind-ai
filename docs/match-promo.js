@@ -1402,6 +1402,8 @@
 
 
 
+
+
 (function(){
   if (window.__SMM_AUTO_TODAY_MODE_BOUND) return;
   window.__SMM_AUTO_TODAY_MODE_BOUND = true;
@@ -1435,21 +1437,43 @@
     return Array.from(new Set(chosen.filter(Boolean)));
   }
 
+  function syncOverrideStorage(text, enableBanner) {
+    var rawOv = null;
+    try { rawOv = localStorage.getItem("SMM_TICKER_ADS_OVERRIDE"); } catch (e) {}
+    var base = {};
+    if (rawOv) {
+      try { base = JSON.parse(rawOv) || {}; } catch (e) { base = {}; }
+    }
+    base.enabled = !!enableBanner;
+    base.items = enableBanner && text ? [{ text: text }] : [];
+    try { localStorage.setItem("SMM_TICKER_ADS_OVERRIDE", JSON.stringify(base)); } catch (e) {}
+  }
+
   function applyTickerState(text, enableBanner) {
+    syncOverrideStorage(text, enableBanner);
+
     var txtArea = document.getElementById("smmEdText");
     if (txtArea) {
       txtArea.value = enableBanner ? text : "";
       txtArea.dispatchEvent(new Event("input", { bubbles: true }));
       txtArea.dispatchEvent(new Event("change", { bubbles: true }));
     }
-    var btn = document.getElementById(enableBanner ? "smmEdSaveBtn" : "smmEdHideBtn");
-    if (btn) btn.click();
+
+    var saveBtn = document.getElementById("smmEdSaveBtn");
+    var hideBtn = document.getElementById("smmEdHideBtn");
+    if (enableBanner && saveBtn) {
+      saveBtn.click();
+    } else if (!enableBanner && hideBtn) {
+      hideBtn.click();
+    }
 
     var wrap = document.getElementById("smmTickerWrap") || document.querySelector(".smm-ticker-wrap");
     if (wrap) {
-      if (enableBanner) {
+      if (enableBanner && text) {
         wrap.classList.add("active");
         wrap.style.display = "flex";
+        var gold = wrap.querySelector(".smm-ticker-gold");
+        if (gold) gold.textContent = text;
       } else {
         wrap.classList.remove("active");
         wrap.style.display = "none";

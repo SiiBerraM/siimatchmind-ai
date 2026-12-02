@@ -1265,3 +1265,134 @@
     syncTickerFromJson(false);
   }
 })();
+
+
+(function(){
+  if (window.__SMM_ALL_APP_TEAMS_PICKER_BOUND) return;
+  window.__SMM_ALL_APP_TEAMS_PICKER_BOUND = true;
+
+  var LOGOS = ["logos/ac-ifriquia-04.webp","logos/nadi-al-raab.webp","icons/about.jpg","icons/icon-192.png","icons/icon-512-maskable.png","icons/icon-512.png","icons/leagues/men.png","icons/leagues/men.webp","icons/leagues/other.png","icons/leagues/other.webp","icons/leagues/para.png","icons/leagues/para.webp","icons/leagues/wc.png","icons/leagues/wc.webp","icons/leagues/women.png","icons/leagues/women.webp","icons/leagues/youth.png","icons/leagues/youth.webp","icons/logo.jpg","icons/morocco.webp","icons/sponsor-ma-a10.jpg"];
+
+  function slugify(s) {
+    return String(s || "")
+      .toLowerCase()
+      .replace(/[^a-z0-9؀-ۿ]+/g, "-")
+      .replace(/^-|-$/g, "");
+  }
+
+  function findLogoForTeam(name, rawLogo) {
+    if (rawLogo && typeof rawLogo === "string") return rawLogo.trim();
+    var sl = slugify(name);
+    if (sl) {
+      for (var i = 0; i < LOGOS.length; i++) {
+        if (LOGOS[i].toLowerCase().indexOf(sl) !== -1) return LOGOS[i];
+      }
+    }
+    return sl ? ("logos/" + sl + ".webp") : "icons/logo.jpg";
+  }
+
+  function collectTeamsFromAny(obj, out, depth) {
+    if (!obj || depth > 4 || out.length >= 4000) return;
+    if (Array.isArray(obj)) {
+      obj.forEach(function(item){
+        if (typeof item === "string" && item.trim()) {
+          out.push({ name: item.trim(), logo: findLogoForTeam(item.trim(), "") });
+        } else if (item && typeof item === "object") {
+          var n = item.name || item.team_name || item.title || item.club || item.home_name || item.home || (item.team && item.team.name) || "";
+          var l = item.logo || item.crest || item.badge || item.icon || item.image || (item.team && item.team.logo) || "";
+          if (n && String(n).trim()) {
+            out.push({ name: String(n).trim(), logo: findLogoForTeam(n, l) });
+          }
+          collectTeamsFromAny(item, out, depth + 1);
+        }
+      });
+    } else if (typeof obj === "object") {
+      Object.keys(obj).forEach(function(k){
+        collectTeamsFromAny(obj[k], out, depth + 1);
+      });
+    }
+  }
+
+  function fillSelectWithTeams(sel, teams) {
+    if (!sel) return;
+    var currentVal = sel.value;
+    var seen = Object.create(null);
+
+    Array.prototype.forEach.call(sel.options, function(opt){
+      if (opt.value) seen[opt.value] = true;
+    });
+
+    LOGOS.forEach(function(lg){
+      if (!seen[lg]) {
+        seen[lg] = true;
+        var o = document.createElement("option");
+        o.value = lg;
+        o.textContent = "شعار متوفر: " + lg;
+        sel.appendChild(o);
+      }
+    });
+
+    teams.forEach(function(tm){
+      var val = tm.logo;
+      var label = tm.name + " (" + val + ")";
+      var key = tm.name + "::" + val;
+      if (!seen[key]) {
+        seen[key] = true;
+        var o = document.createElement("option");
+        o.value = val;
+        o.textContent = label;
+        o.setAttribute("data-team-name", tm.name);
+        sel.appendChild(o);
+      }
+    });
+
+    if (currentVal) sel.value = currentVal;
+  }
+
+  function attachSelectSync(selectId, inputId) {
+    var sel = document.getElementById(selectId);
+    var inp = document.getElementById(inputId);
+    if (!sel || !inp || sel.__smmBound) return;
+    sel.__smmBound = true;
+    sel.addEventListener("change", function(){
+      if (!sel.value) return;
+      inp.value = sel.value;
+      inp.dispatchEvent(new Event("input", { bubbles: true }));
+      inp.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+  }
+
+  function loadAllTeamsIntoSelectors() {
+    var s1 = document.getElementById("smmEdTeam1Pick");
+    var s2 = document.getElementById("smmEdTeam2Pick");
+    if (!s1 && !s2) return;
+
+    attachSelectSync("smmEdTeam1Pick", "smmEdTeam1");
+    attachSelectSync("smmEdTeam2Pick", "smmEdTeam2");
+
+    var srcInp = document.getElementById("smmEdJsonSrc");
+    var raw = (srcInp && srcInp.value && srcInp.value.trim()) || "data/static.json";
+    var url = raw.indexOf("docs/") === 0 ? raw.slice(5) : raw;
+    url = url + (url.indexOf("?") === -1 ? "?t=" : "&t=") + Date.now();
+
+    fetch(url, { cache: "no-store" })
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(data){
+        var list = [];
+        collectTeamsFromAny(data, list, 0);
+        fillSelectWithTeams(s1, list);
+        fillSelectWithTeams(s2, list);
+      })
+      .catch(function(){
+        fillSelectWithTeams(s1, []);
+        fillSelectWithTeams(s2, []);
+      });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", loadAllTeamsIntoSelectors);
+  } else {
+    loadAllTeamsIntoSelectors();
+  }
+  setTimeout(loadAllTeamsIntoSelectors, 800);
+})();

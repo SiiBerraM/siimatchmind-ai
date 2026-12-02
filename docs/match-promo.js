@@ -1400,6 +1400,8 @@
 
 
 
+
+
 (function(){
   if (window.__SMM_AUTO_TODAY_MODE_BOUND) return;
   window.__SMM_AUTO_TODAY_MODE_BOUND = true;
@@ -1408,10 +1410,7 @@
 
   function getTodayStr() {
     var now = new Date();
-    var yyyy = now.getFullYear();
-    var mm = String(now.getMonth() + 1).padStart(2, "0");
-    var dd = String(now.getDate()).padStart(2, "0");
-    return yyyy + "-" + mm + "-" + dd;
+    return now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
   }
 
   function formatMatch(item) {
@@ -1432,27 +1431,30 @@
     var todayArr = Array.isArray(mObj.today) ? mObj.today : [];
     var resultsArr = Array.isArray(mObj.results) ? mObj.results : [];
     var todayResults = resultsArr.filter(function(r){ return r && r.date === todayStr; });
-
-    var chosen = [];
-    if (todayResults.length) {
-      chosen = todayResults.map(formatMatch);
-    } else if (todayArr.length) {
-      chosen = todayArr.map(formatMatch);
-    } else if (resultsArr.length) {
-      chosen = resultsArr.slice(0, 15).map(formatMatch);
-    }
+    var chosen = todayResults.length ? todayResults.map(formatMatch) : (todayArr.length ? todayArr.map(formatMatch) : resultsArr.slice(0, 15).map(formatMatch));
     return Array.from(new Set(chosen.filter(Boolean)));
   }
 
-  function pushTextToLiveTicker(text, enableBanner) {
+  function applyTickerState(text, enableBanner) {
     var txtArea = document.getElementById("smmEdText");
     if (txtArea) {
       txtArea.value = enableBanner ? text : "";
       txtArea.dispatchEvent(new Event("input", { bubbles: true }));
       txtArea.dispatchEvent(new Event("change", { bubbles: true }));
     }
-    var targetBtn = document.getElementById(enableBanner ? "smmEdSaveBtn" : "smmEdHideBtn");
-    if (targetBtn) targetBtn.click();
+    var btn = document.getElementById(enableBanner ? "smmEdSaveBtn" : "smmEdHideBtn");
+    if (btn) btn.click();
+
+    var wrap = document.getElementById("smmTickerWrap") || document.querySelector(".smm-ticker-wrap");
+    if (wrap) {
+      if (enableBanner) {
+        wrap.classList.add("active");
+        wrap.style.display = "flex";
+      } else {
+        wrap.classList.remove("active");
+        wrap.style.display = "none";
+      }
+    }
   }
 
   function runAutoTodaySync() {
@@ -1465,7 +1467,7 @@
       .then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
       .then(function(data){
         var lines = extractTodayLines(data);
-        if (lines.length) pushTextToLiveTicker(lines.join("  •  "), true);
+        if (lines.length) applyTickerState(lines.join("  •  "), true);
       })
       .catch(function(){});
   }
@@ -1499,7 +1501,7 @@
       if (nextState) {
         runAutoTodaySync();
       } else {
-        pushTextToLiveTicker("", false);
+        applyTickerState("", false);
       }
     });
 

@@ -319,7 +319,7 @@
     }
 
     var dims = measureAndReset();
-    var pxPerSec = 14;
+    var pxPerSec = 28;
     var gapPx = Math.max(140, Math.round(gapSec * pxPerSec));
     var gapEl = track.querySelector(".smm-ticker-gap");
     if (gapEl) gapEl.style.width = gapPx + "px";

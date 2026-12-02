@@ -1119,3 +1119,149 @@
     runAutoJsonSync();
   }
 })();
+
+(function(){
+  if (window.__SMM_LIVE_JSON_TICKER_BOUND) return;
+  window.__SMM_LIVE_JSON_TICKER_BOUND = true;
+
+  function normalizeJsonUrl(raw) {
+    var val = (raw && String(raw).trim()) || "data/static.json";
+    if (val.indexOf("docs/") === 0) val = val.slice(5);
+    return val + (val.indexOf("?") === -1 ? "?t=" : "&t=") + Date.now();
+  }
+
+  function formatMatchItem(item) {
+    if (!item || typeof item !== "object") return "";
+    var home = item.home_name || item.home || item.homeTeam || item.team1 || (item.home_team && item.home_team.name) || "";
+    var away = item.away_name || item.away || item.awayTeam || item.team2 || (item.away_team && item.away_team.name) || "";
+    var hg = item.hg !== undefined ? item.hg : (item.home_goals !== undefined ? item.home_goals : (item.goals_home !== undefined ? item.goals_home : item.gf));
+    var ag = item.ag !== undefined ? item.ag : (item.away_goals !== undefined ? item.away_goals : (item.goals_away !== undefined ? item.goals_away : item.ga));
+    var status = item.status || item.state || item.time || item.date || "";
+
+    if (home && away) {
+      var mid = (hg !== null && hg !== undefined && hg !== "" && ag !== null && ag !== undefined && ag !== "")
+        ? (hg + " - " + ag)
+        : (status || "VS");
+      return String(home).trim() + " (" + String(mid).trim() + ") " + String(away).trim();
+    }
+    return "";
+  }
+
+  function collectMatchesAndResults(data) {
+    var lines = [];
+    var firstPair = null;
+    if (!data || typeof data !== "object") return { lines: lines, firstPair: firstPair };
+
+    var arrays = ["matches", "results", "fixtures", "live_matches", "recent_matches", "upcoming_matches"];
+    arrays.forEach(function(key){
+      if (Array.isArray(data[key])) {
+        data[key].forEach(function(m){
+          var txt = formatMatchItem(m);
+          if (txt) lines.push(txt);
+          if (!firstPair && m && typeof m === "object") {
+            var c1 = m.home_logo || m.home_crest || m.team1_logo || "";
+            var c2 = m.away_logo || m.away_crest || m.team2_logo || "";
+            if (c1 || c2) firstPair = { c1: c1, c2: c2 };
+          }
+        });
+      }
+    });
+
+    if (data.teams && typeof data.teams === "object") {
+      var teamEntries = Array.isArray(data.teams)
+        ? data.teams.map(function(v, i){ return [String(i), v]; })
+        : Object.keys(data.teams).map(function(k){ return [k, data.teams[k]]; });
+
+      teamEntries.forEach(function(pair){
+        var entry = pair[1];
+        if (!entry || typeof entry !== "object") return;
+        var tm = (entry.team && typeof entry.team === "object") ? entry.team : entry;
+        var tName = tm.name || tm.team_name || tm.title || pair[0];
+
+        if (Array.isArray(entry.last_results)) {
+          entry.last_results.slice(0, 2).forEach(function(r){
+            if (!r) return;
+            var opp = r.opponent_name || r.opponent || r.away || r.home || "";
+            var score = (r.gf !== undefined && r.ga !== undefined) ? (r.gf + "-" + r.ga) : (r.score || r.result || "");
+            if (tName && opp) lines.push(String(tName).trim() + (score ? " [" + score + "] " : " vs ") + String(opp).trim());
+          });
+        }
+
+        if (Array.isArray(entry.upcoming)) {
+          entry.upcoming.slice(0, 1).forEach(function(u){
+            if (!u) return;
+            var h = u.home_name || u.home || tName || "";
+            var a = u.away_name || u.away || u.opponent || "";
+            var sc = (u.hg !== null && u.hg !== undefined && u.ag !== null && u.ag !== undefined)
+              ? (u.hg + "-" + u.ag)
+              : (u.time || u.date || "VS");
+            if (h && a) lines.push(String(h).trim() + " (" + sc + ") " + String(a).trim());
+          });
+        }
+      });
+    }
+
+    lines = Array.from(new Set(lines)).slice(0, 25);
+    return { lines: lines, firstPair: firstPair };
+  }
+
+  function applyTickerText(newText) {
+    var txtArea = document.getElementById("smmEdText");
+    if (txtArea) {
+      txtArea.value = newText;
+      txtArea.dispatchEvent(new Event("input", { bubbles: true }));
+      txtArea.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+    var tickerTargets = document.querySelectorAll("[data-smm-ticker], .smm-ticker-text, .smm-promo-text, #smmTickerText");
+    tickerTargets.forEach(function(el){
+      el.textContent = newText;
+    });
+  }
+
+  function syncTickerFromJson(forceOverwrite) {
+    var srcInput = document.getElementById("smmEdJsonSrc");
+    var txtArea = document.getElementById("smmEdText");
+    if (!forceOverwrite && txtArea && txtArea.value && txtArea.value.trim().length > 0) return;
+
+    var url = normalizeJsonUrl(srcInput && srcInput.value);
+    fetch(url, { cache: "no-store" })
+      .then(function(res){
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
+      .then(function(data){
+        var resObj = collectMatchesAndResults(data);
+        if (!resObj.lines.length) return;
+        applyTickerText(resObj.lines.join("  •  "));
+
+        if (resObj.firstPair) {
+          var t1 = document.getElementById("smmEdTeam1");
+          var t2 = document.getElementById("smmEdTeam2");
+          if (t1 && resObj.firstPair.c1 && !t1.value) t1.value = resObj.firstPair.c1;
+          if (t2 && resObj.firstPair.c2 && !t2.value) t2.value = resObj.firstPair.c2;
+        }
+      })
+      .catch(function(err){
+        console.warn("SMM live JSON sync failed:", err);
+      });
+  }
+
+  document.addEventListener("click", function(e){
+    if (e.target && e.target.id === "smmEdFetchJsonBtn") {
+      e.preventDefault();
+      syncTickerFromJson(true);
+    }
+  });
+
+  document.addEventListener("change", function(e){
+    if (e.target && e.target.id === "smmEdJsonSrc") {
+      syncTickerFromJson(true);
+    }
+  });
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function(){ syncTickerFromJson(false); });
+  } else {
+    syncTickerFromJson(false);
+  }
+})();

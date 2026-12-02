@@ -236,6 +236,23 @@ def apply_logos(teams_doc):
             tid = f"sf:{_slug(cat)}:{_slug(name)}"
             n += con.execute("UPDATE teams SET logo=? WHERE id=? AND source=?", (logo, tid, SOURCE)).rowcount
     print(f"شعارات الفرق المحدّثة: {n}")
+    # other sources (e.g. highlightly): fill missing logos by exact normalized name
+    import re, unicodedata
+    def _n(x):
+        x = unicodedata.normalize("NFKD", x or "").encode("ascii", "ignore").decode()
+        return re.sub(r"[^a-z0-9]+", "", x.lower())
+    by = {}
+    for tm in ((teams_doc or {}).get("teams") or []):
+        lg = str(tm.get("logo") or tm.get("badge") or "").strip()
+        if lg.startswith(("http://", "https://")):
+            by.setdefault(_n(tm.get("name")), lg)
+    m = 0
+    with db.connect() as con:
+        for tid, name in con.execute("SELECT id, name FROM teams WHERE source!=? AND (logo IS NULL OR logo='')", (SOURCE,)).fetchall():
+            lg = by.get(_n(name))
+            if lg:
+                m += con.execute("UPDATE teams SET logo=? WHERE id=?", (lg, tid)).rowcount
+    print(f"شعارات المصادر الأخرى: {m}")
 
 
 def main():

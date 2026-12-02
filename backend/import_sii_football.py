@@ -228,7 +228,7 @@ def apply_logos(teams_doc):
     n = 0
     with db.connect() as con:
         for tm in ((teams_doc or {}).get("teams") or []):
-            logo = str(tm.get("logo") or tm.get("logo_url") or tm.get("crest") or "").strip()
+            logo = str(tm.get("logo") or tm.get("logo_url") or tm.get("crest") or tm.get("badge") or "").strip()
             name = str(tm.get("name") or "").strip()
             if not name or not logo.startswith(("http://", "https://")):
                 continue

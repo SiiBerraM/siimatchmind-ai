@@ -1566,7 +1566,7 @@
       var w = track.scrollWidth / 2;
       if (w > 20) {
         var cur = parseFloat(track.dataset.pos || "0") || 0;
-        cur += 0.15;
+        cur += 0.1;
         if (cur >= w) cur = 0;
         track.dataset.pos = String(cur);
         track.style.transform = "translateX(" + (-cur) + "px)";
@@ -1614,9 +1614,3 @@
   refreshToday();
   
 })();
-
-
-
-
-
-

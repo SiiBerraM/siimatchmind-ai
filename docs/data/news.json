@@ -1,12 +1,44 @@
 {
- "updated": "2026-12-02T08:44:36.177890+00:00",
+ "updated": "2026-12-02T10:04:52.135206+00:00",
  "items": [
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "L'ex-Monégasque Robert Moreno confirmé à la tête de la Corée du Sud",
+   "link": "https://www.lequipe.fr/Football/Actualites/L-ex-monegasque-robert-moreno-confirme-a-la-tete-de-la-coree-du-sud/1747895#at_medium=RSS_feeds",
+   "date": "2026-12-02T09:25:54+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Le calvaire de Wesley Fofana",
+   "link": "https://www.lequipe.fr/Football/Article/Siffle-par-les-supporters-accable-par-la-presse-anglaise-secoue-puis-soutenu-par-son-entraineur-wesley-fofana-traverse-un-automne-delicat-a-chelsea/1747815#at_medium=RSS_feeds",
+   "date": "2026-12-02T08:59:00+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Né en 2012, Thyméo Hanyurwimana Ferreira Cruz signe son premier contrat professionnel au Stade Rennais",
+   "link": "https://www.lequipe.fr/Football/Actualites/Ne-en-2012-thymeo-hanyurwimana-ferreira-cruz-signe-son-premier-contrat-professionnel-au-stade-rennais/1747889#at_medium=RSS_feeds",
+   "date": "2026-12-02T08:47:05+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Entre foot en dehors des circuits de compétition et ateliers éducatifs, la Bondy Académie mise sur l'inclusion",
+   "link": "https://www.lequipe.fr/Football/Actualites/Entre-foot-en-dehors-des-circuits-de-competition-et-ateliers-educatifs-la-bondy-academie-mise-sur-l-inclusion/1745673#at_medium=RSS_feeds",
+   "date": "2026-12-02T08:45:00+00:00",
+   "pred": false
+  },
   {
    "lang": "en",
    "source": "The Guardian",
-   "title": "Australia v Colombia: second international women’s football friendly – live",
-   "link": "https://www.theguardian.com/football/live/2026/dec/02/australia-matildas-v-colombia-second-womens-international-football-friendly-live",
-   "date": "2026-12-02T08:24:47+00:00",
+   "title": "Colchester say two players cut by smashed glass and one racially abused at Grimsby",
+   "link": "https://www.theguardian.com/football/2026/dec/02/colchester-grimsby-two-players-cut-smashed-glass-one-racially-abused",
+   "date": "2026-12-02T08:24:20+00:00",
    "pred": false
   },
   {
@@ -20,7 +52,7 @@
   {
    "lang": "en",
    "source": "The Guardian",
-   "title": "‘Toxic’ and ‘ludicrous’: Dire form is feeding Manchester United fans’ sense of doom",
+   "title": "‘Toxic’ and ‘ludicrous’: dire form is feeding Manchester United fans’ sense of doom",
    "link": "https://www.theguardian.com/football/2026/dec/02/toxic-and-ludicrous-dire-form-is-feeding-manchester-united-fans-sense-of-doom",
    "date": "2026-12-02T08:00:26+00:00",
    "pred": false
@@ -179,6 +211,14 @@
   },
   {
    "lang": "en",
+   "source": "The Guardian",
+   "title": "Sluggish USWNT loses 1-0 to Jamaica: What went wrong, and what does it mean for the World Cup?",
+   "link": "https://www.theguardian.com/football/2026/dec/01/uswnt-jamaica-concacaf-world-cup",
+   "date": "2026-12-02T04:13:06+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
    "source": "BBC Sport",
    "title": "Neymar 'never wanted to leave' PSG after Mbappe fallout",
    "link": "https://www.bbc.co.uk/sport/football/articles/c8g46nvdd15go?at_medium=RSS&at_campaign=rss",
@@ -191,14 +231,6 @@
    "title": "From non-league to Premier League - Thomas-Asante relishes fairytale rise",
    "link": "https://www.bbc.co.uk/sport/football/articles/cqe8762x3w35o?at_medium=RSS&at_campaign=rss",
    "date": "2026-12-01T23:44:40+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Wiegman salue la prestation de Stanway",
-   "link": "https://www.lequipe.fr/Football/Video/Qualif-coupe-du-monde-f-on-est-vraiment-heureux-de-l-avoir-dans-l-equipe-sarina-wiegman-salue-la-performance-de-georgia-stanway-double-buteuse-avec-l-angleterre/20246800#at_medium=RSS_feeds",
-   "date": "2026-12-01T23:01:00+00:00",
    "pred": false
   },
   {
@@ -223,30 +255,6 @@
    "title": "Bullish Wilkinson says Wales can still reach World Cup",
    "link": "https://www.bbc.co.uk/sport/football/articles/ckge3x994533o?at_medium=RSS&at_campaign=rss",
    "date": "2026-12-01T22:35:45+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "« Je ne peux pas être plus fier d'elle » : Kylian Mbappé défend sa compagne Ester Exposito, violemment critiquée par un streamer espagnol",
-   "link": "https://www.lequipe.fr/Football/Actualites/-je-ne-peux-pas-etre-plus-fier-d-elle-kylian-mbappe-defend-sa-compagne-ester-exposito-violemment-critiquee-par-un-streamer-espagnol/1747857#at_medium=RSS_feeds",
-   "date": "2026-12-01T22:34:06+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Dayot Upamecano touché à une cuisse lors de la victoire du Bayern Munich contre le Hertha Berlin en Coupe d'Allemagne",
-   "link": "https://www.lequipe.fr/Football/Actualites/Dayot-upamecano-touche-a-une-cuisse-lors-de-la-victoire-du-bayern-munich-contre-le-hertha-berlin-en-coupe-d-allemagne/1747856#at_medium=RSS_feeds",
-   "date": "2026-12-01T22:33:04+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Julian Alvarez : «Exploiter leurs points faibles du Barça»",
-   "link": "https://www.lequipe.fr/Football/Video/Liga-atletico-de-madrid-julian-alvarez-avant-barca-atletico-exploiter-leurs-points-faibles-et-decrocher-la-victoire/20246791#at_medium=RSS_feeds",
-   "date": "2026-12-01T22:33:00+00:00",
    "pred": false
   },
   {
@@ -298,14 +306,6 @@
    "pred": false
   },
   {
-   "lang": "ar",
-   "source": "Hespress Sport",
-   "title": "منتخب الشاطئية يهزم أنغولا بـ\"الكان\"",
-   "link": "https://www.hespress.com/%d9%85%d9%86%d8%aa%d8%ae%d8%a8-%d8%a7%d9%84%d8%b4%d8%a7%d8%b7%d8%a6%d9%8a%d8%a9-%d9%8a%d9%87%d8%b2%d9%85-%d8%a3%d9%86%d8%ba%d9%88%d9%84%d8%a7-%d8%a8%d9%80%d8%a7%d9%84%d9%83%d8%a7%d9%86-1848971.html",
-   "date": "2026-12-01T17:10:52+00:00",
-   "pred": false
-  },
-  {
    "lang": "en",
    "source": "The Guardian",
    "title": "Clubs could receive vital windfalls for developing Champions League stars",
@@ -314,27 +314,11 @@
    "pred": false
   },
   {
-   "lang": "ar",
-   "source": "Hespress Sport",
-   "title": "وفد \"فيفا\" يتفقد جاهزية مراكش وأكادير لاستضافة كأس العالم 2030",
-   "link": "https://www.hespress.com/%d9%88%d9%81%d8%af-%d9%81%d9%8a%d9%81%d8%a7-%d9%8a%d8%aa%d9%81%d9%82%d8%af-%d8%ac%d8%a7%d9%87%d8%b2%d9%8a%d8%a9-%d9%85%d8%b1%d8%a7%d9%83%d8%b4-%d9%88%d8%a3%d9%83%d8%a7%d8%af%d9%8a%d8%b1-%d9%84-1848771.html",
-   "date": "2026-12-01T11:42:52+00:00",
-   "pred": false
-  },
-  {
    "lang": "en",
    "source": "The Guardian",
    "title": "David Squires on … the drama getting out of hand in Arsenal’s grudge draw with City",
    "link": "https://www.theguardian.com/football/picture/2026/dec/01/david-squires-on-drama-arsenal-manchester-city-handball-controversy",
    "date": "2026-12-01T10:48:40+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "The Guardian",
-   "title": "USWNT World Cup squad projection: who will Emma Hayes take to Brazil?",
-   "link": "https://www.theguardian.com/football/2026/dec/01/uswnt-womens-world-cup-squad-projection-roster",
-   "date": "2026-12-01T10:00:20+00:00",
    "pred": false
   },
   {

@@ -573,8 +573,12 @@ let mode = "static", ST = null, TEAMS = [], META = null, TOKEN = null, USER = nu
     let d;
     try { d = await api.team(id); } catch (e) { view.innerHTML = `<p class="err">${esc(errText(e))}</p>`; return; }
     const s = d.summary, st = d.strength, on = (await follows.list()).includes(id);
+    const info = tinfo(id) || {};
+    const ws = (d.team && d.team.weekly_schedule) || info.weekly_schedule || null;
+    const wsHtml = ws ? `<div class="card" style="padding:10px 12px;margin:10px 0"><b>${esc(lang === "en" ? (ws.label_en || "Weekly schedule") : "الجدولة الأسبوعية الثابتة")}</b><div class="cap" style="margin-top:4px">${esc(lang === "en" ? (ws.label_en || "") : (ws.label_ar || ""))}</div></div>` : "";
     const sr = d.stats ? `<h2>${t("stat.title")}</h2><table class="cmp"><tr><td>${t("stat.possession")}</td><td>${cell(d.stats.possession)}%</td></tr><tr><td>${t("stat.shots")}</td><td>${cell(d.stats.shots)}</td></tr><tr><td>${t("stat.shots_on")}</td><td>${cell(d.stats.shots_on)}</td></tr><tr><td>${t("stat.corners")}</td><td>${cell(d.stats.corners)}</td></tr></table><p class="cap">${t("stat.cap")}</p>` : `<p class="cap">${t("stat.none")}</p>`;
-    view.innerHTML = `<div class="team-head">${crest(d.team.name, d.team.logo || tinfo(id).logo, 52)}<h1>${esc(d.team.name)}</h1><button type="button" class="star ${on ? "on" : ""}" id="fol">${on ? "★ " + t("follow.unfollow") : "☆ " + t("follow.follow")}</button></div>
+    view.innerHTML = `<div class="team-head">${crest(d.team.name, d.team.logo || info.logo, 52)}<h1>${esc(d.team.name)}</h1><button type="button" class="star ${on ? "on" : ""}" id="fol">${on ? "★ " + t("follow.unfollow") : "☆ " + t("follow.follow")}</button></div>
+      ${wsHtml}
       <table class="cmp"><tr><th></th><th>${t("team.last10")}</th><th>${t("team.home")}</th><th>${t("team.away")}</th></tr>
         <tr><td>${t("team.wdl")}</td><td>${s.w}-${s.d}-${s.l}</td><td>${d.home.w}-${d.home.d}-${d.home.l}</td><td>${d.away.w}-${d.away.d}-${d.away.l}</td></tr>
         <tr><td>${t("an.gf")}</td><td>${cell(s.avg_gf)}</td><td>${cell(d.home.avg_gf)}</td><td>${cell(d.away.avg_gf)}</td></tr>

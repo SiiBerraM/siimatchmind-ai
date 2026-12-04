@@ -118,8 +118,23 @@ let mode = "static", ST = null, TEAMS = [], META = null, TOKEN = null, USER = nu
     meta: async () => mode === "api" ? get("/api/meta") : ST.meta,
     leagues: async () => mode === "api" ? get("/api/leagues") : (ST.leagues || []),
     teams: async () => mode === "api" ? get("/api/teams") : ST.teams,
-    matches: async k => mode === "api" ? get("/api/matches?kind=" + k + (LEAGUE ? "&" + lq() : "")) : (LEAGUE ? (((ST.matches_by_league && ST.matches_by_league[LEAGUE]) || {})[k] || (ST.matches[k] || []).filter(m => m.league === LEAGUE)) : (ST.matches[k] || [])),
-    team: async id => mode === "api" ? get("/api/teams/" + encodeURIComponent(id)) : (ST.team_detail[id] || Promise.reject({ code: "not_found" })),
+    matches: async k => {
+      if (mode === "api") return get("/api/matches?kind=" + k + (LEAGUE ? "&" + lq() : ""));
+      if (!LEAGUE) return ST.matches[k] || [];
+      if (!ST._mblLoaded) {
+        ST.matches_by_league = await jget("data/matches_by_league.json").catch(() => ({}));
+        ST._mblLoaded = true;
+      }
+      return (((ST.matches_by_league && ST.matches_by_league[LEAGUE]) || {})[k] || (ST.matches[k] || []).filter(m => m.league === LEAGUE));
+    },
+    team: async id => {
+      if (mode === "api") return get("/api/teams/" + encodeURIComponent(id));
+      if (!ST._tdLoaded) {
+        ST.team_detail = await jget("data/team_detail.json").catch(() => ({}));
+        ST._tdLoaded = true;
+      }
+      return ST.team_detail[id] || Promise.reject({ code: "not_found" });
+    },
     quality: async () => mode === "api" ? get("/api/quality" + (LEAGUE ? "?" + lq() : "")) : ST.quality,
     standings: async () => mode === "api" ? get("/api/standings" + (LEAGUE ? "?" + lq() : "")) : ((ST.standings || {})[LEAGUE] || Object.values(ST.standings || {})[0] || { rows: [] }),
     analyze: async (h, a, mid) => {

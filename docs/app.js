@@ -120,12 +120,16 @@ let mode = "static", ST = null, TEAMS = [], META = null, TOKEN = null, USER = nu
     teams: async () => mode === "api" ? get("/api/teams") : ST.teams,
     matches: async k => {
       if (mode === "api") return get("/api/matches?kind=" + k + (LEAGUE ? "&" + lq() : ""));
-      if (!LEAGUE) return ST.matches[k] || [];
-      if (!ST._mblLoaded) {
-        ST.matches_by_league = await jget("data/matches_by_league.json").catch(() => ({}));
-        ST._mblLoaded = true;
+      const baseList = ST.matches[k] || [];
+      if (!LEAGUE) return baseList;
+      if (ST._mblLoaded) {
+        return (((ST.matches_by_league && ST.matches_by_league[LEAGUE]) || {})[k] || baseList.filter(m => m.league === LEAGUE));
       }
-      return (((ST.matches_by_league && ST.matches_by_league[LEAGUE]) || {})[k] || (ST.matches[k] || []).filter(m => m.league === LEAGUE));
+      const fastList = baseList.filter(m => m.league === LEAGUE);
+      if (fastList.length) return fastList;
+      ST.matches_by_league = await jget("data/matches_by_league.json").catch(() => ({}));
+      ST._mblLoaded = true;
+      return (((ST.matches_by_league && ST.matches_by_league[LEAGUE]) || {})[k] || []);
     },
     team: async id => {
       if (mode === "api") return get("/api/teams/" + encodeURIComponent(id));

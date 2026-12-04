@@ -121,7 +121,7 @@ let mode = "static", ST = null, TEAMS = [], META = null, TOKEN = null, USER = nu
     matches: async k => {
       if (mode === "api") return get("/api/matches?kind=" + k + (LEAGUE ? "&" + lq() : ""));
       const baseList = ST.matches[k] || [];
-      if (!LEAGUE) return baseList;
+      if (!LEAGUE) return (!baseList.length && k === "upcoming") ? buildWeeklyUpcoming(null, null) : baseList;
       if (ST._mblLoaded) {
         return (((ST.matches_by_league && ST.matches_by_league[LEAGUE]) || {})[k] || baseList.filter(m => m.league === LEAGUE));
       }
@@ -129,7 +129,9 @@ let mode = "static", ST = null, TEAMS = [], META = null, TOKEN = null, USER = nu
       if (fastList.length) return fastList;
       ST.matches_by_league = await jget("data/matches_by_league.json").catch(() => ({}));
       ST._mblLoaded = true;
-      return (((ST.matches_by_league && ST.matches_by_league[LEAGUE]) || {})[k] || []);
+      const loadedList = (((ST.matches_by_league && ST.matches_by_league[LEAGUE]) || {})[k] || []);
+      if (!loadedList.length && k === "upcoming") return buildWeeklyUpcoming(LEAGUE, null);
+      return loadedList;
     },
     team: async id => {
       if (mode === "api") return get("/api/teams/" + encodeURIComponent(id));
@@ -383,6 +385,44 @@ let mode = "static", ST = null, TEAMS = [], META = null, TOKEN = null, USER = nu
   const reasonText = (prefix, r) => t(prefix + r.k, r);
   const skel = () => '<div class="sk"></div>'.repeat(4);
 
+  const TARGET_SCHED_TEAMS = [
+    { id: "ma-a10:najm-ifriquia-04", name: "AC Ifriquia 04", logo: "https://siiberram.github.io/Sii-Football/assets/logos/morocco-amateur-d10/ac-ifriquia-04.webp", league: "MA-A10" },
+    { id: "ma-a10:nadi-al-raab", name: "نادي الرعب", logo: "https://siiberram.github.io/Sii-Football/assets/logos/morocco-amateur-d10/nadi-al-raab.webp", league: "MA-A10" }
+  ];
+
+  function buildWeeklyUpcoming(leagueFilter, teamFilter) {
+    const out = [];
+    const now = new Date();
+    const targetDays = new Set([2, 5]); // Tuesday, Friday
+    for (let offset = 0; offset <= 21; offset++) {
+      const dt = new Date(now.getFullYear(), now.getMonth(), now.getDate() + offset);
+      if (!targetDays.has(dt.getDay())) continue;
+      const yyyy = dt.getFullYear();
+      const mm = String(dt.getMonth() + 1).padStart(2, "0");
+      const dd = String(dt.getDate()).padStart(2, "0");
+      const isoDate = `${yyyy}-${mm}-${dd}`;
+      for (const tm of TARGET_SCHED_TEAMS) {
+        if (leagueFilter && tm.league !== leagueFilter) continue;
+        if (teamFilter && tm.id !== teamFilter) continue;
+        out.push({
+          id: `sched-${tm.id}-${isoDate}`,
+          home: tm.id,
+          away: "tbd",
+          home_name: tm.name,
+          away_name: lang === "en" ? "Scheduled Opponent" : "منافس مقرر",
+          home_logo: tm.logo,
+          away_logo: "",
+          league: tm.league,
+          date: isoDate,
+          time: "16:30",
+          status: "scheduled",
+          round: lang === "en" ? "Weekly (16:30 Morocco)" : "جدولة أسبوعية (16:30 المغرب)"
+        });
+      }
+    }
+    return out;
+  }
+
   // ---------- الصفحات ----------
   async function myTeamsBlock() {
     let ids = await follows.list();
@@ -585,7 +625,7 @@ let mode = "static", ST = null, TEAMS = [], META = null, TOKEN = null, USER = nu
         <tr><td>${t("an.ga")}</td><td>${cell(s.avg_ga)}</td><td>${cell(d.home.avg_ga)}</td><td>${cell(d.away.avg_ga)}</td></tr></table>
       <p class="cap">${t("team.strength", { att: st.attack.toFixed(2), def: st.defense.toFixed(2) })}</p>
       <h2>${t("team.results")}</h2>${formRow(d.last_results)}${resultsList(d.last_results)}
-      <h2>${t("team.upcoming")}</h2>${d.upcoming.length ? d.upcoming.map(matchCard).join("") : `<p class="muted">${t("team.no_upcoming")}</p>`}
+      <h2>${t("team.upcoming")}</h2>${(d.upcoming && d.upcoming.length ? d.upcoming : buildWeeklyUpcoming(null, id)).length ? (d.upcoming && d.upcoming.length ? d.upcoming : buildWeeklyUpcoming(null, id)).map(matchCard).join("") : `<p class="muted">${t("team.no_upcoming")}</p>`}
       ${sr}`;
     document.getElementById("fol").onclick = async () => { await follows.toggle(id); pageTeam(id); };
   }

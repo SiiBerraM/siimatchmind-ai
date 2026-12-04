@@ -1,1 +1,84 @@
-{"code":"MA-A10","kind":"manual-termux","label":"البطولة المغربية - قسم الهواة الدرجة 10","season":"2026","refreshed":"2026-11-29","rows":[{"id":"ma-a10-2026-11-28-ثلاث-الاربعاء-الغيس","date":"2026-11-28","time":"15:00","round":"الجولة 1","season":"2026","league":"MA-A10","home":"ma-a10:najm-ifriquia-04","away":"ma-a10:ثلاث-الاربعاء-الغيس","hg":5,"ag":0,"status":"played","_teams":[["ma-a10:najm-ifriquia-04","AC Ifriquia 04","https://siiberram.github.io/siimatchmind-ai/logos/ac-ifriquia-04.webp"],["ma-a10:ثلاث-الاربعاء-الغيس","ثلاث الاربعاء الغيس",null]]},{"id":"ma-a10-2026-12-01-ifriquia-raab","date":"2026-12-01","time":"16:30","round":"الجولة 2","season":"2026","league":"MA-A10","home":"ma-a10:najm-ifriquia-04","away":"ma-a10:nadi-al-raab","hg":null,"ag":null,"status":"scheduled","_teams":[["ma-a10:najm-ifriquia-04","AC Ifriquia 04","https://siiberram.github.io/siimatchmind-ai/logos/ac-ifriquia-04.webp"],["ma-a10:nadi-al-raab","نادي الرعب","https://siiberram.github.io/siimatchmind-ai/logos/nadi-al-raab.webp"]]}]}
+{
+  "code": "MA-A10",
+  "kind": "manual-termux",
+  "label": "البطولة المغربية - قسم الهواة الدرجة 10",
+  "season": "2026",
+  "refreshed": "2026-12-04T20:02:51.901539+00:00",
+  "rows": [
+    {
+      "id": "ma-a10-2026-11-28-ثلاث-الاربعاء-الغيس",
+      "date": "2026-11-28",
+      "time": "15:00",
+      "round": "الجولة 1",
+      "season": "2026",
+      "league": "MA-A10",
+      "home": "ma-a10:najm-ifriquia-04",
+      "away": "ma-a10:ثلاث-الاربعاء-الغيس",
+      "hg": 5,
+      "ag": 0,
+      "status": "played",
+      "_teams": [
+        [
+          "ma-a10:najm-ifriquia-04",
+          "AC Ifriquia 04",
+          "https://siiberram.github.io/siimatchmind-ai/logos/ac-ifriquia-04.webp"
+        ],
+        [
+          "ma-a10:ثلاث-الاربعاء-الغيس",
+          "ثلاث الاربعاء الغيس",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "ma-a10-2026-12-01-ifriquia-raab",
+      "date": "2026-12-01",
+      "time": "16:30",
+      "round": "الجولة 2",
+      "season": "2026",
+      "league": "MA-A10",
+      "home": "ma-a10:najm-ifriquia-04",
+      "away": "ma-a10:nadi-al-raab",
+      "hg": null,
+      "ag": null,
+      "status": "scheduled",
+      "_teams": [
+        [
+          "ma-a10:najm-ifriquia-04",
+          "AC Ifriquia 04",
+          "https://siiberram.github.io/siimatchmind-ai/logos/ac-ifriquia-04.webp"
+        ],
+        [
+          "ma-a10:nadi-al-raab",
+          "نادي الرعب",
+          "https://siiberram.github.io/siimatchmind-ai/logos/nadi-al-raab.webp"
+        ]
+      ]
+    },
+    {
+      "id": "ma-a10-2026-12-04-ifriquia-raab",
+      "date": "2026-12-04",
+      "time": "16:30",
+      "round": "الجولة 3",
+      "season": "2026",
+      "league": "MA-A10",
+      "home": "ma-a10:najm-ifriquia-04",
+      "away": "ma-a10:nadi-al-raab",
+      "hg": 8,
+      "ag": 4,
+      "status": "played",
+      "_teams": [
+        [
+          "ma-a10:najm-ifriquia-04",
+          "AC Ifriquia 04",
+          "https://siiberram.github.io/siimatchmind-ai/logos/ac-ifriquia-04.webp"
+        ],
+        [
+          "ma-a10:nadi-al-raab",
+          "نادي الرعب",
+          "https://siiberram.github.io/siimatchmind-ai/logos/nadi-al-raab.webp"
+        ]
+      ]
+    }
+  ]
+}

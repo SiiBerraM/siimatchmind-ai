@@ -1,6 +1,38 @@
 {
- "updated": "2026-12-04T23:50:04.247982+00:00",
+ "updated": "2026-12-05T05:03:08.141793+00:00",
  "items": [
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "« On apprend tout dans les journaux » : le fatalisme règne chez les employés de Ligue 1+ en attendant le résultat de l'appel d'offres sur les droits du Championnat",
+   "link": "https://www.lequipe.fr/Football/Article/-je-suis-vaccine-on-apprend-tout-dans-les-journaux-apres-un-enieme-appel-d-offres-pour-les-droits-du-championnat-le-fatalisme-regne-chez-les-employes-de-ligue-1/1748567#at_medium=RSS_feeds",
+   "date": "2026-12-05T04:45:00+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "«Il a encore un corps de jeune » : Samuel Yohou, le défenseur du Mans qui se fait une place en Ligue 1 sur le tard",
+   "link": "https://www.lequipe.fr/Football/Article/Il-a-encore-un-corps-de-jeune-samuel-yohou-le-defenseur-du-mans-qui-se-fait-une-place-en-ligue-1-sur-le-tard/1748397#at_medium=RSS_feeds",
+   "date": "2026-12-05T04:35:00+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Du Havre à Lens : retour sur les deux semaines agitées de Didier Digard",
+   "link": "https://www.lequipe.fr/Football/Article/Du-havre-a-lens-retour-sur-les-deux-semaines-agitees-de-didier-digard/1748538#at_medium=RSS_feeds",
+   "date": "2026-12-05T04:25:00+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Nouvel adjoint spécialisé, appui d'un analyste, mais des stats toujours aussi mauvaises : le LOSC n'y arrive pas sur coups de pied arrêtés",
+   "link": "https://www.lequipe.fr/Football/Article/-on-ne-va-pas-paniquer-ca-va-s-ameliorer-avec-le-travail-malgre-ses-efforts-lille-reste-toujours-en-difficulte-sur-les-coups-de-pied/1748492#at_medium=RSS_feeds",
+   "date": "2026-12-05T04:10:00+00:00",
+   "pred": false
+  },
   {
    "lang": "en",
    "source": "BBC Sport",
@@ -127,38 +159,6 @@
    "title": "« Ce groupe démontre une vraie cohésion, il serait dommageable de la briser » : pour l'OM, Bruno Genesio veut le statu quo au mercato",
    "link": "https://www.lequipe.fr/Football/Actualites/-ce-groupe-demontre-une-vraie-cohesion-il-serait-dommageable-de-la-briser-pour-l-om-bruno-genesio-veut-le-statu-quo-au-mercato/1748560#at_medium=RSS_feeds",
    "date": "2026-12-04T21:56:45+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Filipe Luis, l'enfant de Jaragua qui avait déjà tout d'un entraîneur",
-   "link": "https://www.lequipe.fr/Football/Article/-a-11-ans-il-analysait-tout-sur-les-traces-de-filipe-luis-au-bresil-l-enfant-de-jaragua-qui-avait-deja-tout-d-un-entraineur/1748500#at_medium=RSS_feeds",
-   "date": "2026-12-04T21:55:00+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Le Bayern, décimé, s'en tient au service minimum contre Paderborn grâce à Olise",
-   "link": "https://www.lequipe.fr/Football/Actualites/Le-bayern-decime-s-en-tient-au-service-minimum-contre-paderborn-grace-a-olise/1748558#at_medium=RSS_feeds",
-   "date": "2026-12-04T21:42:20+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Malgré l'expulsion de Mayulu, le PSG aligne face à Toulouse une 10e victoire d'affilée en Ligue 1",
-   "link": "https://www.lequipe.fr/Football/Actualites/Malgre-l-expulsion-de-mayulu-le-psg-aligne-une-10e-victoire-d-affilee-en-ligue-1/1748557#at_medium=RSS_feeds",
-   "date": "2026-12-04T21:39:34+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "La LFP repousse sa décision pour l'attribution ou non des droits de la Ligue 1 pour 2027-2032",
-   "link": "https://www.lequipe.fr/Medias/Actualites/La-lfp-repousse-sa-decision-pour-l-attribution-ou-non-des-droits-de-la-ligue-1-pour-2027-2032/1748556#at_medium=RSS_feeds",
-   "date": "2026-12-04T21:36:12+00:00",
    "pred": false
   },
   {
@@ -335,14 +335,6 @@
    "title": "بونو يبلغ \"100 مباراة\" في السعودية",
    "link": "https://www.hespress.com/%d8%a8%d9%88%d9%86%d9%88-%d9%8a%d8%a8%d9%84%d8%ba-100-%d9%85%d8%a8%d8%a7%d8%b1%d8%a7%d8%a9-%d9%81%d9%8a-%d8%a7%d9%84%d8%b3%d8%b9%d9%88%d8%af%d9%8a%d8%a9-1850277.html",
    "date": "2026-12-04T06:18:05+00:00",
-   "pred": false
-  },
-  {
-   "lang": "ar",
-   "source": "Hespress Sport",
-   "title": "منتخب الكرة الشاطئية يتطلع للمونديال",
-   "link": "https://www.hespress.com/%d9%85%d9%86%d8%aa%d8%ae%d8%a8-%d8%a7%d9%84%d9%83%d8%b1%d8%a9-%d8%a7%d9%84%d8%b4%d8%a7%d8%b7%d8%a6%d9%8a%d8%a9-%d9%8a%d8%aa%d8%b7%d9%84%d8%b9-%d9%84%d9%84%d9%85%d9%88%d9%86%d8%af%d9%8a%d8%a7%d9%84-1850348.html",
-   "date": "2026-12-04T04:11:14+00:00",
    "pred": false
   },
   {

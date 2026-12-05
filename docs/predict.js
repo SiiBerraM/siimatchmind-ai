@@ -1,7 +1,7 @@
 /* SiiMatchMind — توقّع النتائج 1×2: مجاني، بالنقاط فقط، بلا أي مبلغ أو جائزة نقدية. */
 (function () {
   "use strict";
-  var SB = "https://gbvcmlfgoeptaqetsbwg.supabase.co", KEY = "__SB_KEY__", SK = "smm.sb.session";
+  var SB = "https://gbvcmlfgoeptaqetsbwg.supabase.co", KEY = "", SK = "smm.sb.session";
   var TX = {
     ar: {
       title: "توقّع النتائج",
@@ -180,7 +180,7 @@
     else if (a === "pick") doPick(el.getAttribute("data-m"), el.getAttribute("data-v"));
   }
 
-  window.smmPredict = function (view) {
+  window.smmPredictPage = function (view) {
     S.view = view; S.msg = ""; view.onclick = onClick;
     addCss(); load();
   };

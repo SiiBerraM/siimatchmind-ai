@@ -1,28 +1,204 @@
 {
- "updated": "2026-12-05T20:36:58.556892+00:00",
+ "updated": "2026-12-05T23:02:04.066624+00:00",
  "items": [
   {
    "lang": "en",
    "source": "BBC Sport",
-   "title": "'People wrote me off' - critics fuel Calvert-Lewin's Leeds revival",
-   "link": "https://www.bbc.co.uk/sport/football/articles/c5y4jwxkmr74o?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-05T20:32:02+00:00",
+   "title": "Chaos, confusion and a game that nearly didn't happen",
+   "link": "https://www.bbc.co.uk/sport/football/articles/cj62pdvd1zyeo?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-05T22:58:35+00:00",
    "pred": false
   },
   {
    "lang": "en",
    "source": "BBC Sport",
-   "title": "Rotherham's first-half blitz secures win over Bristol Rovers",
-   "link": "https://www.bbc.co.uk/sport/football/videos/cmx2rx3e4kkno?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-05T20:21:31+00:00",
+   "title": "Forest and Brighton both miss chances in goalless draw",
+   "link": "https://www.bbc.co.uk/sport/football/videos/c9p837g6pdx3o?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-05T22:46:33+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "Calvert-Lewin double sees Leeds overcome Ipswich",
+   "link": "https://www.bbc.co.uk/sport/football/videos/cmewv8e0794ko?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-05T22:46:16+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "Hull end Bournemouth's unbeaten run with ruthless away victory",
+   "link": "https://www.bbc.co.uk/sport/football/videos/c64gn31kq0ywo?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-05T22:45:46+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "Villa fight back from three goals down to earn draw against Palace",
+   "link": "https://www.bbc.co.uk/sport/football/videos/c68081zp1x78o?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-05T22:45:26+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "Chelsea impress in victory over 10-man Liverpool",
+   "link": "https://www.bbc.co.uk/sport/football/videos/cwp802gmzl7qo?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-05T22:45:10+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "Brentford's Igor Thiago snatches late equaliser against Man City",
+   "link": "https://www.bbc.co.uk/sport/football/videos/c9kgmkj574rxo?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-05T22:39:11+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "Man Utd claim first win under Pochettino against Coventry",
+   "link": "https://www.bbc.co.uk/sport/football/videos/c933g8x5jxmzo?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-05T22:31:04+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Les notes de Paris FC -Le Mans : Yohou a muselé Sinayoko",
+   "link": "https://www.lequipe.fr/Football/Article/Les-notes-de-paris-fc-le-mans-yohou-a-musele-sinayoko/1748767#at_medium=RSS_feeds",
+   "date": "2026-12-05T22:30:31+00:00",
    "pred": false
   },
   {
    "lang": "en",
    "source": "The Guardian",
-   "title": "Brentford v Manchester City: Premier League – live",
-   "link": "https://www.theguardian.com/football/live/2026/dec/05/brentford-v-manchester-city-premier-league-live-score-updates",
-   "date": "2026-12-05T20:19:49+00:00",
+   "title": "Igor Thiago strikes to earn late point for Brentford and frustrate Manchester City",
+   "link": "https://www.theguardian.com/football/2026/dec/05/brentford-manchester-city-premier-league-match-report",
+   "date": "2026-12-05T22:23:55+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Avec un nouveau doublé de Raphinha, le Barça déroule face au Celta Vigo en Liga",
+   "link": "https://www.lequipe.fr/Football/Actualites/Avec-un-nouveau-double-de-raphinha-le-barca-deroule-face-au-celta-vigo-en-liga/1748766#at_medium=RSS_feeds",
+   "date": "2026-12-05T22:21:18+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Les notes de Strasbourg-Lorient : Koné s'en est chargé",
+   "link": "https://www.lequipe.fr/Football/Article/Les-notes-de-strasbourg-lorient-kone-s-en-est-charge/1748765#at_medium=RSS_feeds",
+   "date": "2026-12-05T22:17:45+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "« On a vu une équipe » : Will Still fier de la réaction de ses joueurs après le match nul d'Auxerre à Lille",
+   "link": "https://www.lequipe.fr/Football/Actualites/-on-a-vu-une-equipe-will-still-fier-de-la-reaction-de-ses-joueurs-apres-le-match-nul-d-auxerre-a-lille/1748761#at_medium=RSS_feeds",
+   "date": "2026-12-05T22:07:54+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Avec un doublé de la crack Liana Joseph, les Bleues surclassent le Maroc en match amical",
+   "link": "https://www.lequipe.fr/Football/Actualites/Avec-un-double-de-la-crack-liana-joseph-les-bleues-surclassent-le-maroc-en-match-amical/1748757#at_medium=RSS_feeds",
+   "date": "2026-12-05T22:03:50+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Manchester City freiné à Brentford, Cherki est entré en fin de match",
+   "link": "https://www.lequipe.fr/Football/Actualites/Manchester-city-freine-a-brentford-cherki-est-entre-en-fin-de-match/1748754#at_medium=RSS_feeds",
+   "date": "2026-12-05T21:59:58+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "Anderson shines as Igor Thiago gets reward - player ratings for Brentford v Man City",
+   "link": "https://www.bbc.co.uk/sport/football/articles/cm2kl89ge30eo?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-05T21:58:18+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Le choc de la Ligue 2 accouche d'une souris : le leader Saint-Étienne concède le nul devant son dauphin Nancy",
+   "link": "https://www.lequipe.fr/Football/Actualites/Le-choc-de-la-ligue-2-accouche-d-une-souris-le-leader-saint-etienne-concede-le-nul-devant-son-dauphin-nancy/1748753#at_medium=RSS_feeds",
+   "date": "2026-12-05T21:57:39+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "André bien trop seul pour masquer les carences",
+   "link": "https://www.lequipe.fr/Football/Article/Benjamin-andre-infatigable-mais-bien-trop-seul-pour-masquer-les-carences-de-lille/1748739#at_medium=RSS_feeds",
+   "date": "2026-12-05T21:45:00+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Ligue 1 : Le Havre s'offre sa première victoire de la saison à Lens, le Paris FC n'avance pas, la bonne affaire pour Monaco",
+   "link": "https://www.lequipe.fr/Football/Actualites/Ligue-1-le-havre-s-offre-sa-premiere-victoire-de-la-saison-a-lens-le-paris-fc-n-avance-pas-la-bonne-affaire-pour-monaco/1748744#at_medium=RSS_feeds",
+   "date": "2026-12-05T21:39:59+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Sur le fil, Porto perd ses premiers points de la saison en Championnat",
+   "link": "https://www.lequipe.fr/Football/Actualites/Sur-le-fil-porto-perd-ses-premiers-points-de-la-saison-en-championnat/1748740#at_medium=RSS_feeds",
+   "date": "2026-12-05T21:25:52+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Pochettino veut rétablir «le dialogue entre l'équipe et les supporteurs»",
+   "link": "https://www.lequipe.fr/Football/Video/Premier-league-manchester-united-je-vais-m-efforcer-de-renouer-le-dialogue-entre-l-equipe-et-les-supporteurs-promet-mauricio-pochettino-apres-les-manifestations/20247059#at_medium=RSS_feeds",
+   "date": "2026-12-05T21:24:00+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "Why latest Scotland heartache feels different for 'numb' Cuthbert",
+   "link": "https://www.bbc.co.uk/sport/football/articles/c64gn54w8r4do?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-05T20:45:30+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Supporters niçois au pied du car, potentielle surprise dans le onze marseillais... Les dernières indiscrétions avant le choc entre Marseille et Nice pour la 13e journée de Ligue 1",
+   "link": "https://www.lequipe.fr/Football/Actualites/Supporters-nicois-au-pied-du-car-potentielle-surprise-dans-le-onze-marseillais-les-dernieres-indiscretions-avant-le-choc-entre-marseille-et-nice-pour-la-13e-journee-de-ligue-1/1748721#at_medium=RSS_feeds",
+   "date": "2026-12-05T20:31:16+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "The Guardian",
+   "title": "European football: Inter salvage point; Schick fires Leverkusen up to second",
+   "link": "https://www.theguardian.com/football/2026/dec/05/european-football-inter-frosinone-bayer-leverkusen-barcelona",
+   "date": "2026-12-05T20:28:45+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "Stalwarts McGregor & Forrest 'massive' for Celtic - but where is Hassan?",
+   "link": "https://www.bbc.co.uk/sport/football/articles/c6zjr1mw81rjo?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-05T20:17:11+00:00",
    "pred": false
   },
   {
@@ -52,6 +228,22 @@
   {
    "lang": "en",
    "source": "The Guardian",
+   "title": "Breaking point: fans were pushed to limit by Manchester United hierarchy’s contempt | Dominic Booth",
+   "link": "https://www.theguardian.com/football/2026/dec/05/breaking-point-manchester-united-fans-protest-club-contempt",
+   "date": "2026-12-05T19:56:12+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "The Guardian",
+   "title": "Brighton’s dip goes on as De Cuyper fails to break Nottingham Forest deadlock",
+   "link": "https://www.theguardian.com/football/2026/dec/05/nottingham-forest-brighton-premier-league-match-report",
+   "date": "2026-12-05T19:51:50+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "The Guardian",
    "title": "Scottish Premiership: Celtic take over at the top after demolition of St Johnstone",
    "link": "https://www.theguardian.com/football/2026/dec/05/scottish-premiership-celtic-hearts",
    "date": "2026-12-05T19:51:30+00:00",
@@ -63,14 +255,6 @@
    "title": "England qualify for 2027 Women’s World Cup with cruise past Ukraine",
    "link": "https://www.theguardian.com/football/2026/dec/05/england-ukraine-womens-world-cup-playoff-second-leg-match-report",
    "date": "2026-12-05T19:44:36+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "Pochettino credits players after 'tough' day",
-   "link": "https://www.bbc.co.uk/sport/football/videos/crd61wdp85njo?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-05T19:40:41+00:00",
    "pred": false
   },
   {
@@ -99,26 +283,10 @@
   },
   {
    "lang": "en",
-   "source": "BBC Sport",
-   "title": "Man Utd v Coventry kicks off 95 minutes late after fan blockade",
-   "link": "https://www.bbc.co.uk/sport/football/articles/cqn0de2xn63wo?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-05T19:27:35+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
    "source": "The Guardian",
    "title": "FA Cup second round: Stevenage manager apologises after sorry loss to Exeter",
    "link": "https://www.theguardian.com/football/2026/dec/05/fa-cup-second-round-stevenage-exeter-leyton-orient-shrewsbury-burton",
    "date": "2026-12-05T19:15:48+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "De 1-4 à 4-4 avec deux buts dans les arrêts de jeu : la spectaculaire remontée de l'Inter Milan à Frosinone",
-   "link": "https://www.lequipe.fr/Football/Actualites/La-spectaculaire-remontee-de-l-inter-milan-a-frosinone/1748703#at_medium=RSS_feeds",
-   "date": "2026-12-05T19:08:08+00:00",
    "pred": false
   },
   {
@@ -130,43 +298,11 @@
    "pred": false
   },
   {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Wahi-Nkounkou, une complicité qui paie",
-   "link": "https://www.lequipe.fr/Football/Article/-ils-se-sont-bien-trouves-wahi-et-nkounkou-complices-sur-et-hors-du-terrain-un-veritable-atout-pour-nice/1748615#at_medium=RSS_feeds",
-   "date": "2026-12-05T19:00:00+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "Frank stunned as Palace suffer late heartbreak twice in four days",
-   "link": "https://www.bbc.co.uk/sport/football/articles/cm5y1gl3n5e4o?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-05T18:48:04+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "The Guardian",
-   "title": "Manchester United catch Coventry cold as Cunha and Fernandes shrug off delay",
-   "link": "https://www.theguardian.com/football/2026/dec/05/manchester-united-coventry-premier-league-match-report",
-   "date": "2026-12-05T18:45:25+00:00",
-   "pred": false
-  },
-  {
    "lang": "en",
    "source": "BBC Sport",
    "title": "Grimsby score stoppage-time winner to beat Oldham",
    "link": "https://www.bbc.co.uk/sport/football/videos/cm742wp33013o?at_medium=RSS&at_campaign=rss",
    "date": "2026-12-05T18:34:42+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Malgré la fronde de ses supporters et le coup d'envoi retardé, Manchester United bat Coventry... mais reste relégable",
-   "link": "https://www.lequipe.fr/Football/Actualites/Malgre-la-fronde-de-ses-supporters-et-le-coup-d-envoi-retarde-manchester-united-bat-coventry-mais-reste-relegable/1748696#at_medium=RSS_feeds",
-   "date": "2026-12-05T18:34:34+00:00",
    "pred": false
   },
   {
@@ -178,38 +314,6 @@
    "pred": false
   },
   {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Kung-fu Cantona : le coup de sang de l'enfant terrible",
-   "link": "https://www.lequipe.fr/explore/video/l-equipe-explore-serie-video-tourbillons-ep-4-kung-fu-cantona/20246688#at_medium=RSS_feeds",
-   "date": "2026-12-05T18:15:00+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Philippe Diallo va lancer sa campagne à Belfast",
-   "link": "https://www.lequipe.fr/Football/Article/Premier-discours-grandes-orientations-pour-la-fifa-philippe-diallo-va-lancer-sa-campagne-electorale-lors-du-tirage-au-sort-de-l-euro-2028-a-belfast/1748689#at_medium=RSS_feeds",
-   "date": "2026-12-05T18:15:00+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Ayase Ueda répond à Cameron Archer, Lille et Auxerre partagent les points lors de la 13e journée de Ligue 1",
-   "link": "https://www.lequipe.fr/Football/Actualites/Ayase-ueda-repond-a-cameron-archer-lille-et-auxerre-partagent-les-points/1748690#at_medium=RSS_feeds",
-   "date": "2026-12-05T18:13:11+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "Sang strikes twice in Shrewsbury comeback win against Burton",
-   "link": "https://www.bbc.co.uk/sport/football/videos/cm702lpew3dro?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-05T18:10:15+00:00",
-   "pred": false
-  },
-  {
    "lang": "en",
    "source": "The Guardian",
    "title": "Xabi Alonso’s Chelsea show true colours at last with Emegha at their beating heart | Jonathan WIlson",
@@ -218,43 +322,11 @@
    "pred": false
   },
   {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Mourinho n'envisage pas de vendre de joueurs en janvier",
-   "link": "https://www.lequipe.fr/Football/Video/Liga-real-madrid-mourinho-n-envisage-pas-de-vendre-de-joueurs-en-janvier/20247046#at_medium=RSS_feeds",
-   "date": "2026-12-05T17:54:00+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "30 % de réduction avec le code « Minibus » : Coventry trolle Manchester United après le blocage de son car par ses propres supporters",
-   "link": "https://www.lequipe.fr/Football/Actualites/30-de-reduction-avec-le-code-minibus-coventry-trolle-manchester-united-apres-le-blocage-de-son-car-par-ses-propres-supporters/1748679#at_medium=RSS_feeds",
-   "date": "2026-12-05T17:52:36+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "«C'est une machine» : Egan-Riley, patron en toute discrétion",
-   "link": "https://www.lequipe.fr/Football/Article/-lecture-du-jeu-qualite-de-relance-duels-cj-egan-riley-le-discret-patron-de-la-defense-marseillaise/1748606#at_medium=RSS_feeds",
-   "date": "2026-12-05T17:45:00+00:00",
-   "pred": false
-  },
-  {
    "lang": "en",
    "source": "The Guardian",
    "title": "Aston Villa fight back for stunning draw as Crystal Palace blow three-goal lead",
    "link": "https://www.theguardian.com/football/2026/dec/05/aston-villa-crystal-palace-premier-league-match-report",
    "date": "2026-12-05T17:38:28+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Leverkusen s'en sort contre Mönchengladbach grâce à un triplé de Patrik Schick, Leipzig battu à domicile par Mayence",
-   "link": "https://www.lequipe.fr/Football/Actualites/Leverkusen-s-en-sort-contre-monchengladbach-grace-a-un-triple-de-patrik-schick-leipzig-battu-a-domicile-par-mayence/1748674#at_medium=RSS_feeds",
-   "date": "2026-12-05T17:36:25+00:00",
    "pred": false
   },
   {
@@ -267,42 +339,10 @@
   },
   {
    "lang": "en",
-   "source": "BBC Sport",
-   "title": "Former Stockport County player Stokes  hits double to send Reading through",
-   "link": "https://www.bbc.co.uk/sport/football/videos/c84gn017x573o?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-05T17:30:38+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Cet OL manque-t-il de caractère ?",
-   "link": "https://www.lequipe.fr/Football/Article/En-difficulte-dans-les-duels-et-souvent-incapable-de-renverser-le-score-cet-ol-manque-t-il-de-caractere/1748637#at_medium=RSS_feeds",
-   "date": "2026-12-05T17:30:00+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
    "source": "The Guardian",
    "title": "Gourna-Douath and Belloumi strike as Hull end Bournemouth’s unbeaten run",
    "link": "https://www.theguardian.com/football/2026/dec/05/bournemouth-hull-premier-league-match-report",
    "date": "2026-12-05T17:28:30+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Avant d'affronter Lens, Bodö/Glimt fait craquer Aalesunds en fin de match et prend une option sur le titre en Norvège",
-   "link": "https://www.lequipe.fr/Football/Actualites/Avant-d-affronter-lens-bodo-glimt-fait-craquer-aalesunds-en-fin-de-match-et-prend-une-option-sur-le-titre-en-norvege/1748671#at_medium=RSS_feeds",
-   "date": "2026-12-05T17:21:27+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "Exeter upset League One Stevenage to reach FA Cup third round",
-   "link": "https://www.bbc.co.uk/sport/football/videos/cwdd1g8639n1o?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-05T17:21:00+00:00",
    "pred": false
   },
   {
@@ -331,42 +371,10 @@
   },
   {
    "lang": "en",
-   "source": "BBC Sport",
-   "title": "Lethargic Liverpool struggle to maintain Iraola intensity",
-   "link": "https://www.bbc.co.uk/sport/football/articles/cqx2w4jwkvv1o?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-05T16:39:43+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "Caicedo in midfield, Welbeck up top - Alonso's Chelsea click",
-   "link": "https://www.bbc.co.uk/sport/football/articles/cwm2mr8v3z47o?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-05T16:36:06+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
    "source": "The Guardian",
    "title": "Chelsea make Liverpool pay after Barcola sees red in dominant victory",
    "link": "https://www.theguardian.com/football/2026/dec/05/chelsea-liverpool-premier-league-match-report",
    "date": "2026-12-05T14:39:32+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "Nightmare for Barcola and Caicedo runs show - Chelsea v Liverpool player ratings",
-   "link": "https://www.bbc.co.uk/sport/football/articles/c3pw40qpy217o?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-05T14:34:01+00:00",
-   "pred": false
-  },
-  {
-   "lang": "ar",
-   "source": "Hespress Sport",
-   "title": "احتجاج الجمهور يعطل مباراة مانشستر",
-   "link": "https://www.hespress.com/%d8%a7%d8%ad%d8%aa%d8%ac%d8%a7%d8%ac-%d8%a7%d9%84%d8%ac%d9%85%d9%87%d9%88%d8%b1-%d9%8a%d8%b9%d8%b7%d9%84-%d9%85%d8%a8%d8%a7%d8%b1%d8%a7%d8%a9-%d9%85%d8%a7%d9%86%d8%b4%d8%b3%d8%aa%d8%b1-1851001.html",
-   "date": "2026-12-05T14:31:47+00:00",
    "pred": false
   },
   {
@@ -383,14 +391,6 @@
    "title": "دوري أبطال أفريقيا: فوز ثمين للزمالك المصري على مضيفه مولودية الجزائر 1-0",
    "link": "https://www.france24.com/ar/%D8%B1%D9%8A%D8%A7%D8%B6%D8%A9/20261205-%D8%AF%D9%88%D8%B1%D9%8A-%D8%A3%D8%A8%D8%B7%D8%A7%D9%84-%D8%A3%D9%81%D8%B1%D9%8A%D9%82%D9%8A%D8%A7-%D9%83%D8%B1%D8%A9-%D8%A7%D9%84%D9%82%D8%AF%D9%85-%D9%85%D8%A8%D8%A7%D8%B1%D8%A7%D8%A9-%D8%A7%D9%84%D8%B2%D9%85%D8%A7%D9%84%D9%83-%D9%85%D8%B5%D8%B1-%D9%85%D9%88%D9%84%D9%88%D8%AF%D9%8A%D8%A9-%D8%A7%D9%84%D8%AC%D8%B2%D8%A7%D8%A6%D8%B1",
    "date": "2026-12-05T10:19:30+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "The Guardian",
-   "title": "De Zerbi is forging steel and style to offer Spurs hope before Arsenal test",
-   "link": "https://www.theguardian.com/football/2026/dec/05/roberto-de-zerbi-tottenham-arsenal-north-london-derby-premier-league",
-   "date": "2026-12-05T08:00:21+00:00",
    "pred": false
   },
   {
@@ -735,14 +735,6 @@
    "title": "Türk dünyasından gelen futbolcular Türk statüsünde sayılacak",
    "link": "https://www.trthaber.com/haber/spor/turk-dunyasindan-gelen-futbolcular-turk-statusunde-sayilacak-959739.html",
    "date": "2026-10-10T09:23:00+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "The Guardian",
-   "title": "Sign up for the Football Daily newsletter: our free football email",
-   "link": "https://www.theguardian.com/info/2022/nov/14/football-daily-email-sign-up",
-   "date": "2022-11-14T09:05:50+00:00",
    "pred": false
   }
  ]

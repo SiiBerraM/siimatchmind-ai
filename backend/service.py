@@ -33,7 +33,8 @@ def _load_real(con):
     last_league = {}
     for m in matches:
         last_league[m["home"]] = last_league[m["away"]] = m["league"] or ""
-    teams = [{**t, "league": last_league.get(t["id"], "")} for t in team_rows]
+    manual_league = {r["id"]: r["source"].split(":", 1)[1] for r in con.execute("SELECT id,source FROM teams WHERE source LIKE 'manual:%'")}
+    teams = [{**t, "league": last_league.get(t["id"], "") or manual_league.get(t["id"], "")} for t in team_rows]
     names = {r["code"]: r["name"] for r in con.execute("SELECT code,name FROM leagues")}
     sources = {r["code"]: r["source"] for r in con.execute("SELECT code,source FROM leagues")}
     default_src = db.kv_get(con, "kind")

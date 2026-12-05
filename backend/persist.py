@@ -49,9 +49,21 @@ def dump(rows, kind, leagues, season):
             "refreshed": _today(),
             "rows": sorted(merged.values(), key=lambda r: (r.get("date") or "", r["id"])),
         }
+        if old.get("extra_teams"):
+            data["extra_teams"] = old["extra_teams"]
         if old and old.get("rows") == data["rows"] and old.get("label") == data["label"] and old.get("season") == data["season"] and old.get("refreshed") == data["refreshed"]:
             continue
         json.dump(data, open(_path(code), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+
+def _extra(d):
+    ex = d.get("extra_teams") or []
+    if not ex:
+        return
+    import db
+    with db.connect() as con:
+        for t in ex:
+            con.execute("INSERT INTO teams(id,name,source,logo) VALUES(?,?,?,?) ON CONFLICT(id) DO UPDATE SET name=excluded.name, source=excluded.source, logo=COALESCE(excluded.logo, teams.logo)",
+                        (t[0], t[1], "manual:" + d["code"], t[2] if len(t) > 2 else None))
 
 def restore():
     import importer
@@ -63,6 +75,7 @@ def restore():
         except Exception:
             continue
         rows = d.get("rows") or []
+        _extra(d)
         if not rows:
             continue
         for r in rows:

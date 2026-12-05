@@ -68,6 +68,9 @@ def build():
         print("league", code, len(pack), "analyses")
     p = FRONT / "data" / "static.json"
     p.parent.mkdir(parents=True, exist_ok=True)
+    # SMM_SPLIT_V1: الجزءان الثقيلان في ملفين منفصلين يُحمَّلان عند الطلب فقط
+    for key in ("matches_by_league", "team_detail"):
+        (p.parent / (key + ".json")).write_text(json.dumps(out.pop(key, {}), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     p.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"تم: {p} ({p.stat().st_size / 1024:.0f} KB، {len(out['analyses'])} تحليلًا)")
     return out

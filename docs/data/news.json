@@ -1,84 +1,292 @@
 {
- "updated": "2026-12-05T14:07:15.145388+00:00",
+ "updated": "2026-12-05T17:59:06.374692+00:00",
  "items": [
   {
    "lang": "en",
    "source": "The Guardian",
-   "title": "Chelsea v Liverpool: Premier League – live",
-   "link": "https://www.theguardian.com/football/live/2026/dec/05/chelsea-v-liverpool-premier-league-live-score-updates",
-   "date": "2026-12-05T13:49:17+00:00",
+   "title": "Manchester United face Coventry after protest delay; Aston Villa 3-3 Crystal Palace: football - live",
+   "link": "https://www.theguardian.com/football/live/2026/dec/05/manchester-united-v-coventry-aston-villa-v-crystal-palace-and-more-football-live",
+   "date": "2026-12-05T17:52:51+00:00",
    "pred": false
   },
   {
    "lang": "en",
    "source": "The Guardian",
-   "title": "Manchester United v Coventry under threat; Aston Villa v Crystal Palace: football - live",
-   "link": "https://www.theguardian.com/football/live/2026/dec/05/manchester-united-v-coventry-aston-villa-v-crystal-palace-and-more-football-live",
-   "date": "2026-12-05T13:47:58+00:00",
+   "title": "England v Ukraine: Women’s World Cup qualifying playoff, second leg – live",
+   "link": "https://www.theguardian.com/football/live/2026/dec/05/england-v-ukraine-womens-world-cup-qualifying-playoff-second-leg-live",
+   "date": "2026-12-05T17:52:43+00:00",
    "pred": false
   },
   {
    "lang": "en",
    "source": "BBC Sport",
-   "title": "Man Utd fans try to stop team leaving training ground",
-   "link": "https://www.bbc.co.uk/sport/football/articles/cqn0de2xn63wo?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-05T13:30:47+00:00",
+   "title": "Villa second-half response 'fantastic' - Emery",
+   "link": "https://www.bbc.co.uk/sport/football/videos/cq4gnl170gz8o?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-05T17:47:46+00:00",
    "pred": false
   },
   {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Les supporters de Manchester United bloquent le bus des joueurs avant le match contre Coventry en Premier League",
-   "link": "https://www.lequipe.fr/Football/Actualites/Les-supporters-de-manchester-united-bloquent-le-bus-des-joueurs-avant-le-match-contre-coventry-en-premier-league/1748626#at_medium=RSS_feeds",
-   "date": "2026-12-05T13:13:38+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Berthel Askou : «Je n’ai jamais vu le PSG de Luis Enrique lever le pied»",
-   "link": "https://www.lequipe.fr/Football/Video/Ligue-1-jens-berthel-askou-je-n-ai-jamais-vu-le-psg-de-luis-enrique-lever-le-pied/20247021#at_medium=RSS_feeds",
-   "date": "2026-12-05T13:05:00+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Le foot espagnol se déchire après les législatives",
-   "link": "https://www.lequipe.fr/Football/Article/Entre-conservatisme-et-multiculturalisme-le-football-espagnol-se-dechire-sur-le-terrain-politique-apres-les-elections-legislatives/1748611#at_medium=RSS_feeds",
-   "date": "2026-12-05T13:04:00+00:00",
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "McLaughlin winner sends Mansfield past Colchester in FA Cup second round",
+   "link": "https://www.bbc.co.uk/sport/football/videos/cwlym13xzx93o?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-05T17:39:01+00:00",
    "pred": false
   },
   {
    "lang": "en",
    "source": "The Guardian",
-   "title": "Manchester United players blocked from leaving training ground before game",
+   "title": "Aston Villa fight back for stunning draw as Crystal Palace blow three-goal lead",
+   "link": "https://www.theguardian.com/football/2026/dec/05/aston-villa-crystal-palace-premier-league-match-report",
+   "date": "2026-12-05T17:38:28+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Leverkusen s'en sort contre Mönchengladbach grâce à un triplé de Patrik Schick, Leipzig battu à domicile par Mayence",
+   "link": "https://www.lequipe.fr/Football/Actualites/Leverkusen-s-en-sort-contre-monchengladbach-grace-a-un-triple-de-patrik-schick-leipzig-battu-a-domicile-par-mayence/1748674#at_medium=RSS_feeds",
+   "date": "2026-12-05T17:36:25+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "The Guardian",
+   "title": "Championship roundup: Wolves put four past Southampton to go top; Stoke beat QPR",
+   "link": "https://www.theguardian.com/football/2026/dec/05/championship-roundup-middlesbrough-derby-wolves-southampton-west-brom-stoke",
+   "date": "2026-12-05T17:32:00+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "Former Stockport County player Stokes  hits double to send Reading through",
+   "link": "https://www.bbc.co.uk/sport/football/videos/c84gn017x573o?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-05T17:30:38+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Cet OL manque-t-il de caractère ?",
+   "link": "https://www.lequipe.fr/Football/Article/En-difficulte-dans-les-duels-et-souvent-incapable-de-renverser-le-score-cet-ol-manque-t-il-de-caractere/1748637#at_medium=RSS_feeds",
+   "date": "2026-12-05T17:30:00+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "The Guardian",
+   "title": "Gourna-Douath and Belloumi strike as Hull end Bournemouth’s unbeaten run",
+   "link": "https://www.theguardian.com/football/2026/dec/05/bournemouth-hull-premier-league-match-report",
+   "date": "2026-12-05T17:28:30+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Avant d'affronter Lens, Bodö/Glimt fait craquer Aalesunds en fin de match et prend une option sur le titre en Norvège",
+   "link": "https://www.lequipe.fr/Football/Actualites/Avant-d-affronter-lens-bodo-glimt-fait-craquer-aalesunds-en-fin-de-match-et-prend-une-option-sur-le-titre-en-norvege/1748671#at_medium=RSS_feeds",
+   "date": "2026-12-05T17:21:27+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "Exeter upset League One's Stevenage to reach FA Cup third round",
+   "link": "https://www.bbc.co.uk/sport/football/videos/cwdd1g8639n1o?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-05T17:21:00+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Mourinho répond sèchement à Deco",
+   "link": "https://www.lequipe.fr/Football/Video/Liga-real-madrid-mourinho-repond-sechement-a-deco/20247042#at_medium=RSS_feeds",
+   "date": "2026-12-05T17:12:00+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "The Guardian",
+   "title": "Calvert-Lewin grabs late winner to deny Ipswich and boost Leeds’ Euro dream",
+   "link": "https://www.theguardian.com/football/2026/dec/05/leeds-ipswich-premier-league-match-report",
+   "date": "2026-12-05T17:07:53+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Avant d'affronter le PSG, Aston Villa arrache le nul face à Crystal Palace grâce à l'ancien Parisien Ibrahim Mbaye",
+   "link": "https://www.lequipe.fr/Football/Actualites/Avant-d-affronter-le-psg-aston-villa-arrache-le-nul-face-a-crystal-palace-grace-a-l-ancien-parisien-ibrahim-mbaye/1748669#at_medium=RSS_feeds",
+   "date": "2026-12-05T17:07:36+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Iraola : «Ce n'est pas très malin de la part de Barcola»",
+   "link": "https://www.lequipe.fr/Football/Video/Premier-league-liverpool-il-n-aurait-pas-du-donner-a-l-arbitre-l-occasion-de-prendre-cette-decision-andoni-iraola-estime-que-le-premier-carton-jaune-de-bradley/20247039#at_medium=RSS_feeds",
+   "date": "2026-12-05T17:03:00+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "The Guardian",
+   "title": "Manchester United’s Premier League match against Coventry delayed by protest",
    "link": "https://www.theguardian.com/football/2026/dec/05/manchester-united-players-blocked-from-leaving-training-ground-before-coventry-game-protest",
-   "date": "2026-12-05T12:55:36+00:00",
+   "date": "2026-12-05T17:01:50+00:00",
+   "pred": false
+  },
+  {
+   "lang": "ar",
+   "source": "France 24 Arabic",
+   "title": "السنغال تندد بـ\"مخالفات جسيمة\" بعد حصد المغرب معظم جوائز الاتحاد الأفريقي لكرة القدم",
+   "link": "https://www.france24.com/ar/%D8%B1%D9%8A%D8%A7%D8%B6%D8%A9/20261205-%D8%A7%D9%84%D8%B3%D9%86%D8%BA%D8%A7%D9%84-%D8%AA%D9%86%D8%AF%D8%AF-%D8%A8%D9%80-%D9%85%D8%AE%D8%A7%D9%84%D9%81%D8%A7%D8%AA-%D8%AC%D8%B3%D9%8A%D9%85%D8%A9-%D8%A8%D8%B9%D8%AF-%D8%AD%D8%B5%D8%AF-%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8-%D9%85%D8%B9%D8%B8%D9%85-%D8%AC%D9%88%D8%A7%D8%A6%D8%B2-%D8%A7%D9%84%D8%A7%D8%AA%D8%AD%D8%A7%D8%AF-%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D9%8A%D9%82%D9%8A-%D9%84%D9%83%D8%B1%D8%A9-%D8%A7%D9%84%D9%82%D8%AF%D9%85",
+   "date": "2026-12-05T16:50:56+00:00",
+   "pred": false
+  },
+  {
+   "lang": "ar",
+   "source": "Hespress Sport",
+   "title": "مانشستر يونايتد يلحق بمباراة كوفنتري",
+   "link": "https://www.hespress.com/%d9%85%d8%a7%d9%86%d8%b4%d8%b3%d8%aa%d8%b1-%d9%8a%d9%88%d9%86%d8%a7%d9%8a%d8%aa%d8%af-%d9%8a%d9%84%d8%ad%d9%82-%d8%a8%d9%85%d8%a8%d8%a7%d8%b1%d8%a7%d8%a9-%d9%83%d9%88%d9%81%d9%86%d8%aa%d8%b1%d9%8a-1851134.html",
+   "date": "2026-12-05T16:41:51+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "Lethargic Liverpool struggle to maintain Iraola intensity",
+   "link": "https://www.bbc.co.uk/sport/football/articles/cqx2w4jwkvv1o?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-05T16:39:43+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "Man Utd v Coventry kicks off 95 minutes late after fan blockade",
+   "link": "https://www.bbc.co.uk/sport/football/articles/cqn0de2xn63wo?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-05T16:38:39+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "Caicedo in midfield, Welbeck up top - Alonso's Chelsea click",
+   "link": "https://www.bbc.co.uk/sport/football/articles/cwm2mr8v3z47o?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-05T16:36:06+00:00",
    "pred": false
   },
   {
    "lang": "fr",
    "source": "L'Equipe",
-   "title": "Disney+ fait la course en tête",
-   "link": "https://www.lequipe.fr/Football/Article/Une-offre-augmentee-et-presque-suffisante-disney-fait-la-course-en-tete-pour-l-obtention-des-droits-tv-de-la-ligue-1/1748622#at_medium=RSS_feeds",
-   "date": "2026-12-05T12:41:42+00:00",
+   "title": "Jean-Philippe Mateta inscrit deux buts en première mi-temps à Aston Villa, dont l'un après un joli enchaînement",
+   "link": "https://www.lequipe.fr/Football/Actualites/Jean-philippe-mateta-inscrit-deux-buts-en-premiere-mi-temps-a-aston-villa-dont-l-un-sur-un-joli-enchainement/1748663#at_medium=RSS_feeds",
+   "date": "2026-12-05T16:24:42+00:00",
    "pred": false
   },
   {
    "lang": "fr",
    "source": "L'Equipe",
-   "title": "Les 5 conseils de Frank Schneider, l'arbitre de « Loups Garous »",
-   "link": "https://www.lequipe.fr/Football/Video/Extra-medias-les-5-conseils-de-frank-schneider-l-arbitre-de-loups-garous/20246943#at_medium=RSS_feeds",
-   "date": "2026-12-05T12:26:00+00:00",
+   "title": "Le Vendée Foot creuse l'écart en tête, première de Ben Yedder, défaite pour Printant : une 14e journée intense en Ligue 3",
+   "link": "https://www.lequipe.fr/Football/Actualites/Vendee-foot-creuse-l-ecart-en-tete-premiere-de-ben-yedder-defaite-pour-printant-une-14e-journee-intense-en-ligue-3/1748662#at_medium=RSS_feeds",
+   "date": "2026-12-05T16:23:54+00:00",
    "pred": false
   },
   {
    "lang": "fr",
    "source": "L'Equipe",
-   "title": "Deux Français titulaires à Liverpool, aucun à Chelsea",
-   "link": "https://www.lequipe.fr/Football/match-direct/championnat-d-angleterre/2026-2027/chelsea-liverpool-live/691428#at_medium=RSS_feeds",
-   "date": "2026-12-05T12:20:00+00:00",
+   "title": "Xabi Alonso : «Notre match le plus abouti»",
+   "link": "https://www.lequipe.fr/Football/Video/Premier-league-chelsea-notre-match-le-plus-abouti-xabi-alonso-chelsea-savoure-la-victoire-contre-liverpool-mais-appelle-deja-a-confirmer/20247035#at_medium=RSS_feeds",
+   "date": "2026-12-05T16:22:00+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Les Lillois toujours bloqués sur phases arrêtés",
+   "link": "https://www.lequipe.fr/Football/Article/-on-ne-va-pas-paniquer-ca-va-s-ameliorer-avec-le-travail-malgre-ses-efforts-lille-reste-toujours-en-difficulte-sur-les-coups-de-pied/1748492#at_medium=RSS_feeds",
+   "date": "2026-12-05T16:15:00+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Côme étouffé par le promu Monza en Serie A, Da Cunha fautif",
+   "link": "https://www.lequipe.fr/Football/Actualites/Come-etouffe-par-le-promu-monza-en-serie-a-da-cunha-fautif/1748657#at_medium=RSS_feeds",
+   "date": "2026-12-05T16:05:09+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Un rassemblement de supporters marseillais « contre le racisme » prévu avant OM-Nice",
+   "link": "https://www.lequipe.fr/Football/Actualites/Un-rassemblement-de-supporters-marseillais-contre-le-racisme-prevu-avant-om-nice/1748655#at_medium=RSS_feeds",
+   "date": "2026-12-05T15:58:05+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "Former Swansea boss Sheehan close to Lincoln job",
+   "link": "https://www.bbc.co.uk/sport/football/articles/cq4gnjmkz9edo?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-05T15:49:22+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "De la D2 au quintuplé en L1 : le parcours atypique d'Abdallah Sima",
+   "link": "https://www.lequipe.fr/Football/Article/De-la-10e-division-au-quintuple-en-ligue-1-le-parcours-atypique-d-abdallah-sima/1748503#at_medium=RSS_feeds",
+   "date": "2026-12-05T15:40:00+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Mené de deux buts à la mi-temps, Dunkerque réalise une magnifique remontada pour s'imposer face au Red Star",
+   "link": "https://www.lequipe.fr/Football/Actualites/Mene-de-deux-buts-a-la-mi-temps-dunkerque-realise-une-magnifique-remontada-pour-s-imposer-face-au-red-star/1748652#at_medium=RSS_feeds",
+   "date": "2026-12-05T15:38:16+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Le coup d'envoi du match de Premier League entre Manchester United et Coventry décalé à 17 h 35, le car des Red Devils a pu quitter le centre d'entraînement",
+   "link": "https://www.lequipe.fr/Football/Actualites/Le-coup-d-envoi-du-match-de-premier-league-entre-manchester-united-et-coventry-officiellement-retarde-le-car-des-red-devils-a-enfin-pu-quitter-le-centre-d-entrainement/1748647#at_medium=RSS_feeds",
+   "date": "2026-12-05T15:18:27+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "Chelsea's 'most complete' performance of season - Alonso",
+   "link": "https://www.bbc.co.uk/sport/football/videos/cqdj1nvx84mjo?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-05T15:12:29+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "The Guardian",
+   "title": "Chelsea make Liverpool pay after Barcola sees red in dominant victory",
+   "link": "https://www.theguardian.com/football/2026/dec/05/chelsea-liverpool-premier-league-match-report",
+   "date": "2026-12-05T14:39:32+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "Nightmare for Barcola and Caicedo runs show - Chelsea v Liverpool player ratings",
+   "link": "https://www.bbc.co.uk/sport/football/articles/c3pw40qpy217o?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-05T14:34:01+00:00",
+   "pred": false
+  },
+  {
+   "lang": "ar",
+   "source": "Hespress Sport",
+   "title": "احتجاج الجمهور يعطل مباراة مانشستر",
+   "link": "https://www.hespress.com/%d8%a7%d8%ad%d8%aa%d8%ac%d8%a7%d8%ac-%d8%a7%d9%84%d8%ac%d9%85%d9%87%d9%88%d8%b1-%d9%8a%d8%b9%d8%b7%d9%84-%d9%85%d8%a8%d8%a7%d8%b1%d8%a7%d8%a9-%d9%85%d8%a7%d9%86%d8%b4%d8%b3%d8%aa%d8%b1-1851001.html",
+   "date": "2026-12-05T14:31:47+00:00",
    "pred": false
   },
   {
@@ -90,14 +298,6 @@
    "pred": false
   },
   {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Digard, les deux semaines qui ont fait basculer sa carrière",
-   "link": "https://www.lequipe.fr/Football/Article/Du-havre-a-lens-retour-sur-les-deux-semaines-agitees-de-didier-digard/1748538#at_medium=RSS_feeds",
-   "date": "2026-12-05T11:28:00+00:00",
-   "pred": false
-  },
-  {
    "lang": "ar",
    "source": "France 24 Arabic",
    "title": "الدوري السعودي: رونالدو يقترب من تحقيق 1000 هدف في مسيرته",
@@ -106,99 +306,11 @@
    "pred": false
   },
   {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Florian Maurice revient sur la seconde nomination de Julien Stéphan à Rennes : « Le propriétaire a fait un choix que je ne considérais pas bon »",
-   "link": "https://www.lequipe.fr/Football/Actualites/Florian-maurice-revient-sur-la-seconde-nomination-de-julien-stephan-a-rennes-le-proprietaire-a-fait-un-choix-que-je-ne-considerais-pas-bon/1748219#at_medium=RSS_feeds",
-   "date": "2026-12-05T10:52:00+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Constituer un staff, un casse-tête très politique",
-   "link": "https://www.lequipe.fr/Football/Article/-il-faut-avoir-la-certitude-qu-on-ne-te-mette-pas-de-peau-de-banane-pourquoi-constituer-un-staff-peut-etre-un-casse-tete-tres-politique/1748221#at_medium=RSS_feeds",
-   "date": "2026-12-05T10:46:00+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Dossevi : «Chez Hazard, je retrouvais un peu de Ronaldo»",
-   "link": "https://www.lequipe.fr/Football/Article/Parole-d-ex-matthieu-dossevi-revient-sur-sa-carriere-et-ses-discussions-tactiques-avec-alain-casanova-a-toulouse-coach-faites-moi-confiance-vous-allez-voir-la-difference/1748200#at_medium=RSS_feeds",
-   "date": "2026-12-05T10:36:00+00:00",
-   "pred": false
-  },
-  {
    "lang": "ar",
    "source": "France 24 Arabic",
    "title": "دوري أبطال أفريقيا: فوز ثمين للزمالك المصري على مضيفه مولودية الجزائر 1-0",
    "link": "https://www.france24.com/ar/%D8%B1%D9%8A%D8%A7%D8%B6%D8%A9/20261205-%D8%AF%D9%88%D8%B1%D9%8A-%D8%A3%D8%A8%D8%B7%D8%A7%D9%84-%D8%A3%D9%81%D8%B1%D9%8A%D9%82%D9%8A%D8%A7-%D9%83%D8%B1%D8%A9-%D8%A7%D9%84%D9%82%D8%AF%D9%85-%D9%85%D8%A8%D8%A7%D8%B1%D8%A7%D8%A9-%D8%A7%D9%84%D8%B2%D9%85%D8%A7%D9%84%D9%83-%D9%85%D8%B5%D8%B1-%D9%85%D9%88%D9%84%D9%88%D8%AF%D9%8A%D8%A9-%D8%A7%D9%84%D8%AC%D8%B2%D8%A7%D8%A6%D8%B1",
    "date": "2026-12-05T10:19:30+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "O'Neill 'confident' NI will qualify for Euro 2028",
-   "link": "https://www.bbc.co.uk/sport/football/articles/c6742wkpj459o?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-05T10:17:27+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "« Bon sur sa ligne, en progression dans le jeu au pied, impressionnant avec son jump vertical » : Kilian Belazzoug, un nouvel espoir dans le but rennais",
-   "link": "https://www.lequipe.fr/Football/Article/-bon-sur-sa-ligne-en-progression-dans-le-jeu-au-pied-impressionnant-avec-son-jump-vertical-killian-belazzoug-un-nouvel-espoir-dans-le-but-rennais/1748536#at_medium=RSS_feeds",
-   "date": "2026-12-05T10:10:00+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Pourquoi le Maroc a-t-il tout raflé lors des CAF Awards ?",
-   "link": "https://www.lequipe.fr/Football/Actualites/Podcast-afrique-football-club-pourquoi-le-maroc-a-t-il-tout-rafle-lors-des-caf-awards/1748246#at_medium=RSS_feeds",
-   "date": "2026-12-05T10:08:00+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "Wales eyeing history again in World Cup bid",
-   "link": "https://www.bbc.co.uk/sport/football/articles/cm9q8p3ewynvo?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-05T10:06:03+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Ducros, l'homme qui jouait avec les millions",
-   "link": "https://www.lequipe.fr/Football/Article/Ou-est-passe-l-argent-de-luzenac-accuse-d-avoir-planque-les-sous-jerome-ducros-reste-cerne-par-les-dettes-notamment-aupres-de-fabien-barthez/1748032#at_medium=RSS_feeds",
-   "date": "2026-12-05T10:05:00+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "« On aurait mérité de l'emporter aux points » : tenu en échec par Nantes, Montpellier retrouve des couleurs",
-   "link": "https://www.lequipe.fr/Football/Actualites/-on-aurait-merite-de-l-emporter-aux-points-tenu-en-echec-par-nantes-montpellier-retrouve-des-couleurs/1748586#at_medium=RSS_feeds",
-   "date": "2026-12-05T09:59:22+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "La LFP joue la prolongation",
-   "link": "https://www.lequipe.fr/Medias/Article/Dans-le-match-entre-disney-et-bein-pour-les-droits-tv-de-la-ligue-1-la-lfp-joue-la-prolongation/1748583#at_medium=RSS_feeds",
-   "date": "2026-12-05T09:35:00+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "Toone's England comeback a show of character",
-   "link": "https://www.bbc.co.uk/sport/football/articles/cqn70jx2zz3yo?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-05T08:00:37+00:00",
    "pred": false
   },
   {
@@ -228,25 +340,9 @@
   {
    "lang": "en",
    "source": "BBC Sport",
-   "title": "Who am I? Plus today's other quizzes",
-   "link": "https://www.bbc.co.uk/sport/football/articles/cr4gnv1ld82no?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-05T06:53:35+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "BBC Sport",
    "title": "From Anfield to Harvard: Origi on Liverpool and life after football",
    "link": "https://www.bbc.co.uk/sport/football/articles/cjy5x9rw9k59o?at_medium=RSS&at_campaign=rss",
    "date": "2026-12-05T06:47:58+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "'I drove 4,000 miles to every club that signed me in football game'",
-   "link": "https://www.bbc.co.uk/news/articles/cwx2ep8l0ldro?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-05T06:30:58+00:00",
    "pred": false
   },
   {
@@ -255,22 +351,6 @@
    "title": "Chapecoense plane crash survivor Alan Ruschel: ‘I need to tell my story’",
    "link": "https://www.theguardian.com/football/2026/dec/05/chapecoense-plane-crash-survivor-alan-ruschel-interview-brazil",
    "date": "2026-12-05T06:00:21+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "MK Dons beat League One rivals Wycombe to reach FA Cup third round",
-   "link": "https://www.bbc.co.uk/sport/football/videos/cjx2rx365g73o?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-04T23:36:57+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "The Guardian",
-   "title": "European football: Bayern scrape past Paderborn as Ulreich evokes memories of late son",
-   "link": "https://www.theguardian.com/football/2026/dec/04/european-football-bayern-munich-paderborn-bologna-roma-psg",
-   "date": "2026-12-04T23:05:26+00:00",
    "pred": false
   },
   {
@@ -291,14 +371,6 @@
   },
   {
    "lang": "en",
-   "source": "BBC Sport",
-   "title": "Saudi official Alalshikh to revive interest in Derby takeover",
-   "link": "https://www.bbc.co.uk/sport/football/articles/c6kgv15pvlddo?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-04T21:58:19+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
    "source": "The Guardian",
    "title": "Manchester United should be relegated. It would be good for football and good for the world | Barney Ronay",
    "link": "https://www.theguardian.com/football/2026/dec/04/manchester-united-premier-league-relegation-glazers-pochettino",
@@ -308,65 +380,9 @@
   {
    "lang": "en",
    "source": "The Guardian",
-   "title": "‘We cannot remain silent’: Senegal protest as Morocco dominate African awards",
-   "link": "https://www.theguardian.com/football/2026/dec/04/senegal-protest-morocco-africa-awards-ceremony-caf-afcon",
-   "date": "2026-12-04T18:52:35+00:00",
-   "pred": false
-  },
-  {
-   "lang": "ar",
-   "source": "Hespress Sport",
-   "title": "منتخب الشاطئية في نهائي كأس إفريقيا",
-   "link": "https://www.hespress.com/%d9%85%d9%86%d8%aa%d8%ae%d8%a8-%d8%a7%d9%84%d8%b4%d8%a7%d8%b7%d8%a6%d9%8a%d8%a9-%d9%8a%d8%a8%d9%84%d8%ba-%d9%86%d9%87%d8%a7%d8%a6%d9%8a-%d9%83%d8%a3%d8%b3-%d8%a5%d9%81%d8%b1%d9%8a%d9%82%d9%8a%d8%a7-1850676.html",
-   "date": "2026-12-04T18:36:51+00:00",
-   "pred": false
-  },
-  {
-   "lang": "ar",
-   "source": "Hespress Sport",
-   "title": "بوعدي ينال جائزة \"لاعب شهر نونبر\"",
-   "link": "https://www.hespress.com/%d8%a8%d9%88%d8%b9%d8%af%d9%8a-%d8%b3%d9%86%d8%a7%d9%84-%d8%ac%d8%a7%d8%a6%d8%b2%d8%a9-%d9%84%d8%a7%d8%b9%d8%a8-%d8%b4%d9%87%d8%b1-%d9%86%d9%88%d9%86%d8%a8%d8%b1-1850664.html",
-   "date": "2026-12-04T18:13:41+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "The Guardian",
-   "title": "Sunderland in choppy waters as Jaissle eyes ‘big chance’ to end Newcastle’s wait",
-   "link": "https://www.theguardian.com/football/2026/dec/04/newcastle-sunderland-regis-le-bris-matthias-jaissle-premier-league",
-   "date": "2026-12-04T17:40:39+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "The Guardian",
    "title": "F1 season finale, big Premier League derbies and NFL action – follow with us",
    "link": "https://www.theguardian.com/sport/2026/dec/04/f1-season-finale-big-premier-league-derbies-and-nfl-action-follow-with-us",
    "date": "2026-12-04T16:19:45+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "The Guardian",
-   "title": "How Lucy Bronze uses gadgets and grit to set gold standard before 150th England cap",
-   "link": "https://www.theguardian.com/football/2026/dec/04/lucy-bronze-special-150th-england-cap",
-   "date": "2026-12-04T16:08:34+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "Fernandes needs to show calmness and manners with officials - Pochettino",
-   "link": "https://www.bbc.co.uk/sport/football/articles/c6jd7jvv0k31o?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-04T15:14:51+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "What to expect in three-way Scottish title race this weekend",
-   "link": "https://www.bbc.co.uk/sport/football/articles/c3vg2n1p5725o?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-04T13:33:18+00:00",
    "pred": false
   },
   {
@@ -495,14 +511,6 @@
    "title": "Shakhtar Donetsk  Fenerbahçe maçı TRT 1'de",
    "link": "https://www.trthaber.com/haber/spor/shakhtar-donetsk-fenerbahce-maci-trt-1de-964450.html",
    "date": "2026-11-25T13:25:00+00:00",
-   "pred": false
-  },
-  {
-   "lang": "ar",
-   "source": "France 24 Arabic",
-   "title": "فيديو- كأس أمم أفريقيا 2025: فرح وارتياح في السنغال... وخيبة أمل في المغرب",
-   "link": "https://www.france24.com/ar/%D8%B1%D9%8A%D8%A7%D8%B6%D8%A9/20261125-%D9%83%D8%A3%D8%B3-%D8%A3%D9%85%D9%85-%D8%A3%D9%81%D8%B1%D9%8A%D9%82%D9%8A%D8%A7-2025-%D9%81%D8%B1%D8%AD-%D8%A7%D8%B1%D8%AA%D9%8A%D8%A7%D8%AD-%D8%A7%D9%84%D8%B3%D9%86%D8%BA%D8%A7%D9%84-%D8%AE%D9%8A%D8%A8%D8%A9-%D8%A3%D9%85%D9%84-%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8",
-   "date": "2026-11-25T09:07:31+00:00",
    "pred": false
   },
   {
@@ -711,14 +719,6 @@
    "title": "Türk dünyasından gelen futbolcular Türk statüsünde sayılacak",
    "link": "https://www.trthaber.com/haber/spor/turk-dunyasindan-gelen-futbolcular-turk-statusunde-sayilacak-959739.html",
    "date": "2026-10-10T09:23:00+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "The Guardian",
-   "title": "Sign up to the Sport in Focus newsletter: the sporting week in photos",
-   "link": "https://www.theguardian.com/sport/2025/oct/01/sign-up-to-the-sport-in-focus-newsletter-the-sporting-week-in-photos",
-   "date": "2025-10-01T11:00:23+00:00",
    "pred": false
   },
   {

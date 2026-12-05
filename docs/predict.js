@@ -1,0 +1,187 @@
+/* SiiMatchMind — توقّع النتائج 1×2: مجاني، بالنقاط فقط، بلا أي مبلغ أو جائزة نقدية. */
+(function () {
+  "use strict";
+  var SB = "https://gbvcmlfgoeptaqetsbwg.supabase.co", KEY = "__SB_KEY__", SK = "smm.sb.session";
+  var TX = {
+    ar: {
+      title: "توقّع النتائج",
+      sub: "مجاني تماماً وبالنقاط فقط، بلا أي مبلغ أو جائزة نقدية. اختر 1 (صاحب الأرض) أو × (تعادل) أو 2 (الضيف) قبل إغلاق المباراة. كل توقع صحيح = 3 نقاط.",
+      signin: "دخول", signup: "حساب جديد", email: "البريد الإلكتروني", pass: "كلمة السر (8 أحرف على الأقل)",
+      go_in: "دخول", go_up: "إنشاء الحساب", out: "خروج", nickq: "اختر اسماً يظهر في الترتيب (2 إلى 20 حرفاً)", save: "حفظ",
+      open: "مباريات مفتوحة للتوقع", none: "لا توجد مباريات مفتوحة الآن.", mine: "نقاطك", board: "الترتيب", noboard: "لا يوجد ترتيب بعد.",
+      locked: "مغلقة", res: "النتيجة", closes: "يُغلق", ok: "تم حفظ توقعك ✓", closed: "أُغلق التوقع لهذه المباراة.",
+      mail: "تم إنشاء الحساب. أكّد بريدك الإلكتروني ثم ادخل.", loading: "جارٍ التحميل…", recent: "مباريات مغلقة أو منتهية",
+      pts: "نقطة", err: "تعذّر الاتصال", need_login: "سجّل الدخول أولاً.", need_nick: "اختر اسماً أولاً.", taken: "هذا الاسم مستعمل.",
+      bad_in: "أدخل بريداً صحيحاً وكلمة سر من 8 أحرف على الأقل.", bad_nick: "الاسم من 2 إلى 20 حرفاً."
+    },
+    en: {
+      title: "Predict the results",
+      sub: "Completely free and points only, no money or cash prizes. Pick 1 (home), X (draw) or 2 (away) before the match locks. Each correct pick = 3 points.",
+      signin: "Sign in", signup: "New account", email: "Email", pass: "Password (8+ characters)",
+      go_in: "Sign in", go_up: "Create account", out: "Sign out", nickq: "Choose a name for the leaderboard (2 to 20 characters)", save: "Save",
+      open: "Open matches", none: "No open matches right now.", mine: "Your points", board: "Leaderboard", noboard: "No ranking yet.",
+      locked: "Locked", res: "Result", closes: "Locks", ok: "Prediction saved ✓", closed: "Predictions for this match are closed.",
+      mail: "Account created. Confirm your email, then sign in.", loading: "Loading…", recent: "Locked or finished matches",
+      pts: "pts", err: "Connection failed", need_login: "Sign in first.", need_nick: "Choose a name first.", taken: "That name is taken.",
+      bad_in: "Enter a valid email and a password of 8+ characters.", bad_nick: "Name must be 2 to 20 characters."
+    }
+  };
+  function isAr() { var l = "ar"; try { l = localStorage.getItem("smm.lang") || document.documentElement.lang || "ar"; } catch (e) { } return String(l).slice(0, 2) === "ar"; }
+  function T(k) { return (TX[isAr() ? "ar" : "en"][k]) || k; }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+
+  function getS() { try { return JSON.parse(localStorage.getItem(SK) || "null"); } catch (e) { return null; } }
+  function setS(s) { try { if (s) localStorage.setItem(SK, JSON.stringify(s)); else localStorage.removeItem(SK); } catch (e) { } }
+  function pack(j) {
+    return { access_token: j.access_token, refresh_token: j.refresh_token, expires_at: Math.floor(Date.now() / 1000) + (j.expires_in || 3600) - 30,
+      user: { id: j.user && j.user.id, email: j.user && j.user.email } };
+  }
+  function auth(path, body, q) {
+    return fetch(SB + "/auth/v1/" + path + (q || ""), { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" }, body: JSON.stringify(body) })
+      .then(function (r) {
+        return r.json().then(function (j) {
+          if (!r.ok) throw new Error(j.msg || j.error_description || j.message || ("HTTP " + r.status));
+          return j;
+        });
+      });
+  }
+  function token() {
+    var s = getS();
+    if (!s) return Promise.resolve(null);
+    if (s.expires_at > Date.now() / 1000) return Promise.resolve(s.access_token);
+    return auth("token", { refresh_token: s.refresh_token }, "?grant_type=refresh_token")
+      .then(function (j) { var n = pack(j); setS(n); return n.access_token; })
+      .catch(function () { setS(null); return null; });
+  }
+  function rest(path, opt) {
+    opt = opt || {};
+    return token().then(function (t) {
+      var h = Object.assign({ apikey: KEY, Authorization: "Bearer " + (t || KEY) }, opt.headers || {});
+      if (opt.body && !h["Content-Type"]) h["Content-Type"] = "application/json";
+      return fetch(SB + "/rest/v1/" + path, { method: opt.method || "GET", headers: h, body: opt.body });
+    }).then(function (r) {
+      return r.text().then(function (x) {
+        var j = null; try { j = x ? JSON.parse(x) : null; } catch (e) { }
+        if (!r.ok) throw new Error((j && (j.message || j.hint)) || ("HTTP " + r.status));
+        return j;
+      });
+    });
+  }
+
+  var S = { view: null, fix: [], preds: {}, nick: "", board: [], mode: "in", msg: "", bad: false, loading: false };
+
+  var CSS = ".pd{padding:4px 2px}.pd h2{margin:6px 0}.pd h3{margin:16px 0 6px;font-size:15px}.pd-n{font-size:13px;color:var(--mute,#9fb0d0);margin:0 0 10px}" +
+    ".pd-msg{padding:8px 10px;border-radius:10px;background:rgba(18,166,105,.15);font-size:13px;margin:8px 0}.pd-msg.bad{background:rgba(248,113,113,.15)}" +
+    ".pd-f{display:grid;gap:8px;margin:10px 0}.pd-f input{padding:10px;border-radius:10px;border:1px solid var(--line,#1e3a66);background:rgba(255,255,255,.04);color:inherit;font-size:15px;font-family:inherit}" +
+    ".pd-tabs{display:flex;gap:8px}.pd-tabs button,.pd-go{padding:10px;border-radius:10px;border:1px solid var(--line,#1e3a66);background:transparent;color:inherit;font-family:inherit;font-weight:700;flex:1}" +
+    ".pd-tabs .on,.pd-go{background:var(--green,#12a669);color:#042;border-color:transparent}" +
+    ".pd-me{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;font-size:14px}" +
+    ".pd-lnk{background:none;border:0;color:var(--mute,#9fb0d0);text-decoration:underline;font-family:inherit}" +
+    ".pd-m{border:1px solid var(--line,#1e3a66);border-radius:14px;padding:10px;margin:8px 0;background:rgba(255,255,255,.03)}" +
+    ".pd-t{display:flex;justify-content:space-between;align-items:center;gap:6px;font-weight:700}.pd-t i{font-style:normal;color:var(--mute,#9fb0d0);font-size:12px}" +
+    ".pd-k{font-size:12px;color:var(--mute,#9fb0d0);margin-top:4px}" +
+    ".pd-r{display:flex;gap:8px;margin-top:8px}.pd-b{flex:1;padding:10px 0;border-radius:10px;border:1px solid var(--line,#1e3a66);background:transparent;color:inherit;font-size:17px;font-weight:800;font-family:inherit}" +
+    ".pd-b.on{background:var(--green,#12a669);color:#042;border-color:transparent}.pd-b.win{outline:2px solid #facc15}.pd-b:disabled{opacity:.6}" +
+    ".pd-lb{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line,#1e3a66);font-size:14px}";
+  function addCss() { if (document.getElementById("smmPdCss")) return; var s = document.createElement("style"); s.id = "smmPdCss"; s.textContent = CSS; document.head.appendChild(s); }
+
+  function fmap() { var m = {}; S.fix.forEach(function (f) { m[f.match_id] = f; }); return m; }
+  function points() {
+    var m = fmap(), n = 0;
+    Object.keys(S.preds).forEach(function (id) { var f = m[id]; if (f && f.result && f.result === S.preds[id]) n += 3; });
+    return n;
+  }
+  function card(f) {
+    var open = new Date(f.kickoff).getTime() > Date.now(), mine = S.preds[f.match_id];
+    var when = new Date(f.kickoff).toLocaleString(isAr() ? "ar" : "en", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+    var btns = ["1", "X", "2"].map(function (v) {
+      var cls = "pd-b" + (mine === v ? " on" : "") + (!open && f.result === v ? " win" : "");
+      return '<button type="button" class="' + cls + '" data-pd="pick" data-m="' + esc(f.match_id) + '" data-v="' + v + '"' + (open ? "" : " disabled") + ">" + (v === "X" ? "×" : v) + "</button>";
+    }).join("");
+    var tail = open ? T("closes") + ": " + when : (f.result ? T("res") + ": " + (f.result === "X" ? "×" : f.result) + (mine ? (mine === f.result ? " ✓" : " ✗") : "") : T("locked"));
+    return '<div class="pd-m"><div class="pd-t"><span>' + esc(f.home) + "</span><i>vs</i><span>" + esc(f.away) + "</span></div>" +
+      '<div class="pd-k">' + esc(tail) + (f.league ? " · " + esc(f.league) : "") + '</div><div class="pd-r">' + btns + "</div></div>";
+  }
+  function paint() {
+    var v = S.view; if (!v) return;
+    var h = '<div class="pd"><h2>' + T("title") + '</h2><p class="pd-n">' + T("sub") + "</p>";
+    if (S.msg) h += '<p class="pd-msg' + (S.bad ? " bad" : "") + '">' + esc(S.msg) + "</p>";
+    var sess = getS();
+    if (!sess) {
+      h += '<div class="pd-tabs"><button type="button" data-pd="mode" data-v="in"' + (S.mode === "in" ? ' class="on"' : "") + ">" + T("signin") + '</button><button type="button" data-pd="mode" data-v="up"' + (S.mode === "up" ? ' class="on"' : "") + ">" + T("signup") + "</button></div>" +
+        '<div class="pd-f"><input id="pd_email" type="email" autocomplete="email" placeholder="' + T("email") + '"><input id="pd_pass" type="password" autocomplete="' + (S.mode === "up" ? "new-password" : "current-password") + '" placeholder="' + T("pass") + '">' +
+        '<button type="button" class="pd-go" data-pd="auth">' + (S.mode === "up" ? T("go_up") : T("go_in")) + "</button></div>";
+    } else if (!S.nick) {
+      h += '<div class="pd-f"><input id="pd_nick" type="text" maxlength="20" placeholder="' + T("nickq") + '"><button type="button" class="pd-go" data-pd="nick">' + T("save") + "</button></div>";
+    } else {
+      h += '<div class="pd-me"><span><b>' + esc(S.nick) + "</b> · " + T("mine") + ": " + points() + " " + T("pts") + '</span><button type="button" class="pd-lnk" data-pd="out">' + T("out") + "</button></div>";
+    }
+    if (S.loading) h += '<p class="pd-n">' + T("loading") + "</p>";
+    var now = Date.now(), openL = S.fix.filter(function (f) { return new Date(f.kickoff).getTime() > now; }),
+        doneL = S.fix.filter(function (f) { return new Date(f.kickoff).getTime() <= now; }).reverse();
+    h += "<h3>" + T("open") + "</h3>" + (openL.length ? openL.map(card).join("") : '<p class="pd-n">' + T("none") + "</p>");
+    if (doneL.length) h += "<h3>" + T("recent") + "</h3>" + doneL.map(card).join("");
+    h += "<h3>" + T("board") + "</h3>" + (S.board.length ? S.board.map(function (r, i) {
+      return '<div class="pd-lb"><span>' + (i + 1) + ". " + esc(r.nick) + "</span><span>" + r.points + " " + T("pts") + " (" + r.correct + "/" + r.total + ")</span></div>";
+    }).join("") : '<p class="pd-n">' + T("noboard") + "</p>");
+    v.innerHTML = h + "</div>";
+  }
+
+  function load() {
+    S.loading = true; paint();
+    var since = new Date(Date.now() - 3 * 864e5).toISOString();
+    var ps = [rest("smm_fixtures?select=match_id,league,home,away,kickoff,result&kickoff=gte." + encodeURIComponent(since) + "&order=kickoff.asc&limit=300"),
+      rest("rpc/smm_leaderboard", { method: "POST", body: "{}" }).catch(function () { return []; })];
+    var sess = getS();
+    if (sess && sess.user) { ps.push(rest("smm_predictions?select=match_id,pick")); ps.push(rest("smm_profiles?select=nick&user_id=eq." + encodeURIComponent(sess.user.id))); }
+    return Promise.all(ps).then(function (r) {
+      S.fix = r[0] || []; S.board = r[1] || []; S.preds = {};
+      (r[2] || []).forEach(function (p) { S.preds[p.match_id] = p.pick; });
+      S.nick = r[3] && r[3][0] ? r[3][0].nick : "";
+      S.loading = false; paint();
+    }).catch(function (e) { S.loading = false; S.msg = T("err") + ": " + e.message; S.bad = true; paint(); });
+  }
+  function say(m, bad) { S.msg = m; S.bad = !!bad; paint(); }
+  function val(id) { var e = document.getElementById(id); return e ? e.value.trim() : ""; }
+
+  function doAuth() {
+    var em = val("pd_email"), pw = val("pd_pass");
+    if (!/^\S+@\S+\.\S+$/.test(em) || pw.length < 8) { say(T("bad_in"), true); return; }
+    var p = S.mode === "up" ? auth("signup", { email: em, password: pw }) : auth("token", { email: em, password: pw }, "?grant_type=password");
+    p.then(function (j) {
+      if (j.access_token) { setS(pack(j)); S.msg = ""; return load(); }
+      say(T("mail"), false);
+    }).catch(function (e) { say(e.message, true); });
+  }
+  function doNick() {
+    var n = val("pd_nick"), s = getS();
+    if (n.length < 2 || n.length > 20) { say(T("bad_nick"), true); return; }
+    rest("smm_profiles", { method: "POST", headers: { Prefer: "return=minimal" }, body: JSON.stringify({ user_id: s.user.id, nick: n }) })
+      .then(function () { S.nick = n; S.msg = ""; return load(); })
+      .catch(function (e) { say(/duplicate|unique/i.test(e.message) ? T("taken") : e.message, true); });
+  }
+  function doPick(id, v) {
+    var s = getS();
+    if (!s) { say(T("need_login"), true); return; }
+    if (!S.nick) { say(T("need_nick"), true); return; }
+    rest("smm_predictions?on_conflict=user_id,match_id", { method: "POST", headers: { Prefer: "resolution=merge-duplicates,return=minimal" },
+      body: JSON.stringify([{ user_id: s.user.id, match_id: id, pick: v }]) })
+      .then(function () { S.preds[id] = v; say(T("ok"), false); })
+      .catch(function () { S.msg = T("closed"); S.bad = true; load(); });
+  }
+  function onClick(e) {
+    var el = e.target && e.target.closest ? e.target.closest("[data-pd]") : null;
+    if (!el) return;
+    var a = el.getAttribute("data-pd");
+    if (a === "mode") { S.mode = el.getAttribute("data-v"); S.msg = ""; paint(); }
+    else if (a === "auth") doAuth();
+    else if (a === "nick") doNick();
+    else if (a === "out") { setS(null); S.nick = ""; S.preds = {}; S.msg = ""; paint(); }
+    else if (a === "pick") doPick(el.getAttribute("data-m"), el.getAttribute("data-v"));
+  }
+
+  window.smmPredict = function (view) {
+    S.view = view; S.msg = ""; view.onclick = onClick;
+    addCss(); load();
+  };
+})();

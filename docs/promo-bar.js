@@ -249,6 +249,7 @@
         '<button type="button" class="ppbtn" id="pp_fetch" style="margin-bottom:12px">سحب نتائج اليوم الآن إلى النص</button>' +
         '<div class="ppg"><button type="button" class="ppbtn main" id="pp_save">حفظ وعرض</button><button type="button" class="ppbtn solid" id="pp_hide">إخفاء الشريط</button>' +
         '<button type="button" class="ppbtn solid" id="pp_copy">نسخ JSON</button><button type="button" class="ppbtn solid" id="pp_reset">عودة للمنشور</button></div>' +
+        '<button type="button" class="ppbtn" id="pp_league" style="margin-top:10px">إدارة الدوري والنتائج</button>' +
         '<button type="button" class="ppbtn solid" id="pp_close" style="margin-top:10px">إغلاق</button></div>';
       document.body.appendChild(m);
       fill(saved());
@@ -271,6 +272,7 @@
 
       function closePanel() { m.remove(); show(saved()); }
       g("pp_close").onclick = closePanel;
+      g("pp_league").onclick = openLeague;
       g("pp_save").onclick = function () {
         var c = norm(read(true));
         if (!jset(KEY, c)) { alert("مساحة التخزين ممتلئة. استخدم صوراً أصغر."); return; }
@@ -296,6 +298,195 @@
       alert("تعذّر فتح اللوحة: " + e.message);
     }
   }
+  
+  /* SMM_LEAGUE_ADMIN_V1 — إدارة الدوري والنتائج: تحفظ في GitHub ثم تُشغّل بناء الموقع */
+  var GH = { repo: "SiiBerraM/siimatchmind-ai", branch: "main", wf: "update.yml" }, LG = null;
+  function ghTok() { try { return localStorage.getItem("SMM_GH_TOKEN") || ""; } catch (e) { return ""; } }
+  function b64dec(s) { var b = atob(String(s).replace(/\s/g, "")), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return new TextDecoder().decode(a); }
+  function b64enc(s) { var a = new TextEncoder().encode(s), b = ""; for (var i = 0; i < a.length; i += 8192) b += String.fromCharCode.apply(null, a.subarray(i, i + 8192)); return btoa(b); }
+  function gh(path, opt) {
+    opt = opt || {};
+    opt.headers = Object.assign({ Accept: "application/vnd.github+json", Authorization: "Bearer " + ghTok(), "X-GitHub-Api-Version": "2022-11-28" }, opt.headers || {});
+    return fetch("https://api.github.com/repos/" + GH.repo + path, opt);
+  }
+  function lgMsg(t, bad) { var e = g("lg_msg"); if (e) { e.textContent = t; e.style.color = bad ? "#ffb4b4" : "#9fe3b0"; } }
+  function lgNm(s) { return String(s || "").replace(/[\s\-_.]+/g, "").toLowerCase(); }
+  function lgSg(s) { return String(s || "").trim().toLowerCase().replace(/[^\w\u0600-\u06FF]+/g, "-").replace(/^-+|-+$/g, ""); }
+  function lgTail(id) { return String(id).split(":").slice(1).join(":"); }
+  function lgClone(o) { return JSON.parse(JSON.stringify(o)); }
+  function lgTeams(d) {
+    var m = {};
+    (d.extra_teams || []).forEach(function (t) { m[t[0]] = [t[0], t[1], t[2] || null]; });
+    (d.rows || []).forEach(function (r) { (r._teams || []).forEach(function (t) { if (!m[t[0]]) m[t[0]] = [t[0], t[1], t[2] || null]; }); });
+    return m;
+  }
+  function lgFind(d, name) {
+    name = String(name || "").trim();
+    if (!name) { lgMsg("اكتب اسم الفريق", true); return null; }
+    var all = lgTeams(d), n = lgNm(name), k;
+    for (k in all) if (lgNm(all[k][1]) === n || lgNm(lgTail(k)) === n) return all[k];
+    if (!confirm("فريق جديد «" + name + "» سيُضاف الى الدوري. متأكد؟")) return null;
+    var id = d.code.toLowerCase() + ":" + lgSg(name);
+    while (all[id]) id += "-2";
+    var t = [id, name, null];
+    d.extra_teams = d.extra_teams || [];
+    d.extra_teams.push(t);
+    return t;
+  }
+  function lgRender() {
+    if (!LG || !g("lg_tl")) return;
+    var d = LG.data, T = lgTeams(d), ids = Object.keys(T);
+    g("lg_tl").innerHTML = ids.map(function (i) { return '<option value="' + esc(T[i][1]) + '">'; }).join("");
+    var rows = d.rows.slice().sort(function (a, b) { return (b.date || "").localeCompare(a.date || "") || b.id.localeCompare(a.id); });
+    g("lg_ml").innerHTML = rows.map(function (r) {
+      var h = T[r.home] ? T[r.home][1] : r.home, a = T[r.away] ? T[r.away][1] : r.away;
+      var sc = r.status === "played" ? r.hg + " - " + r.ag : "ضد";
+      return '<div class="lgi"><span>' + esc((r.date || "") + " " + (r.time || "") + " · " + h + " " + sc + " " + a) + '</span><button type="button" class="lgx" data-act="dm" data-id="' + esc(r.id) + '">إلغاء</button></div>';
+    }).join("") || '<div class="ppnote">لا توجد مباريات.</div>';
+    g("lg_tml").innerHTML = ids.map(function (i) {
+      return '<div class="lgi"><span>' + esc(T[i][1]) + '</span><button type="button" class="lgx" data-act="dt" data-id="' + esc(i) + '">حذف</button></div>';
+    }).join("") || '<div class="ppnote">لا توجد فرق.</div>';
+  }
+  function lgLoad() {
+    if (!ghTok()) { lgMsg("احفظ المفتاح أولاً", true); return; }
+    var code = (g("lg_code").value || "MA-A10").trim();
+    lgMsg("جارٍ التحميل…");
+    gh("/contents/backend/leaguedata/" + encodeURIComponent(code) + ".json?ref=" + GH.branch + "&t=" + Date.now()).then(function (r) {
+      if (r.status === 404) throw new Error("الدوري غير موجود: " + code);
+      if (r.status === 401 || r.status === 403) throw new Error("المفتاح غير صالح أو بلا صلاحيات");
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }).then(function (j) {
+      if (!j.content) throw new Error("الملف كبير جداً");
+      var d = JSON.parse(b64dec(j.content));
+      d.rows = d.rows || [];
+      d.code = d.code || code;
+      LG = { code: code, sha: j.sha, data: d };
+      lgMsg("تم تحميل «" + (d.label || code) + "»");
+      lgRender();
+    }).catch(function (e) { lgMsg(e.message, true); });
+  }
+  function lgPublish() {
+    if (!ghTok()) { lgMsg("احفظ المفتاح أولاً", true); return Promise.resolve(); }
+    lgMsg("جارٍ تشغيل بناء الموقع…");
+    return gh("/actions/workflows/" + GH.wf + "/dispatches", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ref: GH.branch }) }).then(function (r) {
+      if (r.status === 204) lgMsg("بدأ بناء الموقع. يظهر التغيير بعد نحو 5 دقائق.");
+      else lgMsg("تعذّر تشغيل البناء (HTTP " + r.status + "). تأكد من صلاحية Actions للمفتاح.", true);
+    }).catch(function (e) { lgMsg(e.message, true); });
+  }
+  function lgSave(d, m) {
+    lgMsg("جارٍ الحفظ…");
+    return gh("/contents/backend/leaguedata/" + encodeURIComponent(LG.code) + ".json", { method: "PUT", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message: m, content: b64enc(JSON.stringify(d)), sha: LG.sha, branch: GH.branch }) }).then(function (r) {
+      if (r.status === 409 || r.status === 422) throw new Error("تعارض في الحفظ. اضغط «تحميل الدوري» ثم أعد المحاولة.");
+      if (r.status === 401 || r.status === 403 || r.status === 404) throw new Error("لا صلاحية للكتابة. تحقق من المفتاح (Contents: Read and write).");
+      if (!r.ok) throw new Error("فشل الحفظ HTTP " + r.status);
+      return r.json();
+    }).then(function (j) {
+      LG.sha = j.content.sha; LG.data = d; lgRender();
+      if (g("lg_auto") && g("lg_auto").checked) return lgPublish();
+      lgMsg("تم الحفظ. اضغط «نشر الآن» لتحديث الموقع.");
+    }).catch(function (e) { lgMsg(e.message, true); });
+  }
+  function lgAddTeam() {
+    if (!LG) { lgMsg("حمّل الدوري أولاً", true); return; }
+    var d = lgClone(LG.data), name = g("lg_tn").value.trim(), logo = g("lg_tlg").value.trim() || null;
+    if (!name) { lgMsg("اكتب اسم الفريق", true); return; }
+    if (logo && /^data:/i.test(logo)) { lgMsg("الشعار يكون مساراً أو رابطاً فقط", true); return; }
+    var all = lgTeams(d), n = lgNm(name), k;
+    for (k in all) if (lgNm(all[k][1]) === n) { lgMsg("الفريق موجود أصلاً: " + all[k][1], true); return; }
+    var id = d.code.toLowerCase() + ":" + lgSg(name);
+    while (all[id]) id += "-2";
+    d.extra_teams = (d.extra_teams || []).concat([[id, name, logo]]);
+    lgSave(d, "team: add " + name).then(function () { g("lg_tn").value = ""; g("lg_tlg").value = ""; });
+  }
+  function lgAddMatch() {
+    if (!LG) { lgMsg("حمّل الدوري أولاً", true); return; }
+    var d = lgClone(LG.data), h = lgFind(d, g("lg_h").value), a = h && lgFind(d, g("lg_a").value);
+    if (!h || !a) return;
+    if (h[0] === a[0]) { lgMsg("نفس الفريق مرتين", true); return; }
+    var hg = g("lg_hg").value.trim(), ag = g("lg_ag").value.trim(), played = hg !== "" && ag !== "";
+    if ((hg !== "" || ag !== "") && !played) { lgMsg("اكتب نتيجة الفريقين معاً، أو اتركهما فارغين لمباراة قادمة", true); return; }
+    var date = g("lg_d").value, tm = g("lg_t").value || "16:30", rnd = g("lg_r").value.trim();
+    if (!date) { lgMsg("اختر التاريخ", true); return; }
+    if (/^\d+$/.test(rnd)) rnd = "الجولة " + rnd;
+    var old = d.rows.filter(function (r) { return r.date === date && r.home === h[0] && r.away === a[0]; })[0];
+    var row = { id: old ? old.id : d.code.toLowerCase() + "-" + date + "-" + lgTail(h[0]) + "-" + lgTail(a[0]), date: date, time: tm,
+      round: rnd || (old && old.round) || null, season: String(d.season || "2026"), league: d.code, home: h[0], away: a[0],
+      hg: played ? parseInt(hg, 10) : null, ag: played ? parseInt(ag, 10) : null, status: played ? "played" : "scheduled",
+      _teams: [[h[0], h[1], h[2] || null], [a[0], a[1], a[2] || null]] };
+    d.rows = d.rows.filter(function (r) { return r.id !== row.id; }).concat([row]);
+    d.rows.sort(function (x, y) { return (x.date || "").localeCompare(y.date || "") || x.id.localeCompare(y.id); });
+    lgSave(d, "match: " + h[1] + " vs " + a[1] + " " + date).then(function () { g("lg_hg").value = ""; g("lg_ag").value = ""; });
+  }
+  function lgAct(act, id) {
+    if (!LG) return;
+    var d = lgClone(LG.data);
+    d.extra_teams = d.extra_teams || [];
+    function keep(t) { if (!d.extra_teams.some(function (x) { return x[0] === t[0]; })) d.extra_teams.push([t[0], t[1], t[2] || null]); }
+    if (act === "dm") {
+      var r = d.rows.filter(function (x) { return x.id === id; })[0];
+      if (!r || !confirm("إلغاء هذه المباراة؟")) return;
+      (r._teams || []).forEach(keep);
+      d.rows = d.rows.filter(function (x) { return x.id !== id; });
+      lgSave(d, "match: cancel " + id);
+    } else if (act === "dt") {
+      var cnt = d.rows.filter(function (x) { return x.home === id || x.away === id; }).length;
+      if (!confirm("حذف هذا الفريق" + (cnt ? " مع " + cnt + " مباراة له" : "") + "؟")) return;
+      d.rows.forEach(function (x) { if (x.home === id || x.away === id) (x._teams || []).forEach(function (t) { if (t[0] !== id) keep(t); }); });
+      d.rows = d.rows.filter(function (x) { return x.home !== id && x.away !== id; });
+      d.extra_teams = d.extra_teams.filter(function (t) { return t[0] !== id; });
+      lgSave(d, "team: remove " + id);
+    }
+  }
+  function openLeague() {
+    try {
+      if (g("smmLeaguePanel")) return;
+      if (!g("smmLeagueCss")) {
+        var st = document.createElement("style"); st.id = "smmLeagueCss";
+        st.textContent = ".lgi{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #1e3a66;font-size:13px}.lgx{flex:none;border:1px solid #7a2d2d;background:#2a1212;color:#ffb4b4;border-radius:10px;padding:5px 10px;font-family:inherit}.lgl{max-height:190px;overflow:auto;margin-bottom:10px}.ppb2 input[type=date],.ppb2 input[type=time]{width:100%;box-sizing:border-box;background:#0b2a52;color:#fff;border:1px solid #1e3a66;border-radius:12px;padding:10px;font-size:14px;font-family:inherit}";
+        document.head.appendChild(st);
+      }
+      var m = document.createElement("div");
+      m.className = "ppm"; m.id = "smmLeaguePanel"; m.style.zIndex = "10002";
+      m.innerHTML = '<div class="ppb2" role="dialog" aria-modal="true"><h3>إدارة الدوري والنتائج</h3>' +
+        fld("lg_tok", "مفتاح GitHub (يُحفظ في هذا الهاتف فقط)", '<input type="password" id="lg_tok" autocomplete="off" placeholder="github_pat_…"><div class="ppg" style="margin-top:6px"><button type="button" class="ppbtn" id="lg_toks">حفظ المفتاح</button><button type="button" class="ppbtn solid" id="lg_tokx">حذف المفتاح</button></div>') +
+        fld("lg_code", "رمز الدوري", '<input type="text" id="lg_code" value="MA-A10"><button type="button" class="ppbtn" id="lg_load" style="margin-top:6px">تحميل الدوري</button>') +
+        '<div class="ppnote" id="lg_msg"></div>' +
+        '<h3 style="font-size:15px">إضافة فريق</h3>' +
+        '<div class="ppg">' + fld("lg_tn", "اسم الفريق", '<input type="text" id="lg_tn">') + fld("lg_tlg", "شعار (اختياري)", '<input type="text" id="lg_tlg" placeholder="logos/team.webp">') + "</div>" +
+        '<button type="button" class="ppbtn main" id="lg_addt" style="margin-bottom:12px">إضافة الفريق للدوري</button>' +
+        '<h3 style="font-size:15px">إضافة نتيجة أو مباراة</h3><datalist id="lg_tl"></datalist>' +
+        '<div class="ppg">' + fld("lg_h", "الفريق (صاحب الأرض)", '<input type="text" id="lg_h" list="lg_tl">') + fld("lg_a", "الفريق المضاد", '<input type="text" id="lg_a" list="lg_tl">') + "</div>" +
+        '<div class="ppg">' + fld("lg_hg", "أهداف الأول", '<input type="number" id="lg_hg" min="0" inputmode="numeric">') + fld("lg_ag", "أهداف المضاد", '<input type="number" id="lg_ag" min="0" inputmode="numeric">') + "</div>" +
+        '<div class="ppnote">اترك الأهداف فارغة لتسجيل مباراة قادمة.</div>' +
+        '<div class="ppg">' + fld("lg_d", "التاريخ", '<input type="date" id="lg_d">') + fld("lg_t", "الوقت", '<input type="time" id="lg_t" value="16:30">') + "</div>" +
+        fld("lg_r", "الجولة (اختياري، رقم أو نص)", '<input type="text" id="lg_r">') +
+        '<button type="button" class="ppbtn main" id="lg_addm" style="margin-bottom:12px">حفظ المباراة</button>' +
+        '<h3 style="font-size:15px">المباريات (للإلغاء)</h3><div class="lgl" id="lg_ml"></div>' +
+        '<h3 style="font-size:15px">الفرق (للحذف)</h3><div class="lgl" id="lg_tml"></div>' +
+        '<label class="ppck"><input type="checkbox" id="lg_auto" checked> نشر الموقع تلقائياً بعد كل تعديل</label>' +
+        '<div class="ppg"><button type="button" class="ppbtn main" id="lg_pub">نشر الآن</button><button type="button" class="ppbtn solid" id="lg_close">إغلاق</button></div></div>';
+      document.body.appendChild(m);
+      var n = new Date();
+      g("lg_d").value = n.getFullYear() + "-" + ("0" + (n.getMonth() + 1)).slice(-2) + "-" + ("0" + n.getDate()).slice(-2);
+      g("lg_toks").onclick = function () {
+        var v = g("lg_tok").value.trim();
+        if (!v) { lgMsg("اكتب المفتاح", true); return; }
+        try { localStorage.setItem("SMM_GH_TOKEN", v); } catch (e) {}
+        g("lg_tok").value = ""; lgLoad();
+      };
+      g("lg_tokx").onclick = function () { try { localStorage.removeItem("SMM_GH_TOKEN"); } catch (e) {} LG = null; lgMsg("تم حذف المفتاح من هذا الهاتف."); };
+      g("lg_load").onclick = lgLoad; g("lg_addt").onclick = lgAddTeam; g("lg_addm").onclick = lgAddMatch; g("lg_pub").onclick = lgPublish;
+      g("lg_close").onclick = function () { m.remove(); };
+      m.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("[data-act]"); if (b) lgAct(b.getAttribute("data-act"), b.getAttribute("data-id")); });
+      if (ghTok()) { g("lg_tok").placeholder = "المفتاح محفوظ ✓"; lgLoad(); } else lgMsg("أدخل المفتاح أولاً.");
+    } catch (e) {
+      var o = g("smmLeaguePanel"); if (o) o.remove();
+      alert("تعذّر فتح إدارة الدوري: " + e.message);
+    }
+  }
+
   window.SMM_OPEN_TICKER_EDITOR = openPanel;
 
   /* ---------- وضع المالك ---------- */

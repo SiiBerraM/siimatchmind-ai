@@ -101,7 +101,7 @@
     }).join("");
     var tail = open ? T("closes") + ": " + when : (f.result ? T("res") + ": " + (f.result === "X" ? "×" : f.result) + (mine ? (mine === f.result ? " ✓" : " ✗") : "") : T("locked"));
     return '<div class="pd-m"><div class="pd-t"><span>' + esc(f.home) + "</span><i>vs</i><span>" + esc(f.away) + "</span></div>" +
-      '<div class="pd-k">' + esc(tail) + (f.league ? " · " + esc(f.league) : "") + '</div><div class="pd-r">' + btns + "</div></div>";
+      '<div class="pd-k">' + esc(tail) + (f.league ? " · " + esc(f.league) : "") + '</div><div class="pd-r">' + btns + "</div>" + (open && mine ? '<button type="button" class="pd-lnk" data-pd="del" data-m="' + esc(f.match_id) + '">✕ ' + (isAr() ? "إزالة المباراة" : "Remove") + "</button>" : "") + "</div>";
   }
   function lgName(c) { var L = (window.SMM_STATIC && window.SMM_STATIC.leagues) || []; for (var i = 0; i < L.length; i++) if (L[i].code === c) return L[i].name || c; return c; }
   function filterHtml() {
@@ -132,8 +132,12 @@
       return h;
     }
     if (q) {
-      var ts = teamsOf(function () { return true; }).filter(function (t) { return String(t).toLowerCase().indexOf(q) >= 0; });
-      return h + (ts.length ? chips(ts) : '<p class="pd-n">' + T("none") + "</p>");
+      var mm = S.fix.filter(function (f) { return !S.preds[f.match_id] && (String(f.home).toLowerCase().indexOf(q) >= 0 || String(f.away).toLowerCase().indexOf(q) >= 0); });
+      var op = mm.filter(function (f) { return new Date(f.kickoff).getTime() > now; });
+      var dn = mm.filter(function (f) { return new Date(f.kickoff).getTime() <= now; }).reverse().slice(0, 5);
+      h += op.length ? op.map(card).join("") : '<p class="pd-n">' + T("none") + "</p>";
+      if (dn.length) h += "<h3>" + T("recent") + "</h3>" + dn.map(card).join("");
+      return h;
     }
     if (lg) return h + chips(teamsOf(function (f) { return f.league === lg; }));
     return h + '<p class="pd-n">' + T("pickhint") + "</p>";
@@ -207,9 +211,17 @@
     var s = getS();
     if (!s) { say(T("need_login"), true); return; }
     if (!S.nick) { say(T("need_nick"), true); return; }
+    if (S.preds[id] === v) { doDel(id); return; }
     rest("smm_predictions?on_conflict=user_id,match_id", { method: "POST", headers: { Prefer: "resolution=merge-duplicates,return=minimal" },
       body: JSON.stringify([{ user_id: s.user.id, match_id: id, pick: v }]) })
       .then(function () { S.preds[id] = v; say(T("ok"), false); })
+      .catch(function () { S.msg = T("closed"); S.bad = true; load(); });
+  }
+  function doDel(id) {
+    var s = getS();
+    if (!s) { say(T("need_login"), true); return; }
+    rest("smm_predictions?user_id=eq." + encodeURIComponent(s.user.id) + "&match_id=eq." + encodeURIComponent(id), { method: "DELETE", headers: { Prefer: "return=minimal" } })
+      .then(function () { delete S.preds[id]; paint(); })
       .catch(function () { S.msg = T("closed"); S.bad = true; load(); });
   }
   function onClick(e) {
@@ -222,6 +234,7 @@
     else if (a === "out") { setS(null); S.nick = ""; S.preds = {}; S.msg = ""; paint(); }
     else if (a === "team") { S.team = el.getAttribute("data-t"); S.q = ""; var qi = document.getElementById("pd_q"); if (qi) qi.value = ""; refresh(); }
     else if (a === "noteam") { S.team = ""; refresh(); }
+    else if (a === "del") doDel(el.getAttribute("data-m"));
     else if (a === "pick") doPick(el.getAttribute("data-m"), el.getAttribute("data-v"));
   }
 

@@ -1,12 +1,60 @@
 {
- "updated": "2026-12-06T14:19:53.397173+00:00",
+ "updated": "2026-12-06T15:21:08.171479+00:00",
  "items": [
   {
    "lang": "en",
    "source": "The Guardian",
    "title": "Newcastle v Sunderland: Premier League – live",
    "link": "https://www.theguardian.com/football/live/2026/dec/06/newcastle-v-sunderland-premier-league-live",
-   "date": "2026-12-06T14:16:20+00:00",
+   "date": "2026-12-06T15:15:07+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "The Guardian",
+   "title": "Tottenham v Arsenal: Premier League – live",
+   "link": "https://www.theguardian.com/football/live/2026/dec/06/tottenham-v-arsenal-premier-league-live",
+   "date": "2026-12-06T15:08:59+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "The Guardian",
+   "title": "Al-Mubarak and Soriano knew about Manchester City sham contracts, says full judgment",
+   "link": "https://www.theguardian.com/football/2026/dec/06/manchester-city-al-mubarak-soriano-sham-contracts-full-judgment",
+   "date": "2026-12-06T14:51:44+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "La frappe superbe d'Alejandro Gomes Rodriguez lors de Troyes-Lyon en vidéo",
+   "link": "https://www.lequipe.fr/Football/Actualites/La-frappe-superbe-d-alejandro-gomes-rodriguez-lors-de-troyes-lyon-en-video/1748862#at_medium=RSS_feeds",
+   "date": "2026-12-06T14:41:02+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "Blackpool into round three with victory over Salisbury",
+   "link": "https://www.bbc.co.uk/sport/football/videos/cmrlgeyjj9dro?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-06T14:35:30+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Touché à l'adducteur droit, Pedri est forfait pour le choc Barça-Manchester City en Ligue des champions",
+   "link": "https://www.lequipe.fr/Football/Actualites/Touche-a-l-adducteur-droit-pedri-est-forfait-pour-le-choc-barca-manchester-city-en-ligue-des-champions/1748853#at_medium=RSS_feeds",
+   "date": "2026-12-06T14:20:25+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "« J'ai à nouveau des bonnes sensations » : le retour de Stanis Idumbo, une excellente nouvelle pour Filipe Luis et l'AS Monaco",
+   "link": "https://www.lequipe.fr/Football/Actualites/-j-ai-a-nouveau-des-bonnes-sensations-le-retour-de-stanis-idumbo-une-excellente-nouvelle-pour-filipe-luis-et-l-as-monaco/1748851#at_medium=RSS_feeds",
+   "date": "2026-12-06T14:12:33+00:00",
    "pred": false
   },
   {
@@ -15,6 +63,14 @@
    "title": "All you need to know about 2027 Women's World Cup",
    "link": "https://www.bbc.co.uk/sport/football/articles/clyk6wpppxeo?at_medium=RSS&at_campaign=rss",
    "date": "2026-12-06T14:08:57+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Une folle journée pour les Red Devils",
+   "link": "https://www.lequipe.fr/Football/Video/Premier-league-manchester-united-une-folle-journee-pour-les-red-devils/20247107#at_medium=RSS_feeds",
+   "date": "2026-12-06T14:06:00+00:00",
    "pred": false
   },
   {
@@ -138,43 +194,11 @@
    "pred": false
   },
   {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Ancien dirigeant de la FFF et de la FIFA, Kenny Jean-Marie nommé directeur de campagne de Philippe Diallo",
-   "link": "https://www.lequipe.fr/Football/Actualites/Ancien-dirigeant-de-la-fff-et-de-la-fifa-kenny-jean-marie-nomme-directeur-de-campagne-de-philippe-diallo/1748828#at_medium=RSS_feeds",
-   "date": "2026-12-06T11:13:38+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Sifflé et insulté par le kop adverse, match interrompu... Wissam Ben Yedder chahuté pour ses débuts avec le Paris 13 Atletico",
-   "link": "https://www.lequipe.fr/Football/Actualites/Siffle-et-insulte-par-le-kop-adverse-match-interrompu-wissam-ben-yedder-chahute-pour-ses-debuts-avec-le-paris-13-atletico/1748826#at_medium=RSS_feeds",
-   "date": "2026-12-06T10:59:06+00:00",
-   "pred": false
-  },
-  {
    "lang": "en",
    "source": "The Guardian",
    "title": "Avram Glazer concedes Manchester United protesting fans have the right to be ‘frustrated’",
    "link": "https://www.theguardian.com/football/2026/dec/06/manchester-united-coventry-protest-glazer-family-jim-ratcliffe",
    "date": "2026-12-06T10:51:43+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Un costume de dauphin difficile à porter pour le Paris FC",
-   "link": "https://www.lequipe.fr/Football/Article/A-une-semaine-du-derby-contre-le-psg-le-paris-fc-peine-a-assumer-son-nouveau-statut-de-dauphin/1748789#at_medium=RSS_feeds",
-   "date": "2026-12-06T09:16:00+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Hansi Flick élogieux envers son capitaine : « Raphinha fait un travail fantastique »",
-   "link": "https://www.lequipe.fr/Football/Video/Liga-hansi-flick-elogieux-envers-son-capitaine-raphinha-fait-un-travail-fantastique/20247092#at_medium=RSS_feeds",
-   "date": "2026-12-06T08:51:00+00:00",
    "pred": false
   },
   {
@@ -215,14 +239,6 @@
    "title": "Lionesses face fresh cycle challenge of blending old and new in time for World Cup | Suzanne Wrack",
    "link": "https://www.theguardian.com/football/2026/dec/06/lionesses-womens-world-cup-england-ukraine",
    "date": "2026-12-06T08:00:50+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "How Kinsky became Tottenham's 'warrior' goalkeeper",
-   "link": "https://www.bbc.co.uk/sport/football/articles/cv36g4g9r1pxo?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-06T07:45:34+00:00",
    "pred": false
   },
   {
@@ -338,14 +354,6 @@
    "pred": false
   },
   {
-   "lang": "en",
-   "source": "The Guardian",
-   "title": "Scottish Premiership: Celtic take over at the top after demolition of St Johnstone",
-   "link": "https://www.theguardian.com/football/2026/dec/05/scottish-premiership-celtic-hearts",
-   "date": "2026-12-05T19:51:30+00:00",
-   "pred": false
-  },
-  {
    "lang": "ar",
    "source": "Hespress Sport",
    "title": "حسنية أكادير يهزم وداد تمارة بهدفين",
@@ -359,14 +367,6 @@
    "title": "Xabi Alonso’s Chelsea show true colours at last with Emegha at their beating heart | Jonathan WIlson",
    "link": "https://www.theguardian.com/football/2026/dec/05/xabi-alonso-chelsea-emmanuel-emegha-liverpool",
    "date": "2026-12-05T17:59:26+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "The Guardian",
-   "title": "Aston Villa fight back for stunning draw as Crystal Palace blow three-goal lead",
-   "link": "https://www.theguardian.com/football/2026/dec/05/aston-villa-crystal-palace-premier-league-match-report",
-   "date": "2026-12-05T17:38:28+00:00",
    "pred": false
   },
   {

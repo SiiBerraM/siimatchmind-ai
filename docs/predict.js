@@ -68,7 +68,7 @@
     });
   }
 
-  var S = { lg: "", q: "", team: "", view: null, fix: [], preds: {}, nick: "", board: [], mode: "in", msg: "", bad: false, loading: false };
+  var S = { app: null, lg: "", q: "", team: "", view: null, fix: [], preds: {}, nick: "", board: [], mode: "in", msg: "", bad: false, loading: false };
 
   var CSS = ".pd{padding:4px 2px}.pd h2{margin:6px 0}.pd h3{margin:16px 0 6px;font-size:15px}.pd-n{font-size:13px;color:var(--mute,#9fb0d0);margin:0 0 10px}" +
     ".pd-msg{padding:8px 10px;border-radius:10px;background:rgba(18,166,105,.15);font-size:13px;margin:8px 0}.pd-msg.bad{background:rgba(248,113,113,.15)}" +
@@ -82,6 +82,7 @@
     ".pd-k{font-size:12px;color:var(--mute,#9fb0d0);margin-top:4px}" +
     ".pd-r{display:flex;gap:8px;margin-top:8px}.pd-b{flex:1;padding:10px 0;border-radius:10px;border:1px solid var(--line,#1e3a66);background:transparent;color:inherit;font-size:17px;font-weight:800;font-family:inherit}" +
     ".pd-b.on{background:var(--green,#12a669);color:#042;border-color:transparent}.pd-b.win{outline:2px solid #facc15}.pd-b:disabled{opacity:.6}" +
+    ".pd-app{margin:8px 0;padding:10px 12px;border-radius:12px;border:1px solid #b8862b;background:rgba(250,204,21,.08);font-size:13.5px}" +
     ".pd-chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.pd-chip{padding:8px 12px;border-radius:99px;border:1px solid var(--line,#1e3a66);background:transparent;color:inherit;font-family:inherit;font-size:13px}" +
     ".pd-lb{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line,#1e3a66);font-size:14px}";
   function addCss() { if (document.getElementById("smmPdCss")) return; var s = document.createElement("style"); s.id = "smmPdCss"; s.textContent = CSS; document.head.appendChild(s); }
@@ -152,9 +153,28 @@
     refresh();
   }
 
+  function appHtml() {
+    var a = S.app; if (!a) return "";
+    return '<div class="pd-app">🤖 ' + (isAr() ? "توقعات التطبيق" : "App predictions") + ": <b>" + a.ok + "</b> " + (isAr() ? "صحيحة من" : "correct out of") + " <b>" + a.n + "</b> (" + a.pct + "%) · " + (isAr() ? "بانتظار النتائج: " : "pending: ") + a.pend + "</div>";
+  }
+  function loadApp() {
+    fetch("data/ledger.json").then(function (r) { return r.json(); }).then(function (d) {
+      var P = (d && d.predictions) || {}, ok = 0, n = 0, pend = 0;
+      Object.keys(P).forEach(function (k) {
+        var p = P[k], f = p && p.final;
+        if (!f || f.length !== 3) return;
+        if (!p.result || p.result.outcome == null) { pend++; return; }
+        n++;
+        if (f.indexOf(Math.max(f[0], f[1], f[2])) === Number(p.result.outcome)) ok++;
+      });
+      S.app = { ok: ok, n: n, pend: pend, pct: n ? (ok * 100 / n).toFixed(1) : "0" };
+      var e = document.getElementById("pd_app"); if (e) e.innerHTML = appHtml();
+    }).catch(function () { });
+  }
+
   function paint() {
     var v = S.view; if (!v) return;
-    var h = '<div class="pd"><h2>' + T("title") + '</h2><p class="pd-n">' + T("sub") + "</p>";
+    var h = '<div class="pd"><h2>' + T("title") + '</h2><p class="pd-n">' + T("sub") + "</p>" + '<div id="pd_app">' + appHtml() + "</div>";
     if (S.msg) h += '<p class="pd-msg' + (S.bad ? " bad" : "") + '">' + esc(S.msg) + "</p>";
     var sess = getS();
     if (!sess) {
@@ -240,6 +260,6 @@
 
   window.smmPredictPage = function (view) {
     S.view = view; S.msg = ""; view.onclick = onClick; view.oninput = onInput; view.onchange = onInput;
-    addCss(); load();
+    addCss(); load(); loadApp();
   };
 })();

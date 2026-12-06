@@ -11,7 +11,7 @@
       open: "مباريات مفتوحة للتوقع", none: "لا توجد مباريات مفتوحة الآن.", mine: "نقاطك", board: "الترتيب", noboard: "لا يوجد ترتيب بعد.",
       locked: "مغلقة", res: "النتيجة", closes: "يُغلق", ok: "تم حفظ توقعك ✓", closed: "أُغلق التوقع لهذه المباراة.",
       mail: "تم إنشاء الحساب. أكّد بريدك الإلكتروني ثم ادخل.", loading: "جارٍ التحميل…", recent: "مباريات مغلقة أو منتهية",
-      pts: "نقطة", err: "تعذّر الاتصال", need_login: "سجّل الدخول أولاً.", need_nick: "اختر اسماً أولاً.", taken: "هذا الاسم مستعمل.",
+      pts: "نقطة", mymatches: "مبارياتي (توقعاتي)", pickhint: "اختر دورياً أو اكتب اسم فريق لتظهر مبارياته.", allleagues: "اختر الدوري…", search: "ابحث باسم الفريق", err: "تعذّر الاتصال", need_login: "سجّل الدخول أولاً.", need_nick: "اختر اسماً أولاً.", taken: "هذا الاسم مستعمل.",
       bad_in: "أدخل بريداً صحيحاً وكلمة سر من 8 أحرف على الأقل.", bad_nick: "الاسم من 2 إلى 20 حرفاً."
     },
     en: {
@@ -22,7 +22,7 @@
       open: "Open matches", none: "No open matches right now.", mine: "Your points", board: "Leaderboard", noboard: "No ranking yet.",
       locked: "Locked", res: "Result", closes: "Locks", ok: "Prediction saved ✓", closed: "Predictions for this match are closed.",
       mail: "Account created. Confirm your email, then sign in.", loading: "Loading…", recent: "Locked or finished matches",
-      pts: "pts", err: "Connection failed", need_login: "Sign in first.", need_nick: "Choose a name first.", taken: "That name is taken.",
+      pts: "pts", mymatches: "My matches", pickhint: "Pick a league or type a team name to see its matches.", allleagues: "Choose a league…", search: "Search by team name", err: "Connection failed", need_login: "Sign in first.", need_nick: "Choose a name first.", taken: "That name is taken.",
       bad_in: "Enter a valid email and a password of 8+ characters.", bad_nick: "Name must be 2 to 20 characters."
     }
   };
@@ -68,11 +68,11 @@
     });
   }
 
-  var S = { view: null, fix: [], preds: {}, nick: "", board: [], mode: "in", msg: "", bad: false, loading: false };
+  var S = { lg: "", q: "", view: null, fix: [], preds: {}, nick: "", board: [], mode: "in", msg: "", bad: false, loading: false };
 
   var CSS = ".pd{padding:4px 2px}.pd h2{margin:6px 0}.pd h3{margin:16px 0 6px;font-size:15px}.pd-n{font-size:13px;color:var(--mute,#9fb0d0);margin:0 0 10px}" +
     ".pd-msg{padding:8px 10px;border-radius:10px;background:rgba(18,166,105,.15);font-size:13px;margin:8px 0}.pd-msg.bad{background:rgba(248,113,113,.15)}" +
-    ".pd-f{display:grid;gap:8px;margin:10px 0}.pd-f input{padding:10px;border-radius:10px;border:1px solid var(--line,#1e3a66);background:rgba(255,255,255,.04);color:inherit;font-size:15px;font-family:inherit}" +
+    ".pd-f{display:grid;gap:8px;margin:10px 0}.pd-f select,.pd-f input{padding:10px;border-radius:10px;border:1px solid var(--line,#1e3a66);background:rgba(255,255,255,.04);color:inherit;font-size:15px;font-family:inherit}" +
     ".pd-tabs{display:flex;gap:8px}.pd-tabs button,.pd-go{padding:10px;border-radius:10px;border:1px solid var(--line,#1e3a66);background:transparent;color:inherit;font-family:inherit;font-weight:700;flex:1}" +
     ".pd-tabs .on,.pd-go{background:var(--green,#12a669);color:#042;border-color:transparent}" +
     ".pd-me{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;font-size:14px}" +
@@ -102,6 +102,32 @@
     return '<div class="pd-m"><div class="pd-t"><span>' + esc(f.home) + "</span><i>vs</i><span>" + esc(f.away) + "</span></div>" +
       '<div class="pd-k">' + esc(tail) + (f.league ? " · " + esc(f.league) : "") + '</div><div class="pd-r">' + btns + "</div></div>";
   }
+  function lgName(c) { var L = (window.SMM_STATIC && window.SMM_STATIC.leagues) || []; for (var i = 0; i < L.length; i++) if (L[i].code === c) return L[i].name || c; return c; }
+  function filterHtml() {
+    var seen = {}, codes = [];
+    S.fix.forEach(function (f) { if (f.league && !seen[f.league]) { seen[f.league] = 1; codes.push(f.league); } });
+    codes.sort(function (a, b) { return String(lgName(a)).localeCompare(String(lgName(b))); });
+    return '<div class="pd-f"><select id="pd_lg"><option value="">' + T("allleagues") + "</option>" + codes.map(function (c) { return '<option value="' + esc(c) + '"' + (S.lg === c ? " selected" : "") + ">" + esc(lgName(c)) + "</option>"; }).join("") + '</select><input id="pd_q" type="search" value="' + esc(S.q) + '" placeholder="' + T("search") + '"></div>';
+  }
+  function listHtml() {
+    var now = Date.now(), q = (S.q || "").trim().toLowerCase(), lg = S.lg || "", h = "";
+    var mine = S.fix.filter(function (f) { return S.preds[f.match_id]; });
+    var pool = (lg || q) ? S.fix.filter(function (f) { return (!lg || f.league === lg) && (!q || String(f.home).toLowerCase().indexOf(q) >= 0 || String(f.away).toLowerCase().indexOf(q) >= 0); }) : [];
+    var open = pool.filter(function (f) { return new Date(f.kickoff).getTime() > now; });
+    var done = pool.filter(function (f) { return new Date(f.kickoff).getTime() <= now; }).reverse();
+    if (mine.length) h += "<h3>" + T("mymatches") + "</h3>" + mine.map(card).join("");
+    if (!lg && !q) return h + '<p class="pd-n">' + T("pickhint") + "</p>";
+    h += "<h3>" + T("open") + "</h3>" + (open.length ? open.map(card).join("") : '<p class="pd-n">' + T("none") + "</p>");
+    if (done.length) h += "<h3>" + T("recent") + "</h3>" + done.map(card).join("");
+    return h;
+  }
+  function onInput(e) {
+    var t = e.target;
+    if (!t || !t.id) return;
+    if (t.id === "pd_q") S.q = t.value; else if (t.id === "pd_lg") S.lg = t.value; else return;
+    var l = document.getElementById("pd_list"); if (l) l.innerHTML = listHtml();
+  }
+
   function paint() {
     var v = S.view; if (!v) return;
     var h = '<div class="pd"><h2>' + T("title") + '</h2><p class="pd-n">' + T("sub") + "</p>";

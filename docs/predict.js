@@ -68,7 +68,7 @@
     });
   }
 
-  var S = { app: null, lg: "", q: "", team: "", view: null, fix: [], preds: {}, nick: "", board: [], mode: "in", msg: "", bad: false, loading: false };
+  var S = { stats: null, app: null, lg: "", q: "", team: "", view: null, fix: [], preds: {}, nick: "", board: [], mode: "in", msg: "", bad: false, loading: false };
 
   var CSS = ".pd{padding:4px 2px}.pd h2{margin:6px 0}.pd h3{margin:16px 0 6px;font-size:15px}.pd-n{font-size:13px;color:var(--mute,#9fb0d0);margin:0 0 10px}" +
     ".pd-msg{padding:8px 10px;border-radius:10px;background:rgba(18,166,105,.15);font-size:13px;margin:8px 0}.pd-msg.bad{background:rgba(248,113,113,.15)}" +
@@ -82,6 +82,7 @@
     ".pd-k{font-size:12px;color:var(--mute,#9fb0d0);margin-top:4px}" +
     ".pd-r{display:flex;gap:8px;margin-top:8px}.pd-b{flex:1;padding:10px 0;border-radius:10px;border:1px solid var(--line,#1e3a66);background:transparent;color:inherit;font-size:17px;font-weight:800;font-family:inherit}" +
     ".pd-b.on{background:var(--green,#12a669);color:#042;border-color:transparent}.pd-b.win{outline:2px solid #facc15}.pd-b:disabled{opacity:.6}" +
+    ".pd-cab{margin:8px 0;padding:10px 12px;border-radius:12px;border:1px solid var(--line,#1e3a66);background:rgba(255,255,255,.04)}.pd-ch{font-weight:800;margin-bottom:6px}.pd-shelf{display:flex;gap:10px;justify-content:space-between;margin:6px 0}.pd-md{display:flex;flex-direction:column;align-items:center;font-size:26px;opacity:.25;filter:grayscale(1)}.pd-md i{font-style:normal;font-size:11px;color:var(--mute,#9fb0d0)}.pd-md.on{opacity:1;filter:none}" +
     ".pd-app{margin:8px 0;padding:10px 12px;border-radius:12px;border:1px solid #b8862b;background:rgba(250,204,21,.08);font-size:13.5px}" +
     ".pd-chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.pd-chip{padding:8px 12px;border-radius:99px;border:1px solid var(--line,#1e3a66);background:transparent;color:inherit;font-family:inherit;font-size:13px}" +
     ".pd-lb{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line,#1e3a66);font-size:14px}";
@@ -153,6 +154,21 @@
     refresh();
   }
 
+  var MEDALS = [[5, "🥉", "مبتدئ", "Rookie"], [15, "🥈", "محترف", "Pro"], [30, "🥇", "خبير", "Expert"], [50, "🏆", "كأس التوقعات", "Prediction Cup"], [100, "👑", "أسطورة", "Legend"]];
+  function cabinetHtml() {
+    if (!getS() || !S.nick || !S.stats) return "";
+    var st = S.stats, next = MEDALS.filter(function (m) { return st.ok < m[0]; })[0];
+    var shelf = MEDALS.map(function (m) { return '<span class="pd-md' + (st.ok >= m[0] ? " on" : "") + '" title="' + esc(isAr() ? m[2] : m[3]) + '">' + m[1] + "<i>" + m[0] + "</i></span>"; }).join("");
+    return '<div class="pd-cab"><div class="pd-ch">🏆 ' + (isAr() ? "خزانتي" : "My cabinet") + '</div><div class="pd-shelf">' + shelf + '</div><div class="pd-k">✓ ' + st.ok + "/" + st.n + " · " + (st.ok * 3) + " " + T("pts") + " · 🔥 " + st.streak + (next ? " · " + (isAr() ? "الميدالية القادمة بعد " : "next medal in ") + (next[0] - st.ok) : "") + "</div></div>";
+  }
+  function loadStats() {
+    if (!getS()) return;
+    rest("rpc/smm_my_stats", { method: "POST", body: "{}" }).then(function (r) {
+      var x = r && r[0]; if (!x) return;
+      S.stats = { ok: x.correct || 0, n: x.total || 0, streak: x.best_streak || 0 };
+      paint();
+    }).catch(function () { });
+  }
   function appHtml() {
     var a = S.app; if (!a) return "";
     return '<div class="pd-app">🤖 ' + (isAr() ? "توقعات التطبيق" : "App predictions") + ": <b>" + a.ok + "</b> " + (isAr() ? "صحيحة من" : "correct out of") + " <b>" + a.n + "</b> (" + a.pct + "%) · " + (isAr() ? "بانتظار النتائج: " : "pending: ") + a.pend + "</div>";
@@ -186,6 +202,7 @@
     } else {
       h += '<div class="pd-me"><span><b>' + esc(S.nick) + "</b> · " + T("mine") + ": " + points() + " " + T("pts") + '</span><button type="button" class="pd-lnk" data-pd="out">' + T("out") + "</button></div>";
     }
+    h += cabinetHtml();
     if (S.loading) h += '<p class="pd-n">' + T("loading") + "</p>";
     h += filterHtml() + '<div id="pd_list">' + listHtml() + "</div>";
     h += "<h3>" + T("board") + "</h3>" + (S.board.length ? S.board.map(function (r, i) {
@@ -216,7 +233,7 @@
     if (!/^\S+@\S+\.\S+$/.test(em) || pw.length < 8) { say(T("bad_in"), true); return; }
     var p = S.mode === "up" ? auth("signup", { email: em, password: pw }) : auth("token", { email: em, password: pw }, "?grant_type=password");
     p.then(function (j) {
-      if (j.access_token) { setS(pack(j)); S.msg = ""; return load(); }
+      if (j.access_token) { setS(pack(j)); S.msg = ""; return load().then(loadStats); }
       say(T("mail"), false);
     }).catch(function (e) { say(e.message, true); });
   }
@@ -224,7 +241,7 @@
     var n = val("pd_nick"), s = getS();
     if (n.length < 2 || n.length > 20) { say(T("bad_nick"), true); return; }
     rest("smm_profiles", { method: "POST", headers: { Prefer: "return=minimal" }, body: JSON.stringify({ user_id: s.user.id, nick: n }) })
-      .then(function () { S.nick = n; S.msg = ""; return load(); })
+      .then(function () { S.nick = n; S.msg = ""; return load().then(loadStats); })
       .catch(function (e) { say(/duplicate|unique/i.test(e.message) ? T("taken") : e.message, true); });
   }
   function doPick(id, v) {
@@ -251,7 +268,7 @@
     if (a === "mode") { S.mode = el.getAttribute("data-v"); S.msg = ""; paint(); }
     else if (a === "auth") doAuth();
     else if (a === "nick") doNick();
-    else if (a === "out") { setS(null); S.nick = ""; S.preds = {}; S.msg = ""; paint(); }
+    else if (a === "out") { setS(null); S.nick = ""; S.stats = null; S.preds = {}; S.msg = ""; paint(); }
     else if (a === "team") { S.team = el.getAttribute("data-t"); S.q = ""; var qi = document.getElementById("pd_q"); if (qi) qi.value = ""; refresh(); }
     else if (a === "noteam") { S.team = ""; refresh(); }
     else if (a === "del") doDel(el.getAttribute("data-m"));
@@ -260,6 +277,6 @@
 
   window.smmPredictPage = function (view) {
     S.view = view; S.msg = ""; view.onclick = onClick; view.oninput = onInput; view.onchange = onInput;
-    addCss(); load(); loadApp();
+    addCss(); load(); loadApp(); loadStats();
   };
 })();

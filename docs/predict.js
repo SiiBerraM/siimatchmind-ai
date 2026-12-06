@@ -143,10 +143,7 @@
       h += '<div class="pd-me"><span><b>' + esc(S.nick) + "</b> · " + T("mine") + ": " + points() + " " + T("pts") + '</span><button type="button" class="pd-lnk" data-pd="out">' + T("out") + "</button></div>";
     }
     if (S.loading) h += '<p class="pd-n">' + T("loading") + "</p>";
-    var now = Date.now(), openL = S.fix.filter(function (f) { return new Date(f.kickoff).getTime() > now; }),
-        doneL = S.fix.filter(function (f) { return new Date(f.kickoff).getTime() <= now; }).reverse();
-    h += "<h3>" + T("open") + "</h3>" + (openL.length ? openL.map(card).join("") : '<p class="pd-n">' + T("none") + "</p>");
-    if (doneL.length) h += "<h3>" + T("recent") + "</h3>" + doneL.map(card).join("");
+    h += filterHtml() + '<div id="pd_list">' + listHtml() + "</div>";
     h += "<h3>" + T("board") + "</h3>" + (S.board.length ? S.board.map(function (r, i) {
       return '<div class="pd-lb"><span>' + (i + 1) + ". " + esc(r.nick) + "</span><span>" + r.points + " " + T("pts") + " (" + r.correct + "/" + r.total + ")</span></div>";
     }).join("") : '<p class="pd-n">' + T("noboard") + "</p>");
@@ -207,7 +204,7 @@
   }
 
   window.smmPredictPage = function (view) {
-    S.view = view; S.msg = ""; view.onclick = onClick;
+    S.view = view; S.msg = ""; view.onclick = onClick; view.oninput = onInput; view.onchange = onInput;
     addCss(); load();
   };
 })();

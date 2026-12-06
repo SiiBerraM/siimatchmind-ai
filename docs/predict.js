@@ -68,7 +68,7 @@
     });
   }
 
-  var S = { lg: "", q: "", view: null, fix: [], preds: {}, nick: "", board: [], mode: "in", msg: "", bad: false, loading: false };
+  var S = { lg: "", q: "", team: "", view: null, fix: [], preds: {}, nick: "", board: [], mode: "in", msg: "", bad: false, loading: false };
 
   var CSS = ".pd{padding:4px 2px}.pd h2{margin:6px 0}.pd h3{margin:16px 0 6px;font-size:15px}.pd-n{font-size:13px;color:var(--mute,#9fb0d0);margin:0 0 10px}" +
     ".pd-msg{padding:8px 10px;border-radius:10px;background:rgba(18,166,105,.15);font-size:13px;margin:8px 0}.pd-msg.bad{background:rgba(248,113,113,.15)}" +
@@ -82,6 +82,7 @@
     ".pd-k{font-size:12px;color:var(--mute,#9fb0d0);margin-top:4px}" +
     ".pd-r{display:flex;gap:8px;margin-top:8px}.pd-b{flex:1;padding:10px 0;border-radius:10px;border:1px solid var(--line,#1e3a66);background:transparent;color:inherit;font-size:17px;font-weight:800;font-family:inherit}" +
     ".pd-b.on{background:var(--green,#12a669);color:#042;border-color:transparent}.pd-b.win{outline:2px solid #facc15}.pd-b:disabled{opacity:.6}" +
+    ".pd-chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.pd-chip{padding:8px 12px;border-radius:99px;border:1px solid var(--line,#1e3a66);background:transparent;color:inherit;font-family:inherit;font-size:13px}" +
     ".pd-lb{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line,#1e3a66);font-size:14px}";
   function addCss() { if (document.getElementById("smmPdCss")) return; var s = document.createElement("style"); s.id = "smmPdCss"; s.textContent = CSS; document.head.appendChild(s); }
 
@@ -109,23 +110,42 @@
     codes.sort(function (a, b) { return String(lgName(a)).localeCompare(String(lgName(b))); });
     return '<div class="pd-f"><select id="pd_lg"><option value="">' + T("allleagues") + "</option>" + codes.map(function (c) { return '<option value="' + esc(c) + '"' + (S.lg === c ? " selected" : "") + ">" + esc(lgName(c)) + "</option>"; }).join("") + '</select><input id="pd_q" type="search" value="' + esc(S.q) + '" placeholder="' + T("search") + '"></div>';
   }
+  function teamsOf(pred) {
+    var set = {};
+    S.fix.forEach(function (f) { if (pred(f)) { set[f.home] = 1; set[f.away] = 1; } });
+    return Object.keys(set).filter(Boolean).sort(function (a, b) { return String(a).localeCompare(String(b)); });
+  }
+  function chips(list) {
+    return '<div class="pd-chips">' + list.slice(0, 80).map(function (t) { return '<button type="button" class="pd-chip" data-pd="team" data-t="' + esc(t) + '">' + esc(t) + "</button>"; }).join("") + "</div>";
+  }
   function listHtml() {
     var now = Date.now(), q = (S.q || "").trim().toLowerCase(), lg = S.lg || "", h = "";
     var mine = S.fix.filter(function (f) { return S.preds[f.match_id]; });
-    var pool = (lg || q) ? S.fix.filter(function (f) { return (!lg || f.league === lg) && (!q || String(f.home).toLowerCase().indexOf(q) >= 0 || String(f.away).toLowerCase().indexOf(q) >= 0); }) : [];
-    var open = pool.filter(function (f) { return new Date(f.kickoff).getTime() > now; });
-    var done = pool.filter(function (f) { return new Date(f.kickoff).getTime() <= now; }).reverse();
     if (mine.length) h += "<h3>" + T("mymatches") + "</h3>" + mine.map(card).join("");
-    if (!lg && !q) return h + '<p class="pd-n">' + T("pickhint") + "</p>";
-    h += "<h3>" + T("open") + "</h3>" + (open.length ? open.map(card).join("") : '<p class="pd-n">' + T("none") + "</p>");
-    if (done.length) h += "<h3>" + T("recent") + "</h3>" + done.map(card).join("");
-    return h;
+    if (S.team) {
+      var ms = S.fix.filter(function (f) { return (f.home === S.team || f.away === S.team) && !S.preds[f.match_id]; });
+      var open = ms.filter(function (f) { return new Date(f.kickoff).getTime() > now; });
+      var done = ms.filter(function (f) { return new Date(f.kickoff).getTime() <= now; }).reverse().slice(0, 5);
+      h += "<h3>" + esc(S.team) + ' <button type="button" class="pd-lnk" data-pd="noteam">✕</button></h3>';
+      h += open.length ? open.map(card).join("") : '<p class="pd-n">' + T("none") + "</p>";
+      if (done.length) h += "<h3>" + T("recent") + "</h3>" + done.map(card).join("");
+      return h;
+    }
+    if (q) {
+      var ts = teamsOf(function () { return true; }).filter(function (t) { return String(t).toLowerCase().indexOf(q) >= 0; });
+      return h + (ts.length ? chips(ts) : '<p class="pd-n">' + T("none") + "</p>");
+    }
+    if (lg) return h + chips(teamsOf(function (f) { return f.league === lg; }));
+    return h + '<p class="pd-n">' + T("pickhint") + "</p>";
   }
+  function refresh() { var l = document.getElementById("pd_list"); if (l) l.innerHTML = listHtml(); }
   function onInput(e) {
     var t = e.target;
     if (!t || !t.id) return;
-    if (t.id === "pd_q") S.q = t.value; else if (t.id === "pd_lg") S.lg = t.value; else return;
-    var l = document.getElementById("pd_list"); if (l) l.innerHTML = listHtml();
+    if (t.id === "pd_q") { S.q = t.value; S.team = ""; }
+    else if (t.id === "pd_lg") { S.lg = t.value; S.team = ""; }
+    else return;
+    refresh();
   }
 
   function paint() {
@@ -200,6 +220,8 @@
     else if (a === "auth") doAuth();
     else if (a === "nick") doNick();
     else if (a === "out") { setS(null); S.nick = ""; S.preds = {}; S.msg = ""; paint(); }
+    else if (a === "team") { S.team = el.getAttribute("data-t"); S.q = ""; var qi = document.getElementById("pd_q"); if (qi) qi.value = ""; refresh(); }
+    else if (a === "noteam") { S.team = ""; refresh(); }
     else if (a === "pick") doPick(el.getAttribute("data-m"), el.getAttribute("data-v"));
   }
 

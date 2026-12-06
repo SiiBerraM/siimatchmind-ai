@@ -1,100 +1,348 @@
 {
- "updated": "2026-12-06T15:21:08.171479+00:00",
+ "updated": "2026-12-06T23:13:09.957444+00:00",
  "items": [
   {
-   "lang": "en",
-   "source": "The Guardian",
-   "title": "Newcastle v Sunderland: Premier League – live",
-   "link": "https://www.theguardian.com/football/live/2026/dec/06/newcastle-v-sunderland-premier-league-live",
-   "date": "2026-12-06T15:15:07+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "The Guardian",
-   "title": "Tottenham v Arsenal: Premier League – live",
-   "link": "https://www.theguardian.com/football/live/2026/dec/06/tottenham-v-arsenal-premier-league-live",
-   "date": "2026-12-06T15:08:59+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "The Guardian",
-   "title": "Al-Mubarak and Soriano knew about Manchester City sham contracts, says full judgment",
-   "link": "https://www.theguardian.com/football/2026/dec/06/manchester-city-al-mubarak-soriano-sham-contracts-full-judgment",
-   "date": "2026-12-06T14:51:44+00:00",
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Les notes d'OM-Nice : Höjbjerg en sauveur, Diouf peut s'en vouloir",
+   "link": "https://www.lequipe.fr/Football/Article/Les-notes-d-om-nice-hojbjerg-en-sauveur-diouf-peut-s-en-vouloir/1748996#at_medium=RSS_feeds",
+   "date": "2026-12-06T23:08:08+00:00",
    "pred": false
   },
   {
    "lang": "fr",
    "source": "L'Equipe",
-   "title": "La frappe superbe d'Alejandro Gomes Rodriguez lors de Troyes-Lyon en vidéo",
-   "link": "https://www.lequipe.fr/Football/Actualites/La-frappe-superbe-d-alejandro-gomes-rodriguez-lors-de-troyes-lyon-en-video/1748862#at_medium=RSS_feeds",
-   "date": "2026-12-06T14:41:02+00:00",
+   "title": "L'OM et l'OGC Nice réagissent après la sortie raciste d'un salarié du Gym dans une vidéo partagée sur les réseaux sociaux",
+   "link": "https://www.lequipe.fr/Football/Actualites/L-om-reagit-apres-la-sortie-raciste-d-un-salarie-de-l-ogc-nice-dans-une-video-partagee-sur-les-reseaux-sociaux/1748993#at_medium=RSS_feeds",
+   "date": "2026-12-06T22:57:49+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Rennes est Lepaul dépendant",
+   "link": "https://www.lequipe.fr/Football/Article/Nouveau-double-implique-sur-tous-les-buts-des-bretons-role-de-leader-rennes-est-esteban-lepaul-dependant/1748987#at_medium=RSS_feeds",
+   "date": "2026-12-06T22:38:00+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Pierre-Emile Höjbjerg, auteur du but de la victoire pour l'OM contre Nice : « J'ai vu que le gardien s'était décalé sur le côté »",
+   "link": "https://www.lequipe.fr/Football/Actualites/Pierre-emile-hojbjerg-auteur-du-but-de-la-victoire-pour-l-om-contre-nice-j-ai-vu-que-le-gardien-s-etait-decale-sur-le-cote/1748989#at_medium=RSS_feeds",
+   "date": "2026-12-06T22:24:37+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Axel Witsel à propos de la dernière action qui a coûté la défaite à Nice contre l'OM : « Jamais de la vie on doit s'arrêter »",
+   "link": "https://www.lequipe.fr/Football/Actualites/Axel-witsel-a-propos-de-la-derniere-action-qui-a-coute-la-defaite-a-nice-contre-l-om-jamais-de-la-vie-on-doit-s-arreter/1748985#at_medium=RSS_feeds",
+   "date": "2026-12-06T22:17:35+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Onze buts, trois remontadas et un vainqueur : le Betis Séville arrache la victoire face à l'Atlético de Madrid au terme d'un match insensé",
+   "link": "https://www.lequipe.fr/Football/Actualites/Onze-buts-trois-remontadas-et-un-vainqueur-le-betis-seville-arrache-la-victoire-face-a-l-atletico-de-madrid-au-terme-d-un-match-insense/1748982#at_medium=RSS_feeds",
+   "date": "2026-12-06T22:11:17+00:00",
    "pred": false
   },
   {
    "lang": "en",
    "source": "BBC Sport",
-   "title": "Blackpool into round three with victory over Salisbury",
-   "link": "https://www.bbc.co.uk/sport/football/videos/cmrlgeyjj9dro?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-06T14:35:30+00:00",
+   "title": "Who has made Troy's Premier League team of the week?",
+   "link": "https://www.bbc.co.uk/sport/football/articles/cwq6ej2d6qmno?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-06T22:06:07+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "The Guardian",
+   "title": "‘Disguised funding’ and ‘unreliable witnesses’: Premier League’s full verdict on Manchester City’s rule breaches",
+   "link": "https://www.theguardian.com/football/2026/dec/06/disguised-funding-and-unreliable-witnesses-premier-leagues-full-verdict-on-manchester-citys-rule-breaches",
+   "date": "2026-12-06T22:00:07+00:00",
    "pred": false
   },
   {
    "lang": "fr",
    "source": "L'Equipe",
-   "title": "Touché à l'adducteur droit, Pedri est forfait pour le choc Barça-Manchester City en Ligue des champions",
-   "link": "https://www.lequipe.fr/Football/Actualites/Touche-a-l-adducteur-droit-pedri-est-forfait-pour-le-choc-barca-manchester-city-en-ligue-des-champions/1748853#at_medium=RSS_feeds",
-   "date": "2026-12-06T14:20:25+00:00",
+   "title": "Pourquoi le PSG n'a pas à regretter le transfert avorté de Suzuki",
+   "link": "https://www.lequipe.fr/Football/Article/-l-imbroglio-qui-l-a-empeche-de-venir-a-ete-une-bonne-nouvelle-le-transfert-manque-de-suzuki-l-ete-dernier-pas-un-probleme-pour-le-psg/1748888#at_medium=RSS_feeds",
+   "date": "2026-12-06T22:00:00+00:00",
    "pred": false
   },
   {
    "lang": "fr",
    "source": "L'Equipe",
-   "title": "« J'ai à nouveau des bonnes sensations » : le retour de Stanis Idumbo, une excellente nouvelle pour Filipe Luis et l'AS Monaco",
-   "link": "https://www.lequipe.fr/Football/Actualites/-j-ai-a-nouveau-des-bonnes-sensations-le-retour-de-stanis-idumbo-une-excellente-nouvelle-pour-filipe-luis-et-l-as-monaco/1748851#at_medium=RSS_feeds",
-   "date": "2026-12-06T14:12:33+00:00",
+   "title": "Ardon Jashari délivre Milan d'une frappe retournée contre Parme en Serie A",
+   "link": "https://www.lequipe.fr/Football/Actualites/Ardon-jashari-delivre-milan-d-une-frappe-retournee-contre-parme-en-serie-a/1748977#at_medium=RSS_feeds",
+   "date": "2026-12-06T21:52:00+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Un éclair pour une place de dauphin : Pierre-Emile Höjbjerg offre à l'OM une victoire sur le gong contre Nice",
+   "link": "https://www.lequipe.fr/Football/Actualites/Un-eclair-pour-une-place-de-dauphin-pierre-emile-hojbjerg-offre-a-l-om-une-victoire-sur-le-gong-contre-nice/1748973#at_medium=RSS_feeds",
+   "date": "2026-12-06T21:44:28+00:00",
    "pred": false
   },
   {
    "lang": "en",
    "source": "BBC Sport",
-   "title": "All you need to know about 2027 Women's World Cup",
-   "link": "https://www.bbc.co.uk/sport/football/articles/clyk6wpppxeo?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-06T14:08:57+00:00",
+   "title": "Extraordinary era is over - but Arsenal set pace in throwback season",
+   "link": "https://www.bbc.co.uk/sport/football/articles/crx20epv4p14o?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-06T21:31:26+00:00",
    "pred": false
   },
   {
    "lang": "fr",
    "source": "L'Equipe",
-   "title": "Une folle journée pour les Red Devils",
-   "link": "https://www.lequipe.fr/Football/Video/Premier-league-manchester-united-une-folle-journee-pour-les-red-devils/20247107#at_medium=RSS_feeds",
-   "date": "2026-12-06T14:06:00+00:00",
+   "title": "Gomes Rodriguez-Himbert : l'après-midi des neuf",
+   "link": "https://www.lequipe.fr/Football/Article/A-18-ans-alejandro-gomes-rodriguez-et-remi-himbert-prennent-le-relais-a-la-pointe-de-l-attaque-de-l-ol/1748967#at_medium=RSS_feeds",
+   "date": "2026-12-06T21:20:00+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "Belgium or Germany await Wales in Euro 2028 qualifying",
+   "link": "https://www.bbc.co.uk/sport/football/articles/c6n4k3x9y5kjo?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-06T21:05:30+00:00",
    "pred": false
   },
   {
    "lang": "ar",
    "source": "Hespress Sport",
-   "title": "نور الدين أمرابط يستعد لتوديع الملاعب",
-   "link": "https://www.hespress.com/%d9%86%d9%88%d8%b1-%d8%a7%d9%84%d8%af%d9%8a%d9%86-%d8%a3%d9%85%d8%b1%d8%a7%d8%a8%d8%b7-%d9%8a%d8%b3%d8%aa%d8%b9%d8%af-%d9%84%d8%aa%d9%88%d8%af%d9%8a%d8%b9-%d8%a7%d9%84%d9%85%d9%84%d8%a7%d8%b9%d8%a8-1851412.html",
-   "date": "2026-12-06T13:39:55+00:00",
+   "title": "الكويت تختبر منتخب \"فوتسال المغرب\"",
+   "link": "https://www.hespress.com/%d8%a7%d9%84%d9%83%d9%88%d9%8a%d8%aa-%d8%aa%d8%ae%d8%aa%d8%a8%d8%b1-%d9%85%d9%86%d8%aa%d8%ae%d8%a8-%d9%81%d9%88%d8%aa%d8%b3%d8%a7%d9%84-%d8%a7%d9%84%d9%85%d8%ba%d8%b1%d8%a8-1851741.html",
+   "date": "2026-12-06T21:05:01+00:00",
    "pred": false
   },
   {
    "lang": "fr",
    "source": "L'Equipe",
-   "title": "Quand Nouzaret racontait Nicollin : «Ce mec te faisait grimper aux arbres»",
-   "link": "https://www.lequipe.fr/Football/Article/Paroles-d-ex-robert-nouzaret-sur-louis-nicollin-ce-mec-te-faisait-grimper-aux-arbres/1179392#at_medium=RSS_feeds",
-   "date": "2026-12-06T12:59:00+00:00",
+   "title": "Quatre défenseurs dans le vent et une louche en conclusion : le très joli but d'Aimar Oroz pour Osasuna contre Elche en Liga",
+   "link": "https://www.lequipe.fr/Football/Actualites/Quatre-defenseurs-dans-le-vent-et-une-louche-en-conclusion-le-tres-joli-but-d-aimar-oroz-pour-osasuna-contre-elche-en-liga/1748959#at_medium=RSS_feeds",
+   "date": "2026-12-06T20:49:18+00:00",
    "pred": false
   },
   {
    "lang": "fr",
    "source": "L'Equipe",
-   "title": "Robert Nouzaret, ancien joueur et entraîneur historique de Montpellier, est mort à 83 ans",
-   "link": "https://www.lequipe.fr/Football/Actualites/Robert-nouzaret-ancien-joueur-et-entraineur-historique-de-montpellier-est-mort-a-83-ans/1748843#at_medium=RSS_feeds",
-   "date": "2026-12-06T12:57:21+00:00",
+   "title": "Mourinho : «Le carton de Tchouaméni ? Oui, c'était rouge»",
+   "link": "https://www.lequipe.fr/Football/Video/Liga-real-madrid-l-expulsion-de-tchouameni-oui-c-etait-rouge-mourinho-s-interroge-sur-l-inconstance-de-la-var/20247142#at_medium=RSS_feeds",
+   "date": "2026-12-06T20:42:00+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Avant Marseille-Nice et dix jours après les incidents lors de la réception du Levski Sofia, les supporters de l'OM ont défilé contre le racisme",
+   "link": "https://www.lequipe.fr/Football/Actualites/Avant-marseille-nice-et-dix-jours-apres-les-incidents-lors-de-la-reception-du-levski-sofia-les-supporters-de-l-om-ont-defile-contre-le-racisme/1748955#at_medium=RSS_feeds",
+   "date": "2026-12-06T20:28:20+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "Hibs & Rangers ready for dry run before Hampden final",
+   "link": "https://www.bbc.co.uk/sport/football/articles/cqx2x6k7n6d3o?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-06T20:19:00+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "Hulme penalty earns Sunderland Tyne-Wear derby victory",
+   "link": "https://www.bbc.co.uk/sport/football/videos/crp3ezew13xko?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-06T20:00:18+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "Fulham twice come from behind to draw with Everton",
+   "link": "https://www.bbc.co.uk/sport/football/videos/c9m2j4j8exrmo?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-06T20:00:15+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "Late Gabriel header rescues point for Arsenal against Spurs",
+   "link": "https://www.bbc.co.uk/sport/football/videos/c32l5g5n952eo?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-06T20:00:11+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "Crewe earn extra-time victory over nine-man Plymouth",
+   "link": "https://www.bbc.co.uk/sport/football/videos/cmvg2p673lg4o?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-06T19:55:59+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Toujours un doute concernant Fabian Ruiz avant Aston Villa-PSG en Ligue des champions",
+   "link": "https://www.lequipe.fr/Football/Actualites/Toujours-un-doute-concernant-fabian-ruiz-avant-aston-villa-psg-en-ligue-des-champions/1748950#at_medium=RSS_feeds",
+   "date": "2026-12-06T19:51:01+00:00",
+   "pred": false
+  },
+  {
+   "lang": "ar",
+   "source": "Hespress Sport",
+   "title": "بالخسارة أمام السنغال .. المغرب وصيف بطل إفريقيا لكرة القدم الشاطئية",
+   "link": "https://www.hespress.com/%d8%a8%d8%a7%d9%84%d8%ae%d8%b3%d8%a7%d8%b1%d8%a9-%d8%a3%d9%85%d8%a7%d9%85-%d8%a7%d9%84%d8%b3%d9%86%d8%ba%d8%a7%d9%84-%d8%a7%d9%84%d9%85%d8%ba%d8%b1%d8%a8-%d9%88%d8%b5%d9%8a%d9%81-%d8%a8%d8%b7%d9%84-1851669.html",
+   "date": "2026-12-06T19:41:30+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "Arsenal performance 'incredible' but team must 'improve' - Arteta",
+   "link": "https://www.bbc.co.uk/sport/football/videos/c37021pv1eglo?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-06T19:30:57+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "La Juventus Turin renoue avec la victoire en Serie A après sa balade face à Udinese",
+   "link": "https://www.lequipe.fr/Football/Actualites/La-juventus-turin-renoue-avec-la-victoire-en-serie-a-apres-sa-balade-face-a-udinese/1748946#at_medium=RSS_feeds",
+   "date": "2026-12-06T19:28:08+00:00",
+   "pred": false
+  },
+  {
+   "lang": "ar",
+   "source": "Hespress Sport",
+   "title": "نتائج سحب قرعة تصفيات \"يورو 2028\"",
+   "link": "https://www.hespress.com/%d9%86%d8%aa%d8%a7%d8%a6%d8%ac-%d9%82%d8%b1%d8%b9%d8%a9-%d8%aa%d8%b5%d9%81%d9%8a%d8%a7%d8%aa-%d9%8a%d9%88%d8%b1%d9%88-2028-1851663.html",
+   "date": "2026-12-06T19:26:43+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "'Brainless and unprofessional' - Dedic sorry for 154 seconds of chaos",
+   "link": "https://www.bbc.co.uk/sport/football/articles/c94gndrd8dmzo?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-06T19:26:15+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "Man City spent £420m on players after learning of charges verdict",
+   "link": "https://www.bbc.co.uk/sport/football/articles/cxlyldv7dmj7o?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-06T19:23:54+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "The Guardian",
+   "title": "Tuchel optimistic over Kane’s fitness and England’s Euro 2028 qualifying draw",
+   "link": "https://www.theguardian.com/football/2026/dec/06/england-sweden-israel-norway-euro-2028-qualifiers-graham-potter",
+   "date": "2026-12-06T18:57:30+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "Sweden or Serbia? England learn Euro 2028 qualifying opponents",
+   "link": "https://www.bbc.co.uk/sport/football/articles/cjn503wx9qnyo?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-06T18:56:29+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "The powerful figures and detail behind Man City deception - over 958 pages",
+   "link": "https://www.bbc.co.uk/sport/football/articles/c60rkx81qxg7o?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-06T18:46:09+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "The Guardian",
+   "title": "Gabriel rescues derby point for Arsenal after Kudus’s spectacular Spurs strike",
+   "link": "https://www.theguardian.com/football/2026/dec/06/tottenham-arsenal-premier-league-match-report",
+   "date": "2026-12-06T18:36:05+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "Tonali's all-action display but no Havertz threat - Tottenham v Arsenal ratings",
+   "link": "https://www.bbc.co.uk/sport/football/articles/c893reykwez5o?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-06T18:29:57+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "The Guardian",
+   "title": "European football: Real Madrid held at Athletic Club after Tchouaméni sees red",
+   "link": "https://www.theguardian.com/football/2026/dec/06/european-football-real-madrid-borussia-dortmund-lazio-juventus",
+   "date": "2026-12-06T18:24:13+00:00",
+   "pred": false
+  },
+  {
+   "lang": "tr",
+   "source": "TRT Haber",
+   "title": "A Milli Futbol Takımımızın EURO 2028 elemelerinde rakipleri belli oldu",
+   "link": "https://www.trthaber.com/haber/spor/a-milli-futbol-takimimizin-euro-2028-elemelerinde-rakipleri-belli-oldu-965635.html",
+   "date": "2026-12-06T17:41:00+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "'There is a lot of anger' - Jaissle on 'unacceptable' penalty decision",
+   "link": "https://www.bbc.co.uk/sport/football/videos/cv98xjz829neo?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-06T17:13:21+00:00",
+   "pred": false
+  },
+  {
+   "lang": "ar",
+   "source": "Hespress Sport",
+   "title": "رجاء بني ملال ينعى اللاعب سيندو",
+   "link": "https://www.hespress.com/%d8%b1%d8%ac%d8%a7%d8%a1-%d8%a8%d9%86%d9%8a-%d9%85%d9%84%d8%a7%d9%84-%d9%8a%d9%86%d8%b9%d9%89-%d8%a7%d9%84%d9%84%d8%a7%d8%b9%d8%a8-%d8%b3%d9%8a%d9%86%d8%af%d9%88-1851595.html",
+   "date": "2026-12-06T17:06:48+00:00",
+   "pred": false
+  },
+  {
+   "lang": "ar",
+   "source": "Hespress Sport",
+   "title": "فيروس يؤجل مباراة في الدوري الهولندي",
+   "link": "https://www.hespress.com/%d9%81%d9%8a%d8%b1%d9%88%d8%b3-%d9%8a%d8%a4%d8%ac%d9%84-%d9%85%d8%a8%d8%a7%d8%b1%d8%a7%d8%a9-%d9%81%d9%8a-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d9%87%d9%88%d9%84%d9%86%d8%af%d9%8a-1851501.html",
+   "date": "2026-12-06T16:55:12+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "The Guardian",
+   "title": "Sunderland take derby glory as 10-man Newcastle rue Amar Dedic antics",
+   "link": "https://www.theguardian.com/football/2026/dec/06/newcastle-sunderland-premier-league-match-report",
+   "date": "2026-12-06T16:23:04+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "The Guardian",
+   "title": "Fulham come from behind twice for battling point as boos ring out at Everton",
+   "link": "https://www.theguardian.com/football/2026/dec/06/everton-fulham-premier-league-match-report",
+   "date": "2026-12-06T16:15:59+00:00",
+   "pred": false
+  },
+  {
+   "lang": "tr",
+   "source": "TRT Haber",
+   "title": "Beşiktaş'tan 6 gollü galibiyet",
+   "link": "https://www.trthaber.com/haber/spor/besiktastan-6-gollu-galibiyet-965627.html",
+   "date": "2026-12-06T15:44:00+00:00",
    "pred": false
   },
   {
@@ -106,123 +354,11 @@
    "pred": false
   },
   {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Le Columbus Crew de Laurent Courtois et Dylan Chambost éliminé par le New England Revolution en demi-finales de Conférence Est de la MLS",
-   "link": "https://www.lequipe.fr/Football/Actualites/Le-columbus-crew-de-laurent-courtois-et-dylan-chambost-elimine-par-le-new-england-revolution-en-demi-finales-de-conference-est-de-la-mls/1748838#at_medium=RSS_feeds",
-   "date": "2026-12-06T12:32:43+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Les résultats complets du groupe C",
-   "link": "https://www.lequipe.fr/Football/national-1-groupe-c/page-calendrier-resultats#at_medium=RSS_feeds",
-   "date": "2026-12-06T12:23:00+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Liana Joseph, c'est le Brésil",
-   "link": "https://www.lequipe.fr/Football/Article/-ce-double-c-est-beaucoup-de-fierte-revenue-d-une-grave-blessure-liana-joseph-marque-les-esprits-avec-les-bleues/1748795#at_medium=RSS_feeds",
-   "date": "2026-12-06T12:20:00+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Les résultats complets du groupe B",
-   "link": "https://www.lequipe.fr/Football/national-1-groupe-b/page-calendrier-resultats#at_medium=RSS_feeds",
-   "date": "2026-12-06T12:18:00+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Les résultats du groupe A",
-   "link": "https://www.lequipe.fr/Football/national-1-groupe-a/page-calendrier-resultats#at_medium=RSS_feeds",
-   "date": "2026-12-06T12:13:00+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "L'attaquant Alejandro Gomes Rodriguez titulaire pour la première fois avec l'OL à Troyes",
-   "link": "https://www.lequipe.fr/Football/Actualites/L-attaquant-alejandro-gomes-rodriguez-titulaire-pour-la-premiere-fois-avec-l-ol-a-troyes/1748833#at_medium=RSS_feeds",
-   "date": "2026-12-06T12:10:32+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "Glazer 'doesn't blame' fans for frustration, but what next for Man Utd?",
-   "link": "https://www.bbc.co.uk/sport/football/articles/cky86l6qynnno?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-06T11:59:19+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Lens a encore coulé devant ses supporters",
-   "link": "https://www.lequipe.fr/Football/Article/Le-soir-de-la-sainte-barbe-lens-a-encore-coule-devant-ses-supporters-a-bollaert/1748794#at_medium=RSS_feeds",
-   "date": "2026-12-06T11:57:00+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "L'arbitre espagnol Alejandro Hernandez Hernandez au sifflet du match entre Aston Villa et le PSG en Ligue des champions",
-   "link": "https://www.lequipe.fr/Football/Actualites/L-arbitre-espagnol-alejandro-hernandez-hernandez-au-sifflet-du-match-entre-aston-villa-et-le-psg-en-ligue-des-champions/1748830#at_medium=RSS_feeds",
-   "date": "2026-12-06T11:35:42+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "What does missing World Cup mean for women's football in Scotland?",
-   "link": "https://www.bbc.co.uk/sport/football/articles/c8n506dnegd6o?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-06T11:31:32+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Wahi-Nkounkou, une complicité qui paie",
-   "link": "https://www.lequipe.fr/Football/Article/-ils-se-sont-bien-trouves-wahi-et-nkounkou-complices-sur-et-hors-du-terrain-un-veritable-atout-pour-nice/1748615#at_medium=RSS_feeds",
-   "date": "2026-12-06T11:24:00+00:00",
-   "pred": false
-  },
-  {
    "lang": "en",
    "source": "The Guardian",
    "title": "Avram Glazer concedes Manchester United protesting fans have the right to be ‘frustrated’",
    "link": "https://www.theguardian.com/football/2026/dec/06/manchester-united-coventry-protest-glazer-family-jim-ratcliffe",
    "date": "2026-12-06T10:51:43+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "Plymouth Parkway - a Middle East takeover without the millions",
-   "link": "https://www.bbc.co.uk/sport/football/articles/cqj9m7zvpk2mo?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-06T08:35:58+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "Wales feel the pain at someone else's party",
-   "link": "https://www.bbc.co.uk/sport/football/articles/cq4gnjvmw2r2o?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-06T08:22:02+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "How Republic of Ireland went from 'getting it wrong' to World Cup",
-   "link": "https://www.bbc.co.uk/sport/football/articles/cmvg25j4g0jwo?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-06T08:16:02+00:00",
    "pred": false
   },
   {
@@ -243,90 +379,10 @@
   },
   {
    "lang": "en",
-   "source": "BBC Sport",
-   "title": "Why Euro 2028 draw is so complicated - and what it means for the co-hosts",
-   "link": "https://www.bbc.co.uk/sport/football/articles/cmx27ewxx1y5o?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-06T06:23:39+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
    "source": "The Guardian",
    "title": "European football: Inter salvage point in wild 4-4 draw; Barcelona ease nine points clear",
    "link": "https://www.theguardian.com/football/2026/dec/05/european-football-inter-frosinone-bayer-leverkusen-barcelona",
    "date": "2026-12-05T23:10:57+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "Forest and Brighton both miss chances in goalless draw",
-   "link": "https://www.bbc.co.uk/sport/football/videos/c9p837g6pdx3o?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-05T22:46:33+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "Calvert-Lewin double sees Leeds overcome Ipswich",
-   "link": "https://www.bbc.co.uk/sport/football/videos/cmewv8e0794ko?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-05T22:46:16+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "Hull end Bournemouth's unbeaten run with ruthless away victory",
-   "link": "https://www.bbc.co.uk/sport/football/videos/c64gn31kq0ywo?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-05T22:45:46+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "Villa fight back from three goals down to earn draw against Palace",
-   "link": "https://www.bbc.co.uk/sport/football/videos/c68081zp1x78o?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-05T22:45:26+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "Chelsea impress in victory over 10-man Liverpool",
-   "link": "https://www.bbc.co.uk/sport/football/videos/cwp802gmzl7qo?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-05T22:45:10+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "Brentford's Igor Thiago snatches late equaliser against Man City",
-   "link": "https://www.bbc.co.uk/sport/football/videos/c9kgmkj574rxo?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-05T22:39:11+00:00",
-   "pred": false
-  },
-  {
-   "lang": "ar",
-   "source": "Hespress Sport",
-   "title": "المنتخب النسوي ينهزم وديا أمام فرنسا",
-   "link": "https://www.hespress.com/%d8%a7%d9%84%d9%85%d9%86%d8%aa%d8%ae%d8%a8-%d8%a7%d9%84%d9%86%d8%b3%d9%88%d9%8a-%d9%8a%d9%86%d9%87%d8%b2%d9%85-%d9%88%d8%af%d9%8a%d8%a7-%d8%a3%d9%85%d8%a7%d9%85-%d9%81%d8%b1%d9%86%d8%b3%d8%a7-1851346.html",
-   "date": "2026-12-05T22:34:11+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "Man Utd claim first win under Pochettino against Coventry",
-   "link": "https://www.bbc.co.uk/sport/football/videos/c933g8x5jxmzo?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-05T22:31:04+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "The Guardian",
-   "title": "Igor Thiago strikes to earn late point for Brentford and frustrate Manchester City",
-   "link": "https://www.theguardian.com/football/2026/dec/05/brentford-manchester-city-premier-league-match-report",
-   "date": "2026-12-05T22:23:55+00:00",
    "pred": false
   },
   {
@@ -343,30 +399,6 @@
    "title": "Breaking point: fans were pushed to limit by Manchester United hierarchy’s contempt | Dominic Booth",
    "link": "https://www.theguardian.com/football/2026/dec/05/breaking-point-manchester-united-fans-protest-club-contempt",
    "date": "2026-12-05T19:56:12+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "The Guardian",
-   "title": "Brighton’s dip goes on as De Cuyper fails to break Nottingham Forest deadlock",
-   "link": "https://www.theguardian.com/football/2026/dec/05/nottingham-forest-brighton-premier-league-match-report",
-   "date": "2026-12-05T19:51:50+00:00",
-   "pred": false
-  },
-  {
-   "lang": "ar",
-   "source": "Hespress Sport",
-   "title": "حسنية أكادير يهزم وداد تمارة بهدفين",
-   "link": "https://www.hespress.com/%d8%ad%d8%b3%d9%86%d9%8a%d8%a9-%d8%a3%d9%83%d8%a7%d8%af%d9%8a%d8%b1-%d9%8a%d9%87%d8%b2%d9%85-%d9%88%d8%af%d8%a7%d8%af-%d8%aa%d9%85%d8%a7%d8%b1%d8%a9-%d8%a8%d9%87%d8%af%d9%81%d9%8a%d9%86-1851194.html",
-   "date": "2026-12-05T19:01:35+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "The Guardian",
-   "title": "Xabi Alonso’s Chelsea show true colours at last with Emegha at their beating heart | Jonathan WIlson",
-   "link": "https://www.theguardian.com/football/2026/dec/05/xabi-alonso-chelsea-emmanuel-emegha-liverpool",
-   "date": "2026-12-05T17:59:26+00:00",
    "pred": false
   },
   {
@@ -727,22 +759,6 @@
    "title": "Milli futbolcu Arda Güler'den jeneriklik gol",
    "link": "https://www.trthaber.com/haber/spor/milli-futbolcu-arda-gulerden-jeneriklik-gol-960483.html",
    "date": "2026-10-18T21:03:00+00:00",
-   "pred": false
-  },
-  {
-   "lang": "tr",
-   "source": "TRT Haber",
-   "title": "Beşiktaş Avrupa Ligi'nde Hoffenheim deplasmanında",
-   "link": "https://www.trthaber.com/haber/spor/besiktas-avrupa-liginde-hoffenheim-deplasmaninda-960074.html",
-   "date": "2026-10-14T07:27:00+00:00",
-   "pred": false
-  },
-  {
-   "lang": "tr",
-   "source": "TRT Haber",
-   "title": "Türk dünyasından gelen futbolcular Türk statüsünde sayılacak",
-   "link": "https://www.trthaber.com/haber/spor/turk-dunyasindan-gelen-futbolcular-turk-statusunde-sayilacak-959739.html",
-   "date": "2026-10-10T09:23:00+00:00",
    "pred": false
   }
  ]

@@ -40,8 +40,7 @@ print("pending:", len(pend), "| football-data:", comps, "| other leagues (twice 
 if not comps:
     sys.exit(0)
 ids = {x["match_id"] for x in pend}
-cls = next(c for c in vars(provider).values() if inspect.isclass(c) and "FOOTBALL_DATA_KEY" in inspect.getsource(c))
-client = cls()
+client = provider.FootballDataClient()
 done = 0
 for c in comps:
     try:

@@ -7,14 +7,32 @@
     {
       "id": "adsterra-banner-top",
       "type": "trusted",
-      "slots": ["top"],
+      "slots": [
+        "top"
+      ],
       "html": "<script>atOptions = {'key':'934f5e8779deb8cb08a93ab29775ef1a','format':'iframe','height':50,'width':320,'params':{}};</script><script data-cfasync=\"false\" src=\"https://czernik.org/22/934f5e8779deb8cb08a93ab29775ef1a\"></script>"
     },
     {
       "id": "adsterra-native-bottom",
       "type": "trusted",
-      "slots": ["bottom"],
+      "slots": [
+        "bottom"
+      ],
       "html": "<script async fetchpriority=\"high\" data-cfasync=\"false\" src=\"https://czernik.org/21/8e5692103f1e05d98ebf192f41a41d37\"></script><div id=\"container-8e5692103f1e05d98ebf192f41a41d37\"></div>"
+    },
+    {
+      "id": "adsterra-inline",
+      "type": "html",
+      "slots": [
+        "inline"
+      ],
+      "height": 260,
+      "html": "<body style='margin:0;display:flex;justify-content:center'><script>atOptions = {'key':'e2acb94117da071c40f6041b4b1312fb','format':'iframe','height':250,'width':300,'params':{}};</script><script data-cfasync=\"false\" src=\"https://czernik.org/22/e2acb94117da071c40f6041b4b1312fb\"></script></body>"
     }
-  ]
+  ],
+  "inline": {
+    "selector": ".match",
+    "every": 4,
+    "max": 2
+  }
 }

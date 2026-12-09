@@ -33,6 +33,11 @@ def iso(dt):
 now = datetime.now(timezone.utc)
 lo, hi = now - timedelta(hours=30), now - timedelta(hours=2, minutes=15)
 rows = sb("GET", "smm_fixtures?select=match_id,league&result=is.null&match_id=like.hm*&kickoff=gte.%s&kickoff=lte.%s&order=kickoff.asc" % (iso(lo), iso(hi))) or []
+try:
+    wanted = {x["match_id"] for x in (sb("GET", "smm_predictions?select=match_id&limit=1000") or [])}
+except Exception:
+    wanted = set()
+rows.sort(key=lambda r: (r["match_id"] not in wanted,))
 print("highlightly pending:", len(rows), "| max requests this run:", MAXREQ)
 if not rows:
     sys.exit(0)

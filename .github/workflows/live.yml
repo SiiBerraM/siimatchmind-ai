@@ -29,3 +29,11 @@ jobs:
           SMM_SB_URL: ${{ secrets.SMM_SB_URL }}
           SMM_SB_SECRET: ${{ secrets.SMM_SB_SECRET }}
         run: python backend/live_results.py
+      - name: Update finished results (Highlightly, budgeted)
+        continue-on-error: true
+        env:
+          HIGHLIGHTLY_KEY: ${{ secrets.HIGHLIGHTLY_KEY }}
+          SMM_SB_URL: ${{ secrets.SMM_SB_URL }}
+          SMM_SB_SECRET: ${{ secrets.SMM_SB_SECRET }}
+          HL_MAX_REQ: "12"
+        run: python backend/live_hl.py

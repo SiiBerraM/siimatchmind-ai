@@ -13,7 +13,7 @@ if os.path.exists(p):
 if E.get("HIGHLIGHTLY_KEY"):
     os.environ.setdefault("HIGHLIGHTLY_KEY", E["HIGHLIGHTLY_KEY"])
 URL, KEY = E["SMM_SB_URL"], E["SMM_SB_SECRET"]
-MAXREQ = int(E.get("HL_MAX_REQ", "12"))
+MAXREQ = int(E.get("HL_MAX_REQ", "4"))
 
 
 def sb(method, path, body=None):
@@ -31,12 +31,12 @@ def iso(dt):
 
 
 now = datetime.now(timezone.utc)
-lo, hi = now - timedelta(hours=30), now - timedelta(hours=3)
+lo, hi = now - timedelta(hours=30), now - timedelta(hours=2, minutes=15)
 rows = sb("GET", "smm_fixtures?select=match_id,league&result=is.null&match_id=like.hm*&kickoff=gte.%s&kickoff=lte.%s&order=kickoff.asc" % (iso(lo), iso(hi))) or []
 print("highlightly pending:", len(rows), "| max requests this run:", MAXREQ)
 if not rows:
     sys.exit(0)
-client = provider.HighlightlyClient()
+client = provider.HighlightlyClient(reserve=60)
 done = used = 0
 for r in rows[:MAXREQ]:
     try:

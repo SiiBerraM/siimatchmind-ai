@@ -1,14 +1,20 @@
 {
-  "enabled": false,
+  "enabled": true,
   "top": true,
   "bottom": true,
-  "inline": { "selector": ".match", "every": 4, "max": 3 },
   "exclude": [],
   "ads": [
-    { "id": "ex-text", "enabled": false, "type": "text", "slots": ["top"], "title": "عنوان الإعلان", "body": "وصف قصير", "cta": "زيارة", "link": "https://example.com" },
-    { "id": "ex-image", "enabled": false, "type": "image", "slots": ["bottom"], "src": "ads/banner.png", "link": "https://example.com", "alt": "إعلان", "start": "2026-12-01", "end": "2026-12-31", "weight": 2 },
-    { "id": "ex-html", "enabled": false, "type": "html", "slots": ["bottom"], "src": "ads/promo.html", "height": 120, "lang": ["ar"] },
-    { "id": "ex-inline", "enabled": false, "type": "text", "slots": ["inline"], "title": "إعلان بين المباريات", "body": "وصف قصير", "cta": "زيارة", "link": "https://example.com" },
-    { "id": "ex-network", "enabled": false, "type": "trusted", "slots": ["top"], "html": "<!-- الصق هنا كود شبكة إعلانية موثوقة -->" }
+    {
+      "id": "adsterra-banner-top",
+      "type": "trusted",
+      "slots": ["top"],
+      "html": "<script>atOptions = {'key':'934f5e8779deb8cb08a93ab29775ef1a','format':'iframe','height':50,'width':320,'params':{}};</script><script data-cfasync=\"false\" src=\"https://czernik.org/22/934f5e8779deb8cb08a93ab29775ef1a\"></script>"
+    },
+    {
+      "id": "adsterra-native-bottom",
+      "type": "trusted",
+      "slots": ["bottom"],
+      "html": "<script async fetchpriority=\"high\" data-cfasync=\"false\" src=\"https://czernik.org/21/8e5692103f1e05d98ebf192f41a41d37\"></script><div id=\"container-8e5692103f1e05d98ebf192f41a41d37\"></div>"
+    }
   ]
 }

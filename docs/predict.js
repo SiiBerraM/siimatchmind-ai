@@ -94,6 +94,11 @@
     Object.keys(S.preds).forEach(function (id) { var f = m[id]; if (f && f.result && f.result === S.preds[id]) n += 3; });
     return n;
   }
+  function okCount() {
+    var m = fmap(), ok = 0, n = 0;
+    Object.keys(S.preds).forEach(function (id) { var f = m[id]; if (f && f.result) { n++; if (f.result === S.preds[id]) ok++; } });
+    return { ok: ok, n: n };
+  }
   function card(f) {
     var open = new Date(f.kickoff).getTime() > Date.now(), mine = S.preds[f.match_id];
     var when = new Date(f.kickoff).toLocaleString(isAr() ? "ar" : "en", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
@@ -200,7 +205,7 @@
     } else if (!S.nick) {
       h += '<div class="pd-f"><input id="pd_nick" type="text" maxlength="20" placeholder="' + T("nickq") + '"><button type="button" class="pd-go" data-pd="nick">' + T("save") + "</button></div>";
     } else {
-      h += '<div class="pd-me"><span><b>' + esc(S.nick) + "</b> · " + T("mine") + ": " + points() + " " + T("pts") + '</span><button type="button" class="pd-lnk" data-pd="out">' + T("out") + "</button></div>";
+      h += '<div class="pd-me"><span><b>' + esc(S.nick) + "</b> · " + T("mine") + ": " + points() + " " + T("pts") + " · ✓ " + okCount().ok + "/" + okCount().n + '</span><button type="button" class="pd-lnk" data-pd="out">' + T("out") + "</button></div>";
     }
     h += cabinetHtml();
     if (S.loading) h += '<p class="pd-n">' + T("loading") + "</p>";

@@ -205,13 +205,13 @@
     } else if (!S.nick) {
       h += '<div class="pd-f"><input id="pd_nick" type="text" maxlength="20" placeholder="' + T("nickq") + '"><button type="button" class="pd-go" data-pd="nick">' + T("save") + "</button></div>";
     } else {
-      h += '<div class="pd-me"><span><b>' + esc(S.nick) + "</b> · " + T("mine") + ": " + points() + " " + T("pts") + " · ✓ " + okCount().ok + "/" + okCount().n + '</span><button type="button" class="pd-lnk" data-pd="out">' + T("out") + "</button></div>";
+      h += '<div class="pd-me"><span><b>' + esc(S.nick) + "</b>" + (S.badge ? " " + esc(S.badge) : "") + " · " + T("mine") + ": " + (S.vip ? "∞" : points()) + " " + T("pts") + (S.tro ? " " + new Array(S.tro + 1).join("🏆") : "") + " · ✓ " + okCount().ok + "/" + okCount().n + '</span><button type="button" class="pd-lnk" data-pd="out">' + T("out") + "</button></div>";
     }
     h += cabinetHtml();
     if (S.loading) h += '<p class="pd-n">' + T("loading") + "</p>";
     h += filterHtml() + '<div id="pd_list">' + listHtml() + "</div>";
     h += "<h3>" + T("board") + "</h3>" + (S.board.length ? S.board.map(function (r, i) {
-      return '<div class="pd-lb"><span>' + (i + 1) + ". " + esc(r.nick) + "</span><span>" + r.points + " " + T("pts") + " (" + r.correct + "/" + r.total + ")</span></div>";
+      return '<div class="pd-lb"><span>' + (i + 1) + ". " + esc(r.nick) + (r.badge ? " " + esc(r.badge) : "") + (r.trophies ? " " + new Array(Math.min(r.trophies, 10) + 1).join("🏆") : "") + "</span><span>" + (r.vip ? "∞" : r.points) + " " + T("pts") + (r.vip ? "" : " (" + r.correct + "/" + r.total + ")") + "</span></div>";
     }).join("") : '<p class="pd-n">' + T("noboard") + "</p>");
     v.innerHTML = h + "</div>";
   }
@@ -222,11 +222,11 @@
     var ps = [rest("smm_fixtures?select=match_id,league,home,away,kickoff,result&kickoff=gte." + encodeURIComponent(since) + "&order=kickoff.asc&limit=300"),
       rest("rpc/smm_leaderboard", { method: "POST", body: "{}" }).catch(function () { return []; })];
     var sess = getS();
-    if (sess && sess.user) { ps.push(rest("smm_predictions?select=match_id,pick")); ps.push(rest("smm_profiles?select=nick&user_id=eq." + encodeURIComponent(sess.user.id))); }
+    if (sess && sess.user) { ps.push(rest("smm_predictions?select=match_id,pick")); ps.push(rest("smm_profiles?select=nick,badge,trophies,vip&user_id=eq." + encodeURIComponent(sess.user.id))); }
     return Promise.all(ps).then(function (r) {
       S.fix = r[0] || []; S.board = r[1] || []; S.preds = {};
       (r[2] || []).forEach(function (p) { S.preds[p.match_id] = p.pick; });
-      S.nick = r[3] && r[3][0] ? r[3][0].nick : "";
+      S.nick = r[3] && r[3][0] ? r[3][0].nick : ""; S.badge = r[3] && r[3][0] && r[3][0].badge ? r[3][0].badge : ""; S.vip = !!(r[3] && r[3][0] && r[3][0].vip); S.tro = r[3] && r[3][0] ? (r[3][0].trophies || 0) : 0;
       S.loading = false; paint();
     }).catch(function (e) { S.loading = false; S.msg = T("err") + ": " + e.message; S.bad = true; paint(); });
   }

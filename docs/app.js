@@ -339,7 +339,7 @@ let mode = "static", ST = null, TEAMS = [], META = null, TOKEN = null, USER = nu
       document.head.appendChild(stEl);
     }
     if (code === "ar") {
-      const navMap = { home: "الرئيسية", leagues: "رياضات", standings: "الترتيب", analyze: "التحليل", teams: "الفرق", saved: "المحفوظات" };
+      const navMap = { home: "الرئيسية", leagues: "دوريات", standings: "الترتيب", analyze: "التحليل", teams: "الفرق", saved: "المحفوظات" };
       document.querySelectorAll(".bar a").forEach(a => {
         const sp = a.querySelector("span");
         if (sp && navMap[a.dataset.tab]) sp.textContent = navMap[a.dataset.tab];
@@ -1368,7 +1368,7 @@ function renderSportsHub(container, stateObj) {
   ];
 
   const chips = [
-    { label: isAr ? "رياضات" : "Sports", s: { sport: "", section: "", country: "", category: "all" }, active: !st.sport },
+    { label: isAr ? "دوريات" : "Leagues", s: { sport: "", section: "", country: "", category: "all" }, active: !st.sport },
     ...(st.sport === "football" ? [{ label: isAr ? "⚽ كرة القدم (رجال • نساء)" : "⚽ Football (Men • Women)", s: { sport: "football", section: "", country: "", category: "all" }, active: st.sport === "football" && !st.section }] : []),
     ...(st.sport === "football" && st.section ? [{
       label: st.section === "worldcup" ? (isAr ? "🏆 بطولة العالم" : "🏆 World Cup") : (isAr ? "🌍 الدوريات العالمية" : "🌍 World Leagues"),

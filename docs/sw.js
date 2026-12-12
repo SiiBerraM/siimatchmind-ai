@@ -1,4 +1,4 @@
-const CACHE_NAME = "smm-cache-v16";
+const CACHE_NAME = "smm-cache-v17";
 
 self.addEventListener("install", (event) => {
   self.skipWaiting();

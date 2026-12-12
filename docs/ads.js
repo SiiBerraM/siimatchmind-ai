@@ -3,8 +3,8 @@
   "use strict";
   var LBL = { ar: "إعلان", en: "Ad", fr: "Publicité", es: "Anuncio", tr: "Reklam" };
   var CSS = [
-    ".smm-ad{margin:14px 0;padding:8px;border:1px solid var(--line);border-radius:var(--r-md);background:rgba(255,255,255,.03);text-align:center;overflow:hidden}",
-    ".smm-adl{display:block;font-size:10.5px;color:var(--mute);margin-bottom:6px;text-align:start}",
+    ".smm-ad{position:relative;margin:8px 0;padding:0;border:0;background:none;text-align:center;overflow:hidden;border-radius:var(--r-md)}",
+    ".smm-adl{position:absolute;top:4px;inset-inline-start:4px;z-index:2;font-size:9px;line-height:1;padding:2px 5px;border-radius:6px;background:rgba(0,0,0,.45);color:#fff;pointer-events:none}",
     ".smm-ad img,.smm-ad video{max-width:100%;height:auto;border-radius:10px;display:block;margin:0 auto}",
     ".smm-ad iframe{width:100%;border:0;border-radius:10px;background:transparent}",
     ".smm-ad .at{display:block;text-align:start}",

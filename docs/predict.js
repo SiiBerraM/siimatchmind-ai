@@ -205,13 +205,13 @@
     } else if (!S.nick) {
       h += '<div class="pd-f"><input id="pd_nick" type="text" maxlength="20" placeholder="' + T("nickq") + '"><button type="button" class="pd-go" data-pd="nick">' + T("save") + "</button></div>";
     } else {
-      h += '<div class="pd-me"><span><b>' + esc(S.nick) + "</b>" + (S.badge ? " " + esc(S.badge) : "") + " · " + T("mine") + ": " + (S.vip ? "∞" : points()) + " " + T("pts") + (S.tro ? " " + new Array(S.tro + 1).join("🏆") : "") + " · ✓ " + okCount().ok + "/" + okCount().n + '</span><button type="button" class="pd-lnk" data-pd="out">' + T("out") + "</button></div>";
+      h += '<div class="pd-me"><span><b>' + esc(S.nick) + "</b>" + (S.badge ? " " + esc(S.badge) : "") + " · " + T("mine") + ": " + (S.vip ? "∞" : points()) + " " + T("pts") + (S.tro ? " " + new Array(S.tro + 1).join("🏆") : "") + " · ✓ " + (S.vip && S.app ? S.app.ok + "/" + S.app.n : okCount().ok + "/" + okCount().n) + '</span><button type="button" class="pd-lnk" data-pd="out">' + T("out") + "</button></div>";
     }
     h += cabinetHtml();
     if (S.loading) h += '<p class="pd-n">' + T("loading") + "</p>";
     h += filterHtml() + '<div id="pd_list">' + listHtml() + "</div>";
     h += "<h3>" + T("board") + "</h3>" + (S.board.length ? S.board.map(function (r, i) {
-      return '<div class="pd-lb"><span>' + (i + 1) + ". " + esc(r.nick) + (r.badge ? " " + esc(r.badge) : "") + (r.trophies ? " " + new Array(Math.min(r.trophies, 10) + 1).join("🏆") : "") + "</span><span>" + (r.vip ? "∞" : r.points) + " " + T("pts") + (r.vip ? "" : " (" + r.correct + "/" + r.total + ")") + "</span></div>";
+      return '<div class="pd-lb"><span>' + (i + 1) + ". " + esc(r.nick) + (r.badge ? " " + esc(r.badge) : "") + (r.trophies ? " " + new Array(Math.min(r.trophies, 10) + 1).join("🏆") : "") + "</span><span>" + (r.vip ? "∞" : r.points) + " " + T("pts") + (r.vip ? (S.app ? " (✓ " + S.app.ok + "/" + S.app.n + ")" : "") : " (" + r.correct + "/" + r.total + ")") + "</span></div>";
     }).join("") : '<p class="pd-n">' + T("noboard") + "</p>");
     v.innerHTML = h + "</div>";
   }

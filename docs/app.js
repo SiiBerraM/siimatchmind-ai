@@ -821,7 +821,7 @@ let mode = "static", ST = null, TEAMS = [], META = null, TOKEN = null, USER = nu
     [/^#\/news$/, "saved", () => (window.smmNews || (() => {}))(view, api)],
     [/^#\/watch$/, "saved", () => (window.smmWatch || (() => {}))(view, api)],
     [/^#\/pronostics$/, "pronostics", () => { if (window.smmPronostics) window.smmPronostics(view, api); }],
-    [/^#\/my-team$/, "my-team", () => { if (window.smmMyTeam) window.smmMyTeam(view, api); }],
+    [/^#\/my-team$/, "my-team", () => { location.replace("#/"); }],
     [/^#\/predict$/, "predict", () => { if (window.smmPredictPage) window.smmPredictPage(view, api); }],
     [/^#\/today$/, "home", () => (window.smmToday || (() => {}))(view)],
     [/^#\/about$/, "saved", () => pageAbout()],

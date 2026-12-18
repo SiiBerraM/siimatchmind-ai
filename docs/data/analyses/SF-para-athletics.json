@@ -1,0 +1,17 @@
+{
+  "league_code": "SF-para-athletics",
+  "league_name": "Para Athletics",
+  "source": "sii-football",
+  "generated_at": "2026-11-28T05:46:46Z",
+  "matches_count": 1,
+  "sample_matches": [
+    {
+      "id": "sf-para-ath-1",
+      "date": "2026-11-28",
+      "home": "sf:para-athletics:casablanca-para-athletics",
+      "away": "sf:para-athletics:rabat-para-athletics",
+      "status": "played"
+    }
+  ],
+  "status": "synced"
+}

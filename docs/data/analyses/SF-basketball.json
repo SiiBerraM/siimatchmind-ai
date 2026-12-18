@@ -1,0 +1,17 @@
+{
+  "league_code": "SF-basketball",
+  "league_name": "Basketball (Sii-Football)",
+  "source": "sii-football",
+  "generated_at": "2026-11-28T05:46:46Z",
+  "matches_count": 1,
+  "sample_matches": [
+    {
+      "id": "sf-bball-1",
+      "date": "2026-11-28",
+      "home": "sf:basketball:fus-rabat",
+      "away": "sf:basketball:as-sale",
+      "status": "played"
+    }
+  ],
+  "status": "synced"
+}

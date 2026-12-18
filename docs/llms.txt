@@ -1,0 +1,7 @@
+# SiiMatchMind®
+> منصة SiiMatchMind® لتحليل مباريات كرة القدم والمنتخبات والبطولات بالذكاء الاصطناعي، متكاملة مع Sii-Football®.
+
+- Website: https://siiberram.github.io/siimatchmind-ai/
+- Sitemap: https://siiberram.github.io/siimatchmind-ai/sitemap.xml
+- Robots: https://siiberram.github.io/siimatchmind-ai/robots.txt
+- Leagues SEO Index: https://siiberram.github.io/siimatchmind-ai/seo/

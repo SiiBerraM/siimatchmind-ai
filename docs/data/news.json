@@ -1,20 +1,252 @@
 {
- "updated": "2026-12-21T12:44:35.072966+00:00",
+ "updated": "2026-12-21T23:35:16.269544+00:00",
  "items": [
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "L'audience en appel de Manchester City est terminée, le verdict attendu en janvier",
+   "link": "https://www.lequipe.fr/Football/Actualites/L-audience-en-appel-de-manchester-city-est-terminee-le-verdict-attendu-en-janvier/1752616#at_medium=RSS_feeds",
+   "date": "2026-12-21T23:15:43+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "14 buts en deux matches, nouveau doublé pour Pavlidis et un joli retourné pour Samu... La soirée folle de Benfica et Porto",
+   "link": "https://www.lequipe.fr/Football/Actualites/14-buts-en-deux-matches-nouveau-double-pour-pavlidis-et-un-joli-retourne-pour-samu-la-soiree-folle-de-benfica-et-porto/1752613#at_medium=RSS_feeds",
+   "date": "2026-12-21T22:55:41+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "The Guardian",
+   "title": "Manchester City’s appeal hearing ‘all finished’ with verdict expected in January",
+   "link": "https://www.theguardian.com/football/2026/dec/21/manchester-city-appeal-hearing-finished-verdict-expected-january-premier-league",
+   "date": "2026-12-21T22:40:58+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Réduit à dix, l'Athletic Bilbao renverse le Betis Séville grâce à un coup franc de Nico Williams",
+   "link": "https://www.lequipe.fr/Football/Actualites/Reduit-a-dix-l-athletic-bilbao-renverse-le-betis-seville-grace-a-un-coup-franc-de-nico-williams/1752606#at_medium=RSS_feeds",
+   "date": "2026-12-21T22:08:39+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Étau de la DNCG desserré mais pas de folie pour l'OM : sa priorité lors du prochain mercato, prolonger Jeffrey De Lange et ses minots",
+   "link": "https://www.lequipe.fr/Football/Article/L-etau-de-la-dncg-desserre-pas-de-folie-pour-l-om-qui-a-pour-priorite-de-prolonger-jeffrey-de-lange-et-ses-minots/1752551#at_medium=RSS_feeds",
+   "date": "2026-12-21T22:08:00+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Aston Villa sonne Chelsea grâce à un doublé d'Alysson et passe devant au classement",
+   "link": "https://www.lequipe.fr/Football/Actualites/Aston-villa-sonne-chelsea-grace-a-un-double-d-alysson-et-passe-devant-au-classement/1752601#at_medium=RSS_feeds",
+   "date": "2026-12-21T22:03:38+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "The Guardian",
+   "title": "Alysson’s double punishes Chelsea before red-card chaos engulfs Aston Villa",
+   "link": "https://www.theguardian.com/football/2026/dec/21/chelsea-aston-villa-premier-league-match-report",
+   "date": "2026-12-21T22:00:56+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Le verdict du procès sur la mort de Diego Maradona attendu ce mardi en Argentine",
+   "link": "https://www.lequipe.fr/Football/Actualites/Le-verdict-du-proces-sur-la-mort-de-diego-maradona-attendu-ce-mardi-en-argentine/1752599#at_medium=RSS_feeds",
+   "date": "2026-12-21T21:56:21+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Le FC Barcelone, son ex-président Josep Maria Bartomeu et le frère de Lionel Messi visés par une plainte pour une fraude fiscale présumée de 2,7 millions d'euros",
+   "link": "https://www.lequipe.fr/Football/Actualites/Le-fc-barcelone-son-ex-president-josep-maria-bartomeu-et-le-frere-de-lionel-messi-vises-par-une-plainte-pour-une-fraude-fiscale-presumee-de-2-7-millions-d-euros/1752597#at_medium=RSS_feeds",
+   "date": "2026-12-21T21:51:36+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Série « Les esthètes oubliés » (1/5) : Jean-Marc Guillou, beau et bon à la fois",
+   "link": "https://www.lequipe.fr/Football/Article/Serie-les-esthetes-oublies-1-5-jean-marc-guillou-beau-et-bon-a-la-fois/1752274#at_medium=RSS_feeds",
+   "date": "2026-12-21T21:33:00+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "Man City appeal hearing concludes with outcome expected in January",
+   "link": "https://www.bbc.co.uk/sport/football/articles/cwlyyn435g1xo?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-21T21:09:37+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "Man Utd want Espanyol's Fernandez - Tuesday's gossip",
+   "link": "https://www.bbc.co.uk/sport/football/articles/cm7885gnddp0o?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-21T20:47:06+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Nusa ou un autre ? Dénicher le bon profil et ne pas le surpayer, la difficile quête d'un ailier gauche pour Luis Campos et le PSG",
+   "link": "https://www.lequipe.fr/Football/Article/Denicher-le-bon-profil-et-ne-pas-le-surpayer-la-difficile-quete-d-un-ailier-gauche-pour-luis-campos-et-le-psg-pendant-ce-mercato-hivernal/1752490#at_medium=RSS_feeds",
+   "date": "2026-12-21T20:38:00+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Gonçalo Ramos à l'arrêt à l'AC Milan : les premiers mois ratés du plus gros transfert du club",
+   "link": "https://www.lequipe.fr/Football/Article/Goncalo-ramos-a-l-arret-a-l-ac-milan-les-premiers-mois-rates-du-plus-gros-transfert-du-club/1752357#at_medium=RSS_feeds",
+   "date": "2026-12-21T20:16:00+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Évadé de l'hôpital psychiatrique, le harceleur de Joshua Kimmich s'est rendu au domicile du joueur",
+   "link": "https://www.lequipe.fr/Football/Actualites/Evade-de-l-hopital-psychiatrique-le-harceleur-de-joshua-kimmich-s-est-rendu-au-domicile-du-joueur/1752578#at_medium=RSS_feeds",
+   "date": "2026-12-21T20:14:28+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Podcast « Big 5 » - Raphinha est-il le meilleur numéro 9 du monde ?",
+   "link": "https://www.lequipe.fr/Football/Actualites/Podcast-big-5-raphinha-est-il-le-meilleur-numero-9-du-monde/1751621#at_medium=RSS_feeds",
+   "date": "2026-12-21T20:09:00+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Se délester, recruter et négocier avec Chelsea : une fois de plus, Strasbourg va avoir la bougeotte au mercato",
+   "link": "https://www.lequipe.fr/Football/Actualites/Se-delester-recruter-et-negocier-avec-chelsea-une-fois-de-plus-strasbourg-va-encore-avoir-la-bougeotte/1752506#at_medium=RSS_feeds",
+   "date": "2026-12-21T19:55:00+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Avant de penser à se renforcer, Lens doit d'abord réduire son effectif et décider de vendre, ou non, le très convoité Ismaëlo Ganiou",
+   "link": "https://www.lequipe.fr/Football/Article/Avant-de-penser-a-se-renforcer-lens-doit-d-abord-reduire-son-effectif-et-decider-de-vendre-ou-non-le-tres-convoite-ismaelo-ganiou/1752510#at_medium=RSS_feeds",
+   "date": "2026-12-21T19:45:22+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Deux Français titulaires pour Chelsea - Aston Villa",
+   "link": "https://www.lequipe.fr/Football/match-direct/championnat-d-angleterre/2026-2027/chelsea-aston-villa-live/691449#at_medium=RSS_feeds",
+   "date": "2026-12-21T19:26:00+00:00",
+   "pred": false
+  },
+  {
+   "lang": "ar",
+   "source": "Hespress Sport",
+   "title": "وزان أفضل موهبة في الدوري الهولندي",
+   "link": "https://www.hespress.com/%d9%88%d8%b2%d8%a7%d9%86-%d8%a3%d9%81%d8%b6%d9%84-%d9%85%d9%88%d9%87%d8%a8%d8%a9-%d9%81%d9%8a-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d9%87%d9%88%d9%84%d9%86%d8%af%d9%8a-1859456.html",
+   "date": "2026-12-21T19:23:52+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "The Guardian",
+   "title": "Manchester United, take heart: the teams bottom on Christmas Day who beat the drop",
+   "link": "https://www.theguardian.com/football/2026/dec/21/manchester-united-christmas-day-bottom-relegation-west-brom-sunderland-leicester-wolves-premier-league",
+   "date": "2026-12-21T19:15:27+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "The Guardian",
+   "title": "Ollie Watkins deals fresh blow to Manchester United as he rules out Premier League return",
+   "link": "https://www.theguardian.com/football/2026/dec/21/ollie-watkins-manchester-united-target-al-hilal-january-transfer-window",
+   "date": "2026-12-21T19:10:44+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "Burnley under transfer embargo for late accounts",
+   "link": "https://www.bbc.co.uk/sport/football/articles/c9m22n6kzz5do?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-21T19:03:41+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "The Guardian",
+   "title": "Gianni Infantino sidelined Fifa council when pledging to spearhead $75m investment in Trump’s Board of Peace",
+   "link": "https://www.theguardian.com/football/2026/dec/21/gianni-infantino-sidelined-fifa-council-pledging-donald-trump-board-of-peace",
+   "date": "2026-12-21T17:30:40+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "The Guardian",
+   "title": "Roberto Martínez has a chance to write the USMNT’s next chapter – and rewrite his own legacy | Jeff Rueter",
+   "link": "https://www.theguardian.com/football/2026/dec/21/roberto-martinez-usmnt-coach-legacy-analysis",
+   "date": "2026-12-21T17:20:40+00:00",
+   "pred": false
+  },
+  {
+   "lang": "ar",
+   "source": "France 24 Arabic",
+   "title": "دوري أبطال أفريقيا: وفاة مشجع لمولودية الجزائر وإصابة آخرين في حادث سير بتونس",
+   "link": "https://www.france24.com/ar/%D8%B1%D9%8A%D8%A7%D8%B6%D8%A9/20261221-%D8%AF%D9%88%D8%B1%D9%8A-%D8%A3%D8%A8%D8%B7%D8%A7%D9%84-%D8%A3%D9%81%D8%B1%D9%8A%D9%82%D9%8A%D8%A7-%D9%88%D9%81%D8%A7%D8%A9-%D9%85%D8%B4%D8%AC%D8%B9-%D9%85%D9%88%D9%84%D9%88%D8%AF%D9%8A%D8%A9-%D8%A7%D9%84%D8%AC%D8%B2%D8%A7%D8%A6%D8%B1-%D8%AD%D8%A7%D8%AF%D8%AB-%D8%B3%D9%8A%D8%B1-%D8%AA%D9%88%D9%86%D8%B3-%D8%A7%D9%84%D9%86%D8%A7%D8%AF%D9%8A-%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D9%8A%D9%82%D9%8A-%D8%A7%D9%84%D8%AA%D9%88%D9%86%D8%B3%D9%8A-%D9%83%D8%B1%D8%A9-%D8%A7%D9%84%D9%82%D8%AF%D9%85-%D8%B1%D9%8A%D8%A7%D8%B6%D8%A9",
+   "date": "2026-12-21T16:53:30+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "The Guardian",
+   "title": "Málaga forget their tortoise teachings to be left Europe’s slowest starters",
+   "link": "https://www.theguardian.com/football/2026/dec/21/malaga-forget-their-tortoise-teachings-to-be-left-europes-slowest-starters",
+   "date": "2026-12-21T16:08:19+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "The Guardian",
+   "title": "Arsenal’s resolution for 2027: ditch dependency on making things difficult",
+   "link": "https://www.theguardian.com/football/2026/dec/21/arsenal-kai-havertz-manchester-united-premier-league",
+   "date": "2026-12-21T15:43:54+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "Martinez confirmed as new USA manager",
+   "link": "https://www.bbc.co.uk/sport/football/articles/cvp86877252eo?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-21T14:52:15+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "Striker, centre-back and left-back - rock-bottom Man Utd's January transfer plan",
+   "link": "https://www.bbc.co.uk/sport/football/articles/cmvggxz6ve3wo?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-21T14:14:15+00:00",
+   "pred": false
+  },
   {
    "lang": "en",
    "source": "BBC Sport",
    "title": "England assistant Barry on Ipswich job shortlist",
    "link": "https://www.bbc.co.uk/sport/football/articles/cwp99rp8emgzo?at_medium=RSS&at_campaign=rss",
    "date": "2026-12-21T12:35:27+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Le maire de Marseille, Benoît Payan, souhaite que le 16e de finale entre l'US Endoume et Lyon se joue au Vélodrome",
-   "link": "https://www.lequipe.fr/Football/Actualites/Le-maire-de-marseille-benoit-payan-souhaite-que-le-16e-de-finale-entre-l-us-endoume-et-lyon-se-joue-au-velodrome/1752484#at_medium=RSS_feeds",
-   "date": "2026-12-21T12:19:08+00:00",
    "pred": false
   },
   {
@@ -26,38 +258,6 @@
    "pred": false
   },
   {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Quatre ans après l'annonce de sa retraite, Carlos Tévez a fait ses adieux à La Bombonera lors d'un match hommage",
-   "link": "https://www.lequipe.fr/Football/Actualites/Quatre-ans-apres-l-annonce-de-sa-retraite-carlos-tevez-a-fait-ses-adieux-a-la-bombonera-lors-d-un-match-hommage/1752478#at_medium=RSS_feeds",
-   "date": "2026-12-21T11:50:15+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "L'appel du Barça annule son amende reçue pour avoir négocié avec Julian Alvarez pendant le mercato estival",
-   "link": "https://www.lequipe.fr/Football/Actualites/L-appel-du-barca-annule-son-amende-recue-pour-avoir-negocie-avec-julian-alvarez-pendant-le-mercato-estival/1752477#at_medium=RSS_feeds",
-   "date": "2026-12-21T11:49:42+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Des PS5 à l'entrée du stade, la crise des merguez et Pierre Gasly : le récit de trois jours de vadrouille à travers les 32es de finale de Coupe de France",
-   "link": "https://www.lequipe.fr/Football/Article/Des-ps5-a-l-entree-du-stade-la-crise-des-merguez-et-pierre-gasly-en-invite-de-luxe-le-recit-de-trois-jours-de-vadrouille-a-travers-les-32es-de-finale-de-coupe-de-france/1752404#at_medium=RSS_feeds",
-   "date": "2026-12-21T11:48:00+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "The Guardian",
-   "title": "Tottenham agree €10m deal with Trabzonspor for sale of Richarlison",
-   "link": "https://www.theguardian.com/football/2026/dec/21/tottenham-agree-deal-richarlison-trabzonspor",
-   "date": "2026-12-21T11:23:21+00:00",
-   "pred": false
-  },
-  {
    "lang": "en",
    "source": "The Guardian",
    "title": "WSL talking points: Mead back among goals as Earps saves another penalty",
@@ -66,27 +266,11 @@
    "pred": false
   },
   {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "« Il a simplement arrêté de me faire jouer et de me parler » : Yassir Zabiri a connu des mois compliqués à Rennes avec Franck Haise",
-   "link": "https://www.lequipe.fr/Football/Actualites/-il-a-simplement-arrete-de-me-faire-jouer-et-de-me-parler-yassir-zabiri-a-connu-des-mois-compliques-a-rennes-avec-franck-haise/1752471#at_medium=RSS_feeds",
-   "date": "2026-12-21T11:12:30+00:00",
-   "pred": false
-  },
-  {
    "lang": "en",
    "source": "The Guardian",
    "title": "Chelsea exploring possible re-signing of Sam Kerr from Gotham FC in January",
    "link": "https://www.theguardian.com/football/2026/dec/21/chelsea-exploring-re-signing-sam-kerr-gotham-fc",
    "date": "2026-12-21T11:08:29+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "Winning bears & Donkey Derbies - how Burton warmed up for Blackpool win",
-   "link": "https://www.bbc.co.uk/sport/football/articles/c62004qqv5z8o?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-21T10:56:58+00:00",
    "pred": false
   },
   {
@@ -106,51 +290,11 @@
    "pred": false
   },
   {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Le bilan de la première partie de saison en chiffres",
-   "link": "https://www.lequipe.fr/Football/Video/Ligue-1-ligue-1-le-bilan-de-la-premiere-partie-de-saison-en-chiffres/20248094#at_medium=RSS_feeds",
-   "date": "2026-12-21T09:04:00+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "L'équipe type des Français du week-end : Dayot Upamecano en capitaine exemplaire, Randal Kolo Muani et Christopher Nkunku en plein rachat",
-   "link": "https://www.lequipe.fr/Football/Article/L-equipe-type-des-francais-du-week-end-dayot-upamecano-en-capitaine-exemplaire-randal-kolo-muani-et-christopher-nkunku-en-plein-rachat/1752445#at_medium=RSS_feeds",
-   "date": "2026-12-21T09:00:00+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Un match de foot au Bénin a été interrompu à la suite d'une invasion d'abeilles sur le terrain",
-   "link": "https://www.lequipe.fr/Football/Actualites/Un-match-de-foot-au-benin-a-ete-interrompu-a-la-suite-d-une-invasion-d-abeilles-sur-le-terrain/1752451#at_medium=RSS_feeds",
-   "date": "2026-12-21T08:42:19+00:00",
-   "pred": false
-  },
-  {
    "lang": "ar",
    "source": "Hespress Sport",
    "title": "حارث يتألق بهدف وتمريرة حاسمة",
    "link": "https://www.hespress.com/%d8%ad%d8%a7%d8%b1%d8%ab-%d9%8a%d8%aa%d8%a3%d9%84%d9%82-%d8%a8%d9%87%d8%af%d9%81-%d9%88%d8%aa%d9%85%d8%b1%d9%8a%d8%b1%d8%a9-%d8%ad%d8%a7%d8%b3%d9%85%d8%a9-1859265.html",
    "date": "2026-12-21T08:26:29+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Gonçalo Ramos à l'arrêt à l'AC Milan : les premiers mois ratés du plus gros transfert du club",
-   "link": "https://www.lequipe.fr/Football/Article/Goncalo-ramos-a-l-arret-a-l-ac-milan-les-premiers-mois-rates-du-plus-gros-transfert-du-club/1752357#at_medium=RSS_feeds",
-   "date": "2026-12-21T08:19:00+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "José Mourinho évoque une « main noire » qui expliquerait le retard du Real Madrid au classement de La Liga",
-   "link": "https://www.lequipe.fr/Football/Actualites/Jose-mourinho-evoque-une-main-noire-qui-expliquerait-le-retard-du-real-madrid-au-classement-de-la-liga/1752446#at_medium=RSS_feeds",
-   "date": "2026-12-21T08:15:27+00:00",
    "pred": false
   },
   {
@@ -163,46 +307,6 @@
   },
   {
    "lang": "en",
-   "source": "The Guardian",
-   "title": "Revitalised Nicolas Jackson ready for Stamford Bridge return with Aston Villa",
-   "link": "https://www.theguardian.com/football/2026/dec/21/premier-league-aston-villa-nicolas-jackson-unai-emery-chelsea",
-   "date": "2026-12-21T08:00:29+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Le joueur de Mamelodi Sundowns Arthur Sales hospitalisé en urgence après une grave blessure à la tête",
-   "link": "https://www.lequipe.fr/Football/Actualites/Le-joueur-de-mamelodi-sundowns-arthur-sales-hospitalise-en-urgence-apres-une-grave-blessure-a-la-tete/1752437#at_medium=RSS_feeds",
-   "date": "2026-12-21T07:36:01+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "Who am I? Plus today's other quizzes",
-   "link": "https://www.bbc.co.uk/sport/football/articles/c5dj11e8xxxro?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-21T07:18:55+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Avec le RC Lens, Didier Digard passe un tour de Coupe de France pour la première fois en tant qu'entraîneur",
-   "link": "https://www.lequipe.fr/Football/Actualites/Avec-le-rc-lens-didier-digard-passe-un-tour-de-coupe-de-france-pour-la-premiere-fois-en-tant-qu-entraineur/1752433#at_medium=RSS_feeds",
-   "date": "2026-12-21T07:11:11+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "À quelle heure et sur quelle chaîne voir Chelsea - Aston Villa en Premier League ?",
-   "link": "https://www.lequipe.fr/Football/Actualites/A-quelle-heure-et-sur-quelle-chaine-voir-chelsea-aston-villa-en-premier-league/1751570#at_medium=RSS_feeds",
-   "date": "2026-12-21T07:00:00+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
    "source": "BBC Sport",
    "title": "'I felt I was representing all girls' - life as a female Premier League official",
    "link": "https://www.bbc.co.uk/sport/football/articles/c6kgrr711g04o?at_medium=RSS&at_campaign=rss",
@@ -211,18 +315,10 @@
   },
   {
    "lang": "en",
-   "source": "The Guardian",
-   "title": "Premier League: 10 talking points from the weekend’s action",
-   "link": "https://www.theguardian.com/football/2026/dec/21/premier-league-10-talking-points-from-the-weekend-action",
-   "date": "2026-12-21T06:00:30+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Tactique : dernier et battu à Arsenal, Manchester United fait pourtant des progrès",
-   "link": "https://www.lequipe.fr/Football/Article/Tactique-dernier-et-battu-a-arsenal-manchester-united-fait-pourtant-des-progres/1752398#at_medium=RSS_feeds",
-   "date": "2026-12-21T04:30:00+00:00",
+   "source": "BBC Sport",
+   "title": "Gardening, walking, choirs - Colwill enjoys 'slow' life",
+   "link": "https://www.bbc.co.uk/sport/football/articles/cv1j6jde5gk9o?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-21T04:24:23+00:00",
    "pred": false
   },
   {
@@ -234,59 +330,11 @@
    "pred": false
   },
   {
-   "lang": "en",
-   "source": "The Guardian",
-   "title": "European football: Mbappé scores twice in Real Madrid win, Napoli draw piles pressure on Allegri",
-   "link": "https://www.theguardian.com/football/2026/dec/20/european-football-kylian-mbappe-scores-twice-loanee-scores-penalty-at-parent-club",
-   "date": "2026-12-20T23:51:31+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "« Titi, on veut te voir » : Thierry Henry espéré par les joueurs des Ulis pour leur 16e de finale de Coupe de France face à Lorient",
-   "link": "https://www.lequipe.fr/Football/Actualites/-titi-on-veut-te-voir-thierry-henry-espere-par-les-joueurs-des-ulis-pour-leur-16e-de-finale-de-coupe-de-france-face-a-lorient/1752422#at_medium=RSS_feeds",
-   "date": "2026-12-20T23:33:53+00:00",
-   "pred": false
-  },
-  {
    "lang": "ar",
    "source": "Hespress Sport",
    "title": "الركراكي يحذر لاعبي رين من العطلة",
    "link": "https://www.hespress.com/%d8%a7%d9%84%d8%b1%d9%83%d8%b1%d8%a7%d9%83%d9%8a-%d9%8a%d8%ad%d8%b0%d8%b1-%d9%84%d8%a7%d8%b9%d8%a8%d9%8a-%d8%b1%d9%8a%d9%86-%d9%85%d9%86-%d8%a7%d9%84%d8%b9%d8%b7%d9%84%d8%a9-1859165.html",
    "date": "2026-12-20T23:32:48+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "Ipswich sack manager O'Neil after just six months",
-   "link": "https://www.bbc.co.uk/sport/football/articles/cx8dvz2yeprdo?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-20T22:54:58+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "Bayern confident of Ngumoha deal - Monday's gossip",
-   "link": "https://www.bbc.co.uk/sport/football/articles/cm366new5y0jo?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-20T22:48:41+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "State of play as European football enters winter break",
-   "link": "https://www.bbc.co.uk/sport/football/articles/c6800ekrn2j1o?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-20T22:18:55+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "The Guardian",
-   "title": "Stranger things: welcome to the upside down where Arsenal stumble and Maguire is majestic | Barney Ronay",
-   "link": "https://www.theguardian.com/football/2026/dec/20/mikel-arteta-mauricio-pochettino-arsenal-manchester-united-premier-league",
-   "date": "2026-12-20T22:10:03+00:00",
    "pred": false
   },
   {
@@ -323,10 +371,10 @@
   },
   {
    "lang": "en",
-   "source": "The Guardian",
-   "title": "Ipswich sack Gary O’Neil after six months with club in Premier League relegation zone",
-   "link": "https://www.theguardian.com/football/2026/dec/20/ipswich-gary-oneil-sacked-manager",
-   "date": "2026-12-20T20:03:00+00:00",
+   "source": "BBC Sport",
+   "title": "Brighton dismantle Ipswich to bring O'Neil's reign to an end",
+   "link": "https://www.bbc.co.uk/sport/football/videos/c9rkkm27rn2po?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-20T20:02:26+00:00",
    "pred": false
   },
   {
@@ -338,51 +386,11 @@
    "pred": false
   },
   {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "Man Utd bottom of the table at Christmas - what does history tell us?",
-   "link": "https://www.bbc.co.uk/sport/football/articles/c6jrrd7gr1d2o?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-20T18:53:52+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "Top at Christmas - are McInnes' Rangers finally the real deal?",
-   "link": "https://www.bbc.co.uk/sport/football/articles/c62eedw4x7r8o?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-20T18:43:07+00:00",
-   "pred": false
-  },
-  {
-   "lang": "ar",
-   "source": "Hespress Sport",
-   "title": "الأهلي يهزم الرجاء ويعقد حسابات \"الفريق الأخضر\" في كأس الكونفدرالية",
-   "link": "https://www.hespress.com/%d8%a7%d9%84%d8%a3%d9%87%d9%84%d9%8a-%d9%8a%d9%87%d8%b2%d9%85-%d8%a7%d9%84%d8%b1%d8%ac%d8%a7%d8%a1-%d9%88%d9%8a%d8%b9%d9%82%d8%af-%d8%ad%d8%b3%d8%a7%d8%a8%d8%a7%d8%aa-%d8%a7%d9%84%d9%81%d8%b1%d9%8a-1859017.html",
-   "date": "2026-12-20T18:03:58+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "The Guardian",
-   "title": "Rangers thump Hearts at home to render title race a strictly Glasgow affair",
-   "link": "https://www.theguardian.com/football/2026/dec/20/rangers-hearts-scottish-premiership-match-report",
-   "date": "2026-12-20T16:37:22+00:00",
-   "pred": false
-  },
-  {
    "lang": "ar",
    "source": "France 24 Arabic",
    "title": "دوري أبطال أفريقيا: المولودية تسقط الإفريقي والزمالك يواصل انتصاراته وفاس وبركان يححقان فوزا ثمينا",
    "link": "https://www.france24.com/ar/%D8%B1%D9%8A%D8%A7%D8%B6%D8%A9/20261220-%D8%AF%D9%88%D8%B1%D9%8A-%D8%A3%D8%A8%D8%B7%D8%A7%D9%84-%D8%A5%D9%81%D8%B1%D9%8A%D9%82%D9%8A%D8%A7-%D8%A7%D9%84%D9%85%D9%88%D9%84%D9%88%D8%AF%D9%8A%D8%A9-%D8%A7%D9%84%D9%86%D8%A7%D8%AF%D9%8A-%D8%A7%D9%84%D8%A5%D9%81%D8%B1%D9%8A%D9%82%D9%8A-%D8%A7%D9%84%D8%B2%D9%85%D8%A7%D9%84%D9%83-%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8-%D8%A7%D9%84%D9%81%D8%A7%D8%B3%D9%8A-%D9%86%D9%87%D8%B6%D8%A9-%D8%A8%D8%B1%D9%83%D8%A7%D9%86",
    "date": "2026-12-20T15:43:38+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "The Guardian",
-   "title": "Barnsley’s survival hopes take another ‘kick in the teeth’ after dramatic derby defeat",
-   "link": "https://www.theguardian.com/football/2026/dec/20/barnsley-league-one-huddersfield-feature",
-   "date": "2026-12-20T08:00:04+00:00",
    "pred": false
   },
   {
@@ -576,14 +584,6 @@
    "link": "https://www.france24.com/ar/%D8%B1%D9%8A%D8%A7%D8%B6%D8%A9/20261209-%D8%AF%D9%88%D8%B1%D9%8A-%D8%A3%D8%A8%D8%B7%D8%A7%D9%84-%D8%A3%D9%88%D8%B1%D9%88%D8%A8%D8%A7-%D8%A8%D8%A7%D8%B1%D9%8A%D8%B3-%D8%B3%D8%A7%D9%86-%D8%AC%D8%B1%D9%85%D8%A7%D9%86-%D9%8A%D9%86%D8%AC%D9%88-%D9%85%D9%86-%D8%A7%D9%84%D9%87%D8%B2%D9%8A%D9%85%D8%A9-%D8%A3%D9%85%D8%A7%D9%85-%D8%A3%D8%B3%D8%AA%D9%88%D9%86-%D9%81%D9%8A%D9%84%D8%A7-%D9%88%D8%A8%D8%B1%D8%B4%D9%84%D9%88%D9%86%D8%A9-%D9%8A%D9%87%D8%B2%D9%85-%D9%85%D8%A7%D9%86%D8%B4%D8%B3%D8%AA%D8%B1-%D8%B3%D9%8A%D8%AA%D9%8A",
    "date": "2026-12-09T00:26:16+00:00",
    "pred": false
-  },
-  {
-   "lang": "ar",
-   "source": "France 24 Arabic",
-   "title": "ريال مدريد وبرشلونة في مواجهة أرسنال ومانشستر سيتي.. قمتان تشعلان دوري أبطال أوروبا",
-   "link": "https://www.france24.com/ar/%D8%A8%D8%B1%D8%A7%D9%85%D8%AC/%D8%B1%D9%8A%D8%A7%D8%B6%D8%A9-24/20261208-%D8%B1%D9%8A%D8%A7%D9%84-%D9%85%D8%AF%D8%B1%D9%8A%D8%AF-%D9%88%D8%A8%D8%B1%D8%B4%D9%84%D9%88%D9%86%D8%A9-%D9%81%D9%8A-%D9%85%D9%88%D8%A7%D8%AC%D9%87%D8%A9-%D8%A3%D8%B1%D8%B3%D9%86%D8%A7%D9%84-%D9%88%D9%85%D8%A7%D9%86%D8%B4%D8%B3%D8%AA%D8%B1-%D8%B3%D9%8A%D8%AA%D9%8A-%D9%82%D9%85%D8%AA%D8%A7%D9%86-%D8%AA%D8%B4%D8%B9%D9%84%D8%A7%D9%86-%D8%AF%D9%88%D8%B1%D9%8A-%D8%A3%D8%A8%D8%B7%D8%A7%D9%84-%D8%A3%D9%88%D8%B1%D9%88%D8%A8%D8%A7",
-   "date": "2026-12-08T09:37:24+00:00",
-   "pred": true
   },
   {
    "lang": "tr",

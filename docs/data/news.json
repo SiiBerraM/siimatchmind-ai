@@ -1,12 +1,284 @@
 {
- "updated": "2026-12-23T21:57:58.567424+00:00",
+ "updated": "2026-12-24T12:16:01.954687+00:00",
  "items": [
+  {
+   "lang": "en",
+   "source": "The Guardian",
+   "title": "Norwich to appoint Tomasson until end of season after Clement’s cancer diagnosis",
+   "link": "https://www.theguardian.com/football/2026/dec/24/norwich-jon-dahl-tomasson-head-coach-philippe-clement-cancer",
+   "date": "2026-12-24T12:05:55+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "Liverpool favour Fajardo as new technical director",
+   "link": "https://www.bbc.co.uk/sport/football/articles/cmwyyxrj9g3wo?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-24T12:01:03+00:00",
+   "pred": false
+  },
   {
    "lang": "fr",
    "source": "L'Equipe",
-   "title": "Le 992e but de Cristiano Ronaldo en vidéo",
-   "link": "https://www.lequipe.fr/Football/Video/Le-992e-but-de-cristiano-ronaldo-en-video/20248223#at_medium=RSS_feeds",
-   "date": "2026-12-23T21:40:00+00:00",
+   "title": "Série « Les esthètes oubliés » (3/5) : Bernd Schuster, « l'Ange blond » qui avait un caractère noir",
+   "link": "https://www.lequipe.fr/Football/Article/La-liberte-plutot-que-l-opinion-publique-la-famille-avant-la-selection-la-pointe-d-esthetisme-dans-un-football-rigoureux-bernd-schuster-l-ange-blond-qui-avait-un-caractere-noir/1752736#at_medium=RSS_feeds",
+   "date": "2026-12-24T12:01:00+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "Norwich appoint Tomasson head coach in Clement's absence",
+   "link": "https://www.bbc.co.uk/sport/football/articles/crlyygdxql3do?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-24T12:00:35+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "L'ancien gardien de Strasbourg Mike Penders prolonge à Chelsea jusqu'en 2033",
+   "link": "https://www.lequipe.fr/Football/Actualites/L-ancien-gardien-de-strasbourg-mike-penders-prolonge-a-chelsea-jusqu-en-2033/1753050#at_medium=RSS_feeds",
+   "date": "2026-12-24T11:55:08+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "The Guardian",
+   "title": "Ipswich pull plug on Anthony Barry move and resume search for new manager",
+   "link": "https://www.theguardian.com/football/2026/dec/24/ipswich-anthony-barry-end-interest-resume-search-new-manager",
+   "date": "2026-12-24T11:51:43+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "« Une accumulation de violences et d'incivilités » : les Championnats de futsal suspendus un mois en Seine-et-Marne",
+   "link": "https://www.lequipe.fr/Futsal/Actualites/-une-accumulation-de-violences-et-d-incivilites-les-championnats-de-futsal-suspendus-un-mois-en-seine-et-marne/1753044#at_medium=RSS_feeds",
+   "date": "2026-12-24T11:18:14+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Mercato : le Strasbourgeois Jean-Baptiste Bosey en prêt au Havre",
+   "link": "https://www.lequipe.fr/Football/Actualites/Mercato-le-strasbourgeois-jean-baptiste-bosey-en-pret-au-havre/1753040#at_medium=RSS_feeds",
+   "date": "2026-12-24T10:47:53+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Ils ont coupé le son (2/5) - Éric Carrière, les vignes comme refuge : « On m'écoutait de moins en moins »",
+   "link": "https://www.lequipe.fr/Medias/Article/Ils-ont-coupe-le-son-2-5-eric-carriere-les-vignes-comme-refuge-on-m-ecoutait-de-moins-en-moins/1752928#at_medium=RSS_feeds",
+   "date": "2026-12-24T10:44:00+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "The Guardian",
+   "title": "The 100 best footballers of 2026: put your questions to our football team",
+   "link": "https://www.theguardian.com/football/live/2026/dec/23/100-best-footballers-2026-ask-guardian-football-team",
+   "date": "2026-12-24T10:37:56+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Jamal Musiala, une polémique qui enfle pour le milieu du Bayern, entre maladie neurologique et blessures musculaires à répétition",
+   "link": "https://www.lequipe.fr/Football/Article/Jamal-musiala-une-polemique-qui-enfle-pour-le-milieu-du-bayern-entre-maladie-neurologique-et-blessures-musculaires-a-repetition/1753032#at_medium=RSS_feeds",
+   "date": "2026-12-24T10:23:00+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Wendie Renard, plus appelée en équipe de France depuis février 2025 : « Je sais que ce n'est pas une décision sportive »",
+   "link": "https://www.lequipe.fr/Football/Actualites/Wendie-renard-plus-appelee-en-equipe-de-france-depuis-fevrier-2025-je-sais-que-ce-n-est-pas-une-decision-sportive/1753038#at_medium=RSS_feeds",
+   "date": "2026-12-24T10:10:22+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Sur les traces du premier Ballon d'Or de l'histoire, Stanley Matthews, le « sorcier du dribble »",
+   "link": "https://www.lequipe.fr/France-Football/Article/Grand-recit-sur-les-traces-du-premier-ballon-d-or-de-l-histoire-stanley-matthews-le-sorcier-du-dribble/1753037#at_medium=RSS_feeds",
+   "date": "2026-12-24T10:09:43+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "'Right place for me' - winger Gassama extends Rangers stay",
+   "link": "https://www.bbc.co.uk/sport/football/articles/cm755l410g30o?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-24T10:04:16+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "The Guardian",
+   "title": "Errant shooting, most fouls and supersubs: the alternative Premier League awards for 2026",
+   "link": "https://www.theguardian.com/football/2026/dec/24/alternative-premier-league-awards-2026-statistics",
+   "date": "2026-12-24T10:00:07+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "The Guardian",
+   "title": "Have Arsenal been underwhelming? Three big questions for the Premier League leaders",
+   "link": "https://www.theguardian.com/football/2026/dec/24/arsenal-premier-league-underwhelming-mikel-arteta",
+   "date": "2026-12-24T10:00:03+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "28 500 supporters de l'Union Berlin se sont réunis dans leur stade pour célébrer Noël",
+   "link": "https://www.lequipe.fr/Football/Actualites/28-500-supporters-de-l-union-berlin-se-sont-reunis-dans-leur-stade-pour-celebrer-noel/1753033#at_medium=RSS_feeds",
+   "date": "2026-12-24T09:49:33+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Nouveau rebondissement pour les droits TV de la Ligue 1 : quatre clubs de premier plan réclament un réexamen des offres et « aucune signature » entre-temps avec beIN Sports",
+   "link": "https://www.lequipe.fr/Football/Actualites/Nouveau-rebondissement-pour-les-droits-tv-de-la-ligue-1-quatre-clubs-de-premier-plan-reclament-un-reexamen-des-offres-et-aucune-signature-entre-temps-avec-bein-sports/1753028#at_medium=RSS_feeds",
+   "date": "2026-12-24T09:22:37+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Ancien club de Pelé, Franz Beckenbauer et Raul relancé en 2026, le Cosmos de New York coule pour la troisième fois",
+   "link": "https://www.lequipe.fr/Football/Actualites/Ancien-club-de-pele-franz-beckenbauer-et-raul-relance-en-2026-le-cosmos-de-new-york-coule-pour-la-troisieme-fois/1753025#at_medium=RSS_feeds",
+   "date": "2026-12-24T09:11:27+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "« Un autre football est possible » : le « Players' Council », ce projet porté par Varane, Flamini et Hegerberg et qui veut faire entendre la voix des joueurs à la FIFA",
+   "link": "https://www.lequipe.fr/Football/Article/-un-autre-football-est-possible-c-est-quoi-le-players-council-ce-projet-porte-par-varane-flamini-ou-hegerberg-et-qui-veut-porter-la-voix-des-joueurs-jusqu-a-la-fifa/1752674#at_medium=RSS_feeds",
+   "date": "2026-12-24T09:04:00+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Mercato : Emerson souhaite quitter l'OM pour rejoindre Santos",
+   "link": "https://www.lequipe.fr/Football/Actualites/Mercato-emerson-souhaite-quitter-l-om-pour-rejoindre-santos/1753019#at_medium=RSS_feeds",
+   "date": "2026-12-24T08:37:55+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "EFL preview: Boro going up? McClaren going down?",
+   "link": "https://www.bbc.co.uk/sport/football/articles/cwzdd16yy4r3o?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-24T08:26:09+00:00",
+   "pred": true
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Ancien diffuseur de la Ligue 1 et acteur majeur de la diffusion sportive dans le monde, DAZN envisage une vente",
+   "link": "https://www.lequipe.fr/Medias/Actualites/Ancien-diffuseur-de-la-ligue-1-et-acteur-majeur-de-la-diffusion-sportive-dans-le-monde-dazn-envisage-une-vente/1753015#at_medium=RSS_feeds",
+   "date": "2026-12-24T08:11:26+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "The Guardian",
+   "title": "Harry Kane and the gamble that paid off to make him the best in the world",
+   "link": "https://www.theguardian.com/football/2026/dec/24/harry-kane-gamble-best-world-bayern-munich-england",
+   "date": "2026-12-24T08:05:55+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Benoît Trémoulinas raconte les coulisses de son retour à Bordeaux : « Je n'ai pas envie d'arriver en mode guinguette »",
+   "link": "https://www.lequipe.fr/Football/Article/Benoit-tremoulinas-raconte-les-coulisses-de-son-retour-a-bordeaux-je-n-ai-pas-envie-d-arriver-en-mode-guinguette/1752748#at_medium=RSS_feeds",
+   "date": "2026-12-24T08:03:00+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "Chasing Messi and solving No 9 issue - inside Raphinha's brilliant season",
+   "link": "https://www.bbc.co.uk/sport/football/articles/cmdxx9xkz5d9o?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-24T07:57:18+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "Who am I? Plus today's other quizzes",
+   "link": "https://www.bbc.co.uk/sport/football/articles/crlyy454l2dlo?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-24T06:22:07+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "Premier League cult heroes - tell us your stories",
+   "link": "https://www.bbc.co.uk/sport/football/articles/c5vg21m8emlro?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-24T06:20:16+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "The Guardian",
+   "title": "What’s Barry’s final mince pie count? It’s the Christmas mailbag – Football Weekly",
+   "link": "https://www.theguardian.com/football/audio/2026/dec/24/whats-barrys-final-mince-pie-count-its-the-christmas-mailbag-football-weekly",
+   "date": "2026-12-24T05:00:52+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "The Guardian",
+   "title": "USWNT star Sophia Wilson to leave Portland Thorns after seven NWSL seasons",
+   "link": "https://www.theguardian.com/football/2026/dec/23/sophia-wilson-portland-thorns-departure-nwsl-uswnt",
+   "date": "2026-12-24T03:18:04+00:00",
+   "pred": false
+  },
+  {
+   "lang": "ar",
+   "source": "France 24 Arabic",
+   "title": "رونالدو يقود النصر للتتويج بالسوبر السعودي ويقترب من حاجز الألف هدف",
+   "link": "https://www.france24.com/ar/%D8%B1%D9%8A%D8%A7%D8%B6%D8%A9/20261224-%D8%A7%D9%84%D9%86%D8%B5%D8%B1-%D8%A7%D9%84%D8%A3%D9%87%D9%84%D9%8A-%D8%A7%D9%84%D8%B3%D9%88%D8%A8%D8%B1-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%83%D8%B1%D9%8A%D8%B3%D8%AA%D9%8A%D8%A7%D9%86%D9%88-%D8%B1%D9%88%D9%86%D8%A7%D9%84%D8%AF%D9%88-992-%D9%87%D8%AF%D9%81-%D8%A7%D9%84%D9%83%D9%88%D9%8A%D8%AA",
+   "date": "2026-12-24T02:04:08+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "The Guardian",
+   "title": "Ange Postecoglou wins trophy in first season with Al-Nassr as Ronaldo scores penalty",
+   "link": "https://www.theguardian.com/football/2026/dec/24/australian-ange-postecoglou-trophy-al-nassr-saudi-super-cup-ronaldo-scores-penalty",
+   "date": "2026-12-24T01:41:10+00:00",
+   "pred": false
+  },
+  {
+   "lang": "ar",
+   "source": "Hespress Sport",
+   "title": "لقاء الزيات وسلامي يثير التكهنات .. والمدرب يوضح حقيقة العودة للرجاء",
+   "link": "https://www.hespress.com/%d9%84%d9%82%d8%a7%d8%a1-%d8%a7%d9%84%d8%b2%d9%8a%d8%a7%d8%aa-%d9%88%d8%b3%d9%84%d8%a7%d9%85%d9%8a-%d9%8a%d8%ab%d9%8a%d8%b1-%d8%a7%d9%84%d8%aa%d9%83%d9%87%d9%86%d8%a7%d8%aa-%d9%88%d8%a7%d9%84%d9%85-1860755.html",
+   "date": "2026-12-24T00:00:19+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "The Guardian",
+   "title": "Russell Hoult, goalkeeper and hero of West Brom’s ‘great escape’, dies aged 54",
+   "link": "https://www.theguardian.com/football/2026/dec/23/russell-hoult-west-brom-goalkeeper-dies-aged-54",
+   "date": "2026-12-23T23:26:01+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "Rogers joins Bellingham in receiving council's highest honour",
+   "link": "https://www.bbc.co.uk/news/articles/cx988e1vrjreo?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-23T21:40:37+00:00",
    "pred": false
   },
   {
@@ -18,83 +290,11 @@
    "pred": false
   },
   {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Transferts : Le Havre et Le Mans ciblent le jeune attaquant suédois Kalipha Jawla",
-   "link": "https://www.lequipe.fr/Football/Actualites/Transferts-le-havre-et-le-mans-ciblent-le-jeune-attaquant-suedois-kalipha-jawla/1752977#at_medium=RSS_feeds",
-   "date": "2026-12-23T21:37:36+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Le défenseur du PSG Lucas Digne a été victime d'un cambriolage",
-   "link": "https://www.lequipe.fr/Football/Actualites/Le-defenseur-du-psg-lucas-digne-a-ete-victime-d-un-cambriolage/1752975#at_medium=RSS_feeds",
-   "date": "2026-12-23T21:25:24+00:00",
-   "pred": false
-  },
-  {
    "lang": "en",
    "source": "BBC Sport",
    "title": "West Brom 'great escape' hero Hoult dies aged 54",
    "link": "https://www.bbc.co.uk/sport/football/articles/cwm22zzy3yj8o?at_medium=RSS&at_campaign=rss",
    "date": "2026-12-23T21:14:42+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "L'ancien du Stade Rennais Afonso Figueiredo plongé dans un coma artificiel après un arrêt cardiaque survenu à l'entraînement",
-   "link": "https://www.lequipe.fr/Football/Actualites/L-ancien-du-stade-rennais-afonso-figueiredo-plonge-dans-un-coma-artificiel-apres-un-arret-cardiaque-survenu-a-l-entrainement/1752966#at_medium=RSS_feeds",
-   "date": "2026-12-23T20:52:58+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "L'Olympiakos rejoint dans les dernières secondes par l'AEK Athènes et freiné dans la course au titre",
-   "link": "https://www.lequipe.fr/Football/Actualites/L-olympiakos-rejoint-dans-les-dernieres-secondes-par-l-aek-athenes-et-freine-dans-la-course-au-titre/1752962#at_medium=RSS_feeds",
-   "date": "2026-12-23T20:27:41+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Mercato : Paphos a fait une offre pour l'attaquant de Lorient Mohamed Bamba",
-   "link": "https://www.lequipe.fr/Football/Actualites/Mercato-paphos-a-fait-une-offre-pour-l-attaquant-de-lorient-mohamed-bamba/1752960#at_medium=RSS_feeds",
-   "date": "2026-12-23T20:09:11+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "The Guardian",
-   "title": "Premier League news: Arteta wary of rushing Saka; Iraola admits ‘not easy’ without Van Dijk",
-   "link": "https://www.theguardian.com/football/2026/dec/23/premier-league-news-mikel-arteta-arsenal-bukayo-saka-injury-return-date-sunderland-liverpool",
-   "date": "2026-12-23T19:54:29+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Gianni Infantino omniprésent, Philippe Diallo plus discret : pour l'instant, la campagne pour la présidence de la FIFA est à deux vitesses",
-   "link": "https://www.lequipe.fr/Football/Actualites/Gianni-infantino-omnipresent-philippe-diallo-plus-discret-pour-l-instant-la-campagne-pour-la-presidence-de-la-fifa-est-a-deux-vitesses/1752940#at_medium=RSS_feeds",
-   "date": "2026-12-23T19:52:00+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Diego Simeone, 15 ans sur le banc des Colchoneros !",
-   "link": "https://www.lequipe.fr/Football/Video/Liga-diego-simeone-15-ans-sur-le-banc-des-colchoneros/20248218#at_medium=RSS_feeds",
-   "date": "2026-12-23T19:46:00+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "L'affaire personnelle entre Philippe Diallo et Gianni Infantino qui avive l'affrontement pour la présidence de la FIFA",
-   "link": "https://www.lequipe.fr/Football/Article/L-affaire-personnelle-entre-philippe-diallo-et-gianni-infantino-qui-avive-l-affrontement-pour-la-presidence-de-la-fifa/1752761#at_medium=RSS_feeds",
-   "date": "2026-12-23T19:30:00+00:00",
    "pred": false
   },
   {
@@ -106,67 +306,11 @@
    "pred": false
   },
   {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Face au PSG en 16es de finale de Coupe de France, Concarneau évoluera en terrain connu au Roudourou de Guingamp",
-   "link": "https://www.lequipe.fr/Football/Actualites/Face-au-psg-en-16es-de-finale-de-coupe-de-france-concarneau-evoluera-en-terrain-connu-au-roudourou-de-guingamp/1752957#at_medium=RSS_feeds",
-   "date": "2026-12-23T19:19:47+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Djebril Cornitte, l'ancien directeur sportif de Châteauroux, recruté par Anderlecht",
-   "link": "https://www.lequipe.fr/Football/Actualites/Djebril-cornitte-l-ancien-directeur-sportif-de-chateauroux-recrute-par-anderlecht/1752955#at_medium=RSS_feeds",
-   "date": "2026-12-23T19:09:20+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "The Guardian",
-   "title": "Cody Gakpo divides opinion but he is a very effective player for Liverpool",
-   "link": "https://www.theguardian.com/football/2026/dec/23/cody-gakpo-liverpool-spurs-forward-player",
-   "date": "2026-12-23T19:00:40+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Cristiano Ronaldo frappe encore en finale de Supercoupe d'Arabie saoudite avec Al-Nassr contre Al-Ahli et n'est plus qu'à huit unités des 1000 buts en carrière",
-   "link": "https://www.lequipe.fr/Football/Actualites/Cristiano-ronaldo-frappe-encore-en-finale-de-supercoupe-d-arabie-saoudite-avec-al-nassr-contre-al-ahli-et-n-est-plus-qu-a-huit-unites-des-1000-buts-en-carriere/1752952#at_medium=RSS_feeds",
-   "date": "2026-12-23T18:58:46+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Faites votre onze de l'année",
-   "link": "https://www.lequipe.fr/special/selection/onze-L1-2026#at_medium=RSS_feeds",
-   "date": "2026-12-23T18:14:00+00:00",
-   "pred": false
-  },
-  {
    "lang": "en",
    "source": "BBC Sport",
    "title": "Who is in Ballon d'Or contention at halfway point?",
    "link": "https://www.bbc.co.uk/sport/football/articles/c6x2w93xw0lro?at_medium=RSS&at_campaign=rss",
    "date": "2026-12-23T17:45:27+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Série « Les esthètes oubliés » (3/5) : Bernd Schuster, « l'Ange blond » qui avait un caractère noir",
-   "link": "https://www.lequipe.fr/Football/Article/La-liberte-plutot-que-l-opinion-publique-la-famille-avant-la-selection-la-pointe-d-esthetisme-dans-un-football-rigoureux-bernd-schuster-l-ange-blond-qui-avait-un-caractere-noir/1752736#at_medium=RSS_feeds",
-   "date": "2026-12-23T17:45:00+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Luis Enrique ne se voit pas entraîner un autre club pour le moment : « Le PSG est le club où je passerai le plus grand nombre d'années »",
-   "link": "https://www.lequipe.fr/Football/Actualites/Luis-enrique-ne-se-voit-pas-entrainer-un-autre-club-pour-le-moment-le-psg-est-le-club-ou-je-passerai-le-plus-grand-nombre-d-annees/1752939#at_medium=RSS_feeds",
-   "date": "2026-12-23T17:26:58+00:00",
    "pred": false
   },
   {
@@ -179,90 +323,10 @@
   },
   {
    "lang": "en",
-   "source": "BBC Sport",
-   "title": "Palmer's mansion burgled as Chelsea played Villa",
-   "link": "https://www.bbc.co.uk/news/articles/cq4gg04z20xyo?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-23T15:58:56+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "Sunderland's Brobbey suffers 'significant' injury setback",
-   "link": "https://www.bbc.co.uk/sport/football/articles/cv5yy3ye4z0wo?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-23T15:53:52+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "Ekitike, Bradley recovery 'slower than expected' - Iraola",
-   "link": "https://www.bbc.co.uk/sport/football/articles/cqm22yl2gp78o?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-23T15:34:40+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "Promes drug smuggling sentence extended",
-   "link": "https://www.bbc.co.uk/sport/football/articles/cj622gp11xqzo?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-23T15:32:59+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "Celtic to 'robustly' defend O'Neill over 'misjudged' SFA charge",
-   "link": "https://www.bbc.co.uk/sport/football/articles/c6j99jmnlx8vo?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-23T15:07:09+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "The Guardian",
-   "title": "Maresca has no regrets over Trafford sale despite Donnarumma’s ‘mistakes’",
-   "link": "https://www.theguardian.com/football/2026/dec/23/enzo-maresca-manchester-city-james-trafford-leeds-gianluigi-donnarumma",
-   "date": "2026-12-23T13:10:16+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "Maresca happy with Donnarumma despite mistakes",
-   "link": "https://www.bbc.co.uk/sport/football/articles/cmg44q77zw4yo?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-23T13:06:21+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "The Guardian",
-   "title": "Former Netherlands footballer Quincy Promes jailed for eight years over drug smuggling and stabbing",
-   "link": "https://www.theguardian.com/football/2026/dec/23/former-netherlands-footballer-quincy-promes-jailed-drug-smuggling-stabbing",
-   "date": "2026-12-23T13:05:42+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
    "source": "The Guardian",
    "title": "‘Shut up and start pedalling’: Gattuso’s Lazio cast-offs ride to Supercoppa glory | Nicky Bandini",
    "link": "https://www.theguardian.com/football/2026/dec/23/lazio-revival-gennaro-gattuso-supercoppa-italiana-inter",
    "date": "2026-12-23T13:00:33+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "Bolton defender Taylor charged with rape",
-   "link": "https://www.bbc.co.uk/news/articles/cmdxx93wrx37o?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-23T12:40:52+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "The Guardian",
-   "title": "Manchester United’s Senne Lammens says Forest game is ‘most important of our lives’",
-   "link": "https://www.theguardian.com/football/2026/dec/23/manchester-united-nottingham-forest-game-most-important-of-our-lives-senne-lammens-pochettino",
-   "date": "2026-12-23T12:13:29+00:00",
    "pred": false
   },
   {
@@ -282,14 +346,6 @@
    "pred": false
   },
   {
-   "lang": "en",
-   "source": "The Guardian",
-   "title": "Chelsea decide the best option to replace Sam Kerr … is to sign Sam Kerr",
-   "link": "https://www.theguardian.com/football/2026/dec/23/chelsea-women-sam-kerr-re-signs-gotham-fc-womens-super-league",
-   "date": "2026-12-23T10:00:31+00:00",
-   "pred": false
-  },
-  {
    "lang": "ar",
    "source": "Hespress Sport",
    "title": "\"شغب الملاعب\" يطيح بـ1798 شخصا .. والقاصرون يتصدرون التوقيفات",
@@ -298,59 +354,11 @@
    "pred": false
   },
   {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "The lost art of nicknames, and why Brazilians are dropping them",
-   "link": "https://www.bbc.co.uk/sport/football/articles/ck987n03gqyvo?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-23T07:20:22+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "'What happened to us can happen today' -  Man Utd's relegation warning",
-   "link": "https://www.bbc.co.uk/sport/football/articles/cmvggd7dd0w6o?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-23T06:57:24+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "The Guardian",
-   "title": "After review: a clear and obvious history of football’s first decade with VAR",
-   "link": "https://www.theguardian.com/football/2026/dec/23/after-review-a-clear-and-obvious-history-of-footballs-first-decade-with-var",
-   "date": "2026-12-23T06:00:25+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "The Guardian",
-   "title": "England assistant Anthony Barry in talks to become Ipswich manager",
-   "link": "https://www.theguardian.com/football/2026/dec/22/ipswich-england-assistant-anthony-barry-new-manager",
-   "date": "2026-12-22T20:58:10+00:00",
-   "pred": false
-  },
-  {
    "lang": "ar",
    "source": "France 24 Arabic",
    "title": "إسبانيا: تأكيد إدانة رئيس اتحاد كرة القدم السابق لويس روبياليس بتهمة الاعتداء الجنسي",
    "link": "https://www.france24.com/ar/%D8%B1%D9%8A%D8%A7%D8%B6%D8%A9/20261222-%D8%A5%D8%B3%D8%A8%D8%A7%D9%86%D9%8A%D8%A7-%D8%A5%D8%AF%D8%A7%D9%86%D8%A9-%D8%B1%D8%A6%D9%8A%D8%B3-%D8%A7%D8%AA%D8%AD%D8%A7%D8%AF-%D9%83%D8%B1%D8%A9-%D8%A7%D9%84%D9%82%D8%AF%D9%85-%D8%B3%D8%A7%D8%A8%D9%82-%D9%84%D9%88%D9%8A%D8%B3-%D8%B1%D9%88%D8%A8%D9%8A%D8%A7%D9%84%D9%8A%D8%B3-%D8%A7%D8%B9%D8%AA%D8%AF%D8%A7%D8%A1-%D8%AC%D9%86%D8%B3%D9%8A",
    "date": "2026-12-22T12:46:30+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "The Guardian",
-   "title": "The 100 best male footballers in the world 2026 – Nos 100-11",
-   "link": "https://www.theguardian.com/football/ng-interactive/2026/dec/21/100-best-male-footballers-in-the-world-2026",
-   "date": "2026-12-22T08:00:06+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "The Guardian",
-   "title": "The intense FA camps turning young ‘hobby referees’ into future professionals",
-   "link": "https://www.theguardian.com/football/2026/dec/22/football-association-referees-camp-premier-league",
-   "date": "2026-12-22T08:00:02+00:00",
    "pred": false
   },
   {
@@ -503,14 +511,6 @@
    "title": "The 100 best female footballers in the world 2026",
    "link": "https://www.theguardian.com/football/ng-interactive/2026/dec/08/the-100-best-female-footballers-in-the-world-2026",
    "date": "2026-12-11T07:30:24+00:00",
-   "pred": false
-  },
-  {
-   "lang": "ar",
-   "source": "France 24 Arabic",
-   "title": "دوري أبطال أوروبا: مورينيو ينبهر بمهارات مبابي ويضعه في مصاف أساطير ريال مدريد",
-   "link": "https://www.france24.com/ar/%D8%B1%D9%8A%D8%A7%D8%B6%D8%A9/20261210-%D8%AF%D9%88%D8%B1%D9%8A-%D8%A3%D8%A8%D8%B7%D8%A7%D9%84-%D8%A3%D9%88%D8%B1%D9%88%D8%A8%D8%A7-%D9%85%D9%88%D8%B1%D9%8A%D9%86%D9%8A%D9%88-%D9%8A%D9%86%D8%A8%D9%87%D8%B1-%D8%A8%D9%85%D9%87%D8%A7%D8%B1%D8%A7%D8%AA-%D9%85%D8%A8%D8%A7%D8%A8%D9%8A-%D9%88%D9%8A%D8%B6%D8%B9%D9%87-%D9%81%D9%8A-%D9%85%D8%B5%D8%A7%D9%81-%D8%A3%D8%B3%D8%A7%D8%B7%D9%8A%D8%B1-%D8%B1%D9%8A%D8%A7%D9%84-%D9%85%D8%AF%D8%B1%D9%8A%D8%AF",
-   "date": "2026-12-10T09:23:42+00:00",
    "pred": false
   },
   {
@@ -727,6 +727,14 @@
    "title": "La enfermería se mueve en La Rosaleda: tres altas contra el Racing",
    "link": "https://www.marca.com/futbol/malaga/2026/11/06/enfermeria-mueve-rosaleda-tres-altas-racing.html",
    "date": "2026-11-06T17:52:57+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "Will you beat our mega football nicknames quiz?",
+   "link": "https://www.bbc.co.uk/sport/football/articles/c4g4v4mm9r8o?at_medium=RSS&at_campaign=rss",
+   "date": "2026-08-14T07:00:44+00:00",
    "pred": false
   }
  ]

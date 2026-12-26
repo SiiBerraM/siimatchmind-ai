@@ -1,28 +1,300 @@
 {
- "updated": "2026-12-26T11:34:52.035014+00:00",
+ "updated": "2026-12-26T20:44:51.933008+00:00",
  "items": [
   {
    "lang": "en",
    "source": "The Guardian",
-   "title": "Aston Villa v Leeds United: Premier League – live",
-   "link": "https://www.theguardian.com/football/live/2026/dec/26/aston-villa-v-leeds-united-premier-league-live",
-   "date": "2026-12-26T11:15:19+00:00",
+   "title": "Newcastle United v Manchester City: Premier League – live",
+   "link": "https://www.theguardian.com/football/live/2026/dec/26/newcastle-united-v-manchester-city-premier-league-live",
+   "date": "2026-12-26T20:33:20+00:00",
    "pred": false
   },
   {
    "lang": "en",
-   "source": "The Guardian",
-   "title": "Boxing Day buildup, Roberto Fernández hints at Premier League move – matchday live",
-   "link": "https://www.theguardian.com/football/live/2026/dec/26/boxing-day-buildup-to-premier-league-championship-and-more-matchday-live",
-   "date": "2026-12-26T11:12:13+00:00",
+   "source": "BBC Sport",
+   "title": "Wide open title race & Ramsey decision - Aaron McLean's EFL takeaways",
+   "link": "https://www.bbc.co.uk/sport/football/articles/c5evvgmkw97zo?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-26T20:32:11+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "The referee 'panicked' - Iraola criticical over Hull equaliser",
+   "link": "https://www.bbc.co.uk/sport/football/videos/c3ewwx9d49nlo?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-26T20:22:07+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "Man Utd and Barcelona eye Mateta - Sunday's gossip",
+   "link": "https://www.bbc.co.uk/sport/football/articles/c5m22errnkdxo?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-26T20:21:21+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "Gomez unsure why he was asked to leave pitch",
+   "link": "https://www.bbc.co.uk/sport/football/videos/c6dxx90npvvdo?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-26T20:19:36+00:00",
    "pred": false
   },
   {
    "lang": "fr",
    "source": "L'Equipe",
-   "title": "Le Lorientais Noah Cadiou, joueur qui a parcouru le plus de kilomètres en Ligue 1",
-   "link": "https://www.lequipe.fr/Football/Actualites/Le-lorientais-noah-cadiou-joueur-qui-a-parcouru-le-plus-de-kilometres-en-ligue-1/1753255#at_medium=RSS_feeds",
-   "date": "2026-12-26T11:08:00+00:00",
+   "title": "Le directeur sportif du Bayer Leverkusen Simon Rolfes envisage de prêter Eliesse Ben Seghir cet hiver : « Il doit jouer »",
+   "link": "https://www.lequipe.fr/Football/Actualites/Le-directeur-sportif-du-bayer-leverkusen-simon-rolfes-envisage-de-preter-eliesse-ben-seghir-cet-hiver-il-doit-jouer/1753314#at_medium=RSS_feeds",
+   "date": "2026-12-26T20:08:01+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "The Guardian",
+   "title": "Premier League is tighter than ever but Guardiola’s perpetual revolution is missed | Jonathan Wilson",
+   "link": "https://www.theguardian.com/football/2026/dec/26/premier-league-tighter-than-ever-pep-guardiola-football",
+   "date": "2026-12-26T20:00:30+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "The Guardian",
+   "title": "Liverpool left fuming as John Egan earns Hull point with controversial equaliser",
+   "link": "https://www.theguardian.com/football/2026/dec/26/hull-liverpool-premier-league-match-report",
+   "date": "2026-12-26T19:41:09+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Jadon Sancho, Paul Pogba, Anthony Martial... Les joueurs libres de tout contrat qui pourraient animer le mercato d'hiver",
+   "link": "https://www.lequipe.fr/Football/Actualites/Sancho-pogba-martial-les-joueurs-libres-de-tout-contrat-qui-pourraient-animer-le-mercato-hivernal/1753149#at_medium=RSS_feeds",
+   "date": "2026-12-26T19:36:00+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "Ngumoha shines but Isak poor - player ratings for Hull v Liverpool",
+   "link": "https://www.bbc.co.uk/sport/football/articles/cm7886yxy2qpo?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-26T19:34:43+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Cherki sur le banc pour Newcastle-City",
+   "link": "https://www.lequipe.fr/Football/match-direct/championnat-d-angleterre/2026-2027/newcastle-manchester-city-live/691463#at_medium=RSS_feeds",
+   "date": "2026-12-26T19:34:00+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Rattrapé par Hull City, Liverpool reste au pied du podium de la Premier League",
+   "link": "https://www.lequipe.fr/Football/Actualites/Rattrape-par-hull-city-liverpool-reste-au-pied-du-podium-de-la-premier-league/1753311#at_medium=RSS_feeds",
+   "date": "2026-12-26T19:32:16+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "Rotherham apologise after music played as fan treated",
+   "link": "https://www.bbc.co.uk/sport/football/articles/c6vgg70ejvjlo?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-26T19:27:08+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "Rooney says Moyes criticism is unfair, but can he survive latest slump?",
+   "link": "https://www.bbc.co.uk/sport/football/articles/cw8rrj268mdpo?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-26T19:22:15+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "Pochettino wants Man Utd players to ignore transfer rumours",
+   "link": "https://www.bbc.co.uk/sport/football/articles/c6800v9kz447o?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-26T18:55:02+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "The Guardian",
+   "title": "Aluko proud of ‘fantastic’ players after managerless Ipswich hold Brentford",
+   "link": "https://www.theguardian.com/football/2026/dec/26/ipswich-brentford-premier-league-match-report",
+   "date": "2026-12-26T18:53:46+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Après le refus de Leonardo Bonucci, Lecce choisit Antonio Calabro pour le poste d'entraîneur",
+   "link": "https://www.lequipe.fr/Football/Actualites/Apres-le-refus-de-leonardo-bonucci-lecce-choisit-antonio-calabro-pour-le-poste-d-entraineur/1753309#at_medium=RSS_feeds",
+   "date": "2026-12-26T18:46:00+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Bien parti pour retrouver l'élite cinq ans après la faillite  : porté par le City Football Group, Palerme est en pleine renaissance",
+   "link": "https://www.lequipe.fr/Football/Article/Bien-parti-pour-retrouver-l-elite-cinq-ans-apres-la-faillite-porte-par-le-city-football-group-palerme-est-en-pleine-renaissance/1753277#at_medium=RSS_feeds",
+   "date": "2026-12-26T18:31:00+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Pochettino : «Les attentes sont énormes»",
+   "link": "https://www.lequipe.fr/Football/Video/Premier-league-pochettino-veut-des-joueurs-fort-mentalement-et-performant-des-leur-arrivee/20248295#at_medium=RSS_feeds",
+   "date": "2026-12-26T18:30:00+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Le but gag de Notts County en vidéo contre Cambridge en League One lors du Boxing Day",
+   "link": "https://www.lequipe.fr/Football/Actualites/Le-but-gag-de-notts-county-en-video-contre-cambridge-en-league-one-lors-du-boxing-day/1753298#at_medium=RSS_feeds",
+   "date": "2026-12-26T18:19:52+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "Performance made me proud - Ipswich  caretaker head coach Aluko",
+   "link": "https://www.bbc.co.uk/sport/football/videos/cm5yy3v4lk02o?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-26T18:08:37+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "Everton need to find way out of run we're in - Moyes",
+   "link": "https://www.bbc.co.uk/sport/football/videos/cr7885g9p498o?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-26T17:37:58+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "« Boire des bières, parler de tout et de rien et critiquer les choix du coach » : plongée au coeur de la « Pre-Match Pub Culture », l'incontournable rituel des supporters anglais",
+   "link": "https://www.lequipe.fr/Football/Article/-boire-des-bieres-parler-de-tout-et-de-rien-et-critiquer-les-choix-du-coach-plongee-au-coeur-de-la-pre-match-pub-culture-l-incontournable-rituel-des-supporters-anglais/1752888#at_medium=RSS_feeds",
+   "date": "2026-12-26T17:30:00+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "The Guardian",
+   "title": "Scottish roundup: Rangers crush Kilmarnock to go four points clear at top",
+   "link": "https://www.theguardian.com/football/2026/dec/26/scottish-roundup-celtic-motherwell-rangers-aberdeen",
+   "date": "2026-12-26T17:19:19+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "The Guardian",
+   "title": "Jack Hinshelwood double keeps Brighton riding high and Fulham in tailspin",
+   "link": "https://www.theguardian.com/football/2026/dec/26/fulham-brighton-premier-league-match-report",
+   "date": "2026-12-26T17:13:45+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "The Guardian",
+   "title": "Everton fans pile misery on Moyes as Sadiki ensures Sunderland win",
+   "link": "https://www.theguardian.com/football/2026/dec/26/everton-sunderland-premier-league-match-report",
+   "date": "2026-12-26T17:11:51+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "The Guardian",
+   "title": "Maddison rewards tenacious Spurs and extends Bournemouth’s lean run",
+   "link": "https://www.theguardian.com/football/2026/dec/26/tottenham-bournemouth-premier-league-match-report",
+   "date": "2026-12-26T17:11:09+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Tottenham retrouve le goût de la victoire mais a tremblé face à Bournemouth",
+   "link": "https://www.lequipe.fr/Football/Actualites/Tottenham-retrouve-le-gout-de-la-victoire-mais-a-tremble-face-a-bournemouth/1753287#at_medium=RSS_feeds",
+   "date": "2026-12-26T17:06:57+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Hull City - Liverpool : Barcola,  Gakpo et Van Dijk absents de la feuille de match, Wirtz sur le banc des Reds",
+   "link": "https://www.lequipe.fr/Football/Actualites/Hull-city-liverpool-barcola-gakpo-et-van-dijk-absents-de-la-feuille-de-match-wirtz-sur-le-banc-des-reds/1753286#at_medium=RSS_feeds",
+   "date": "2026-12-26T17:02:16+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Brighton surclasse Fulham et redevient provisoirement dauphin d'Arsenal en Premier League, Sunderland se donne de l'air dans la course au maintien",
+   "link": "https://www.lequipe.fr/Football/Actualites/Brighton-surclasse-fulham-et-redevient-provisoirement-dauphin-d-arsenal-en-premier-league-sunderland-se-donne-de-l-air-dans-la-course-au-maintien/1753285#at_medium=RSS_feeds",
+   "date": "2026-12-26T17:02:05+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "Garnacho wants to leave Villa in January - Emery",
+   "link": "https://www.bbc.co.uk/sport/football/articles/ckx22vxv7l0xo?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-26T16:51:39+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "'Absolute calamity' - where does Gruev rank in list of shocking own goals?",
+   "link": "https://www.bbc.co.uk/sport/football/articles/cmvggpk43q1vo?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-26T16:28:27+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Contrairement aux rumeurs venues d'Espagne, Ferran Torres est heureux et bien en place au PSG",
+   "link": "https://www.lequipe.fr/Football/Article/Contrairement-aux-rumeurs-venues-d-espagne-ferran-torres-est-heureux-et-bien-en-place-au-psg/1753180#at_medium=RSS_feeds",
+   "date": "2026-12-26T15:55:00+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "The Guardian",
+   "title": "Manchester United’s tussle with Forest a ‘must-win’, says Pochettino",
+   "link": "https://www.theguardian.com/football/2026/dec/26/manchester-united-forest-must-win-pochettino-premier-league",
+   "date": "2026-12-26T15:14:46+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "The Guardian",
+   "title": "Gruev’s comedy long-range own goal sinks Leeds as Aston Villa extend unbeaten run",
+   "link": "https://www.theguardian.com/football/2026/dec/26/aston-villa-leeds-premier-league-match-report",
+   "date": "2026-12-26T14:49:08+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Aston Villa fait la loi face à Leeds en Premier League",
+   "link": "https://www.lequipe.fr/Football/Actualites/Aston-villa-fait-la-loi-face-a-leeds-en-premier-league/1753268#at_medium=RSS_feeds",
+   "date": "2026-12-26T14:34:42+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Plus de repos, moins d'incertitudes, pas d'affiches : en Angleterre, le Boxing Day évolue avec son temps",
+   "link": "https://www.lequipe.fr/Football/Article/Plus-de-repos-moins-d-incertitudes-pas-d-affiches-en-angleterre-le-boxing-day-evolue-avec-son-temps/1753107#at_medium=RSS_feeds",
+   "date": "2026-12-26T14:20:00+00:00",
    "pred": false
   },
   {
@@ -31,54 +303,6 @@
    "title": "المغرب يزاحم كبار كرة القدم العالمية في حصيلة النقاط الخاصة بسنة 2026",
    "link": "https://www.hespress.com/%d8%a7%d9%84%d9%85%d8%ba%d8%b1%d8%a8-%d9%8a%d8%b2%d8%a7%d8%ad%d9%85-%d9%83%d8%a8%d8%a7%d8%b1-%d9%83%d8%b1%d8%a9-%d8%a7%d9%84%d9%82%d8%af%d9%85-%d8%a7%d9%84%d8%b9%d8%a7%d9%84%d9%85%d9%8a%d8%a9-%d9%81-1861724.html",
    "date": "2026-12-26T11:00:17+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Jadon Sancho, Paul Pogba, Anthony Martial... Les joueurs libres de tout contrat qui pourraient animer le mercato d'hiver",
-   "link": "https://www.lequipe.fr/Football/Actualites/Sancho-pogba-martial-les-joueurs-libres-de-tout-contrat-qui-pourraient-animer-le-mercato-hivernal/1753149#at_medium=RSS_feeds",
-   "date": "2026-12-26T10:20:00+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Le détail des votes de l'équipe type de Ligue 1 2026 : le PSG à un joueur du Grand Chelem",
-   "link": "https://www.lequipe.fr/Football/Actualites/Le-detail-des-votes-de-l-equipe-type-de-ligue-1-2026-le-psg-a-un-joueur-du-grand-chelem/1753188#at_medium=RSS_feeds",
-   "date": "2026-12-26T10:11:00+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "United dernier du Championnat, City sous la menace de sanctions : à Manchester, le Boxing Day de l'angoisse",
-   "link": "https://www.lequipe.fr/Football/Article/United-dernier-du-championnat-city-sous-la-menace-de-sanctions-a-manchester-le-boxing-day-de-l-angoisse/1753112#at_medium=RSS_feeds",
-   "date": "2026-12-26T10:05:00+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "The Guardian",
-   "title": "Unregulated gambling firms to be banned from sponsoring Premier League clubs",
-   "link": "https://www.theguardian.com/society/2026/dec/26/unregulated-gambling-firms-to-be-banned-from-sponsoring-premier-league-clubs",
-   "date": "2026-12-26T09:00:17+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Les sociétés de jeux non autorisées ne pourront plus sponsoriser des clubs de Premier League à partir d'août 2027",
-   "link": "https://www.lequipe.fr/Football/Actualites/Les-societes-de-jeux-non-autorisees-ne-pourront-plus-sponsoriser-des-clubs-de-premier-league-a-partir-d-aout-2027/1753246#at_medium=RSS_feeds",
-   "date": "2026-12-26T09:00:03+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Pourquoi le Boxing Day fait-il son retour cette année ?",
-   "link": "https://www.lequipe.fr/Football/Video/Premier-league-pourquoi-le-boxing-day-fait-son-retour-cette-annee/20248267#at_medium=RSS_feeds",
-   "date": "2026-12-26T08:37:00+00:00",
    "pred": false
   },
   {
@@ -92,97 +316,9 @@
   {
    "lang": "en",
    "source": "BBC Sport",
-   "title": "'Now it looks a bit spicy' - Hart on keepers, tears and trophies",
-   "link": "https://www.bbc.co.uk/sport/football/articles/cmdx1w7r5p7wo?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-26T08:27:40+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Pascal Jansen remplace Giovanni Van Bronckhorst au poste d'entraîneur du Feyenoord Rotterdam",
-   "link": "https://www.lequipe.fr/Football/Actualites/Pascal-jansen-remplace-giovanni-van-bronckhorst-au-poste-d-entraineur-du-feyenoord-rotterdam/1753241#at_medium=RSS_feeds",
-   "date": "2026-12-26T08:07:38+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Comparez votre équipe type de la Ligue 1 de l'année 2026 avec celle de « L'Équipe »",
-   "link": "https://www.lequipe.fr/Football/Actualites/Comparez-votre-equipe-type-de-la-ligue-1-de-l-annee-2026-avec-celle-de-l-equipe/1753185#at_medium=RSS_feeds",
-   "date": "2026-12-26T08:00:00+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "66 buts en 10 matches... Le Boxing Day qui fait date",
-   "link": "https://www.lequipe.fr/Football/Video/Premier-league-66-buts-en-10-matches-le-boxing-day-qui-fait-date/20247882#at_medium=RSS_feeds",
-   "date": "2026-12-26T08:00:00+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "À quelle heure et sur quelle chaîne voir Newcastle-Manchester City en Premier League ?",
-   "link": "https://www.lequipe.fr/Football/Actualites/A-quelle-heure-et-sur-quelle-chaine-voir-newcastle-manchester-city-en-premier-league/1752716#at_medium=RSS_feeds",
-   "date": "2026-12-26T07:40:00+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "À quelle heure et sur quelle chaîne voir Hull City-Liverpool en Premier League ?",
-   "link": "https://www.lequipe.fr/Football/Actualites/A-quelle-heure-et-sur-quelle-chaine-voir-hull-city-liverpool-en-premier-league/1752715#at_medium=RSS_feeds",
-   "date": "2026-12-26T07:25:00+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "À quelle heure et sur quelle chaîne voir Aston Villa-Leeds en Premier League ?",
-   "link": "https://www.lequipe.fr/Football/Actualites/A-quelle-heure-et-sur-quelle-chaine-voir-aston-villa-leeds-en-premier-league/1752713#at_medium=RSS_feeds",
-   "date": "2026-12-26T07:00:00+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "À quelle heure et sur quelle chaîne voir les matches du Boxing Day en Premier League ?",
-   "link": "https://www.lequipe.fr/Football/Actualites/A-quelle-heure-et-sur-quelle-chaine-voir-les-matches-du-boxing-day-en-premier-league/1752714#at_medium=RSS_feeds",
-   "date": "2026-12-26T06:50:00+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "Who am I? Plus today's other quizzes",
-   "link": "https://www.bbc.co.uk/sport/football/articles/cm7448219y40o?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-26T06:27:25+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "BBC Sport",
    "title": "The reasons behind Liverpool's curious running stats",
    "link": "https://www.bbc.co.uk/sport/football/articles/cx8ddj6vj82no?at_medium=RSS&at_campaign=rss",
    "date": "2026-12-26T06:25:23+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "Unlicensed betting sponsors to be banned from Premier League",
-   "link": "https://www.bbc.co.uk/sport/football/articles/cr5yyxjyqgppo?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-26T06:07:10+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Plus de repos, moins d'incertitudes, pas d'affiches : en Angleterre, le Boxing Day évolue avec son temps",
-   "link": "https://www.lequipe.fr/Football/Article/Plus-de-repos-moins-d-incertitudes-pas-d-affiches-en-angleterre-le-boxing-day-evolue-avec-son-temps/1753107#at_medium=RSS_feeds",
-   "date": "2026-12-26T04:50:00+00:00",
    "pred": false
   },
   {
@@ -191,126 +327,6 @@
    "title": "لاعبو الفتح يتضامنون مع أسرة الفردوسي",
    "link": "https://www.hespress.com/%d9%84%d8%a7%d8%b9%d8%a8%d9%88-%d8%a7%d9%84%d9%81%d8%aa%d8%ad-%d9%8a%d8%aa%d8%b6%d8%a7%d9%85%d9%86%d9%88%d9%86-%d9%85%d8%b9-%d8%a3%d8%b3%d8%b1%d8%a9-%d8%a7%d9%84%d9%81%d8%b1%d8%af%d9%88%d8%b3%d9%8a-1861649.html",
    "date": "2026-12-26T00:02:59+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Raphinha estime qu'atteindre la barre des 50 buts en Liga comme Lionel Messi en 2011-2012 « ne serait pas fou »",
-   "link": "https://www.lequipe.fr/Football/Actualites/Raphinha-estime-qu-atteindre-la-barre-des-50-buts-en-liga-comme-lionel-messi-en-2011-2012-ne-serait-pas-fou/1753229#at_medium=RSS_feeds",
-   "date": "2026-12-25T22:36:16+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "The Guardian",
-   "title": "De Zerbi says Tottenham must spend in January to keep up with competition",
-   "link": "https://www.theguardian.com/football/2026/dec/25/de-zerbi-says-tottenham-must-spend-in-january-to-keep-up-with-competition",
-   "date": "2026-12-25T22:30:05+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "The Guardian",
-   "title": "United in struggle: how Lausanne, another Ineos club, also sit rock bottom",
-   "link": "https://www.theguardian.com/football/2026/dec/25/united-in-struggle-how-lausanne-another-ineos-club-also-sit-rock-bottom",
-   "date": "2026-12-25T22:30:04+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "66 goals in 10 games - the most remarkable day in English football history?",
-   "link": "https://www.bbc.co.uk/sport/football/articles/cm4gny51z92yo?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-25T12:02:24+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "The Guardian",
-   "title": "How Sam Bartram was lost in the Christmas Day fog at Stamford Bridge",
-   "link": "https://www.theguardian.com/football/2026/dec/25/sam-bartram-christmas-day-football-fog-charlton-chelsea",
-   "date": "2026-12-25T11:00:51+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "The Guardian",
-   "title": "Aaron Ramsey is Bristol City’s top target after impressive start to managerial career",
-   "link": "https://www.theguardian.com/football/2026/dec/25/aaron-ramsey-bristol-city-top-target-manager-oxford",
-   "date": "2026-12-25T08:00:49+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "The Guardian",
-   "title": "‘That’s why we’re everyone’s second team’: Premier League fans assess the season so far",
-   "link": "https://www.theguardian.com/football/2026/dec/25/thats-why-were-everyones-second-team-premier-league-fans-assess-the-season-so-far",
-   "date": "2026-12-25T08:00:48+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "Who will be football's winners and losers in 2027? BBC Sport predictions",
-   "link": "https://www.bbc.co.uk/sport/football/articles/c6pqr0xz1zzeo?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-24T23:02:45+00:00",
-   "pred": true
-  },
-  {
-   "lang": "ar",
-   "source": "Hespress Sport",
-   "title": "ديربي مثير .. الرجاء يخطف فوزا قاتلا من الوداد بثلاثة أهداف لهدفين",
-   "link": "https://www.hespress.com/%d8%af%d9%8a%d8%b1%d8%a8%d9%8a-%d9%85%d8%ab%d9%8a%d8%b1-%d8%a7%d9%84%d8%b1%d8%ac%d8%a7%d8%a1-%d9%8a%d8%ae%d8%b7%d9%81-%d9%81%d9%88%d8%b2%d8%a7-%d9%82%d8%a7%d8%aa%d9%84%d8%a7-%d9%85%d9%86-%d8%a7-1861104.html",
-   "date": "2026-12-24T20:11:08+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "The Guardian",
-   "title": "Premier League: 10 things to look out for this weekend",
-   "link": "https://www.theguardian.com/football/2026/dec/24/premier-league-10-things-to-look-out-for-this-weekend",
-   "date": "2026-12-24T20:00:32+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "'Four years of highs and lows' - Richarlison leaves Spurs in £10m deal",
-   "link": "https://www.bbc.co.uk/sport/football/articles/cwd00g71kdk4o?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-24T16:25:39+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "Sutton's predictions v Everything Everything drummer Michael Spearman",
-   "link": "https://www.bbc.co.uk/sport/football/articles/cme33101z2pzo?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-24T13:56:24+00:00",
-   "pred": true
-  },
-  {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "Barry to remain with England as Ipswich move off",
-   "link": "https://www.bbc.co.uk/sport/football/articles/c674480gm220o?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-24T12:59:24+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "The Guardian",
-   "title": "Moving the Goalposts | Brighton plot landmark women’s stadium with hope that ‘others follow suit’",
-   "link": "https://www.theguardian.com/football/2026/dec/24/brighton-womens-stadium-moving-the-goalposts-newsletter",
-   "date": "2026-12-24T12:17:26+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "Quiz: Can you guess our EFL festive footballers XI?",
-   "link": "https://www.bbc.co.uk/sport/football/articles/c6y00r7e4pkdo?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-24T12:12:02+00:00",
    "pred": false
   },
   {
@@ -359,6 +375,14 @@
    "title": "إسبانيا: تأكيد إدانة رئيس اتحاد كرة القدم السابق لويس روبياليس بتهمة الاعتداء الجنسي",
    "link": "https://www.france24.com/ar/%D8%B1%D9%8A%D8%A7%D8%B6%D8%A9/20261222-%D8%A5%D8%B3%D8%A8%D8%A7%D9%86%D9%8A%D8%A7-%D8%A5%D8%AF%D8%A7%D9%86%D8%A9-%D8%B1%D8%A6%D9%8A%D8%B3-%D8%A7%D8%AA%D8%AD%D8%A7%D8%AF-%D9%83%D8%B1%D8%A9-%D8%A7%D9%84%D9%82%D8%AF%D9%85-%D8%B3%D8%A7%D8%A8%D9%82-%D9%84%D9%88%D9%8A%D8%B3-%D8%B1%D9%88%D8%A8%D9%8A%D8%A7%D9%84%D9%8A%D8%B3-%D8%A7%D8%B9%D8%AA%D8%AF%D8%A7%D8%A1-%D8%AC%D9%86%D8%B3%D9%8A",
    "date": "2026-12-22T12:46:30+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "Alysson double helps 10-man Villa beat Chelsea to extend unbeaten run",
+   "link": "https://www.bbc.co.uk/sport/football/videos/cxj05vve9lr1o?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-21T22:52:40+00:00",
    "pred": false
   },
   {
@@ -711,38 +735,6 @@
    "title": "La enfermería se mueve en La Rosaleda: tres altas contra el Racing",
    "link": "https://www.marca.com/futbol/malaga/2026/11/06/enfermeria-mueve-rosaleda-tres-altas-racing.html",
    "date": "2026-11-06T17:52:57+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "The Unpromotables: Germany's league champions who can't go up",
-   "link": "https://www.bbc.co.uk/sport/football/articles/cmj4jr2vgx0ko?at_medium=RSS&at_campaign=rss",
-   "date": "2026-10-02T06:37:49+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "Life as a Wag in the transfer window",
-   "link": "https://www.bbc.co.uk/sport/football/articles/cx2jpgj24vlo?at_medium=RSS&at_campaign=rss",
-   "date": "2026-08-08T05:15:34+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "The country that doesn't play football... yet",
-   "link": "https://www.bbc.co.uk/sport/football/articles/c5y03dermmeo?at_medium=RSS&at_campaign=rss",
-   "date": "2026-07-21T05:47:13+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "How Cornish miners brought football to Mexico",
-   "link": "https://www.bbc.co.uk/sport/football/articles/cx21q453l4jo?at_medium=RSS&at_campaign=rss",
-   "date": "2026-06-02T05:28:25+00:00",
    "pred": false
   }
  ]

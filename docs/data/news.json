@@ -1,20 +1,84 @@
 {
- "updated": "2026-12-27T11:47:23.127282+00:00",
+ "updated": "2026-12-27T21:23:21.643001+00:00",
  "items": [
   {
    "lang": "en",
+   "source": "BBC Sport",
+   "title": "Rashford ends two-year wait for Man Utd goal - but no corner turned yet",
+   "link": "https://www.bbc.co.uk/sport/football/articles/cqn44m149vjro?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-27T21:11:37+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
    "source": "The Guardian",
-   "title": "Manchester United v Nottingham Forest buildup, Palace host Arsenal – matchday live",
-   "link": "https://www.theguardian.com/football/live/2026/dec/27/manchester-united-v-nottingham-forest-buildup-palace-host-arsenal-matchday-live",
-   "date": "2026-12-27T11:29:46+00:00",
+   "title": "Crystal Palace 1-1 Arsenal: Premier League – live reaction",
+   "link": "https://www.theguardian.com/football/live/2026/dec/27/crystal-palace-v-arsenal-premier-league-live",
+   "date": "2026-12-27T21:10:58+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "Disasi defiant, Tzolis struggles - Palace v Arsenal ratings",
+   "link": "https://www.bbc.co.uk/sport/football/articles/cr744enppxeeo?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-27T21:09:17+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "« Nous ne voulons pas d'un nouveau stade, on veut de nouveaux actionnaires » : les supporters de Manchester United ont manifesté leur colère",
+   "link": "https://www.lequipe.fr/Football/Article/-nous-ne-voulons-pas-d-un-nouveau-stade-on-veut-de-nouveaux-actionnaires-les-supporters-de-manchester-united-ont-manifeste-leur-colere/1753426#at_medium=RSS_feeds",
+   "date": "2026-12-27T20:54:48+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "Inter weigh up Donnarumma move  - Monday's gossip",
+   "link": "https://www.bbc.co.uk/sport/football/articles/c65yyd0nne8no?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-27T20:48:13+00:00",
    "pred": false
   },
   {
    "lang": "ar",
    "source": "Hespress Sport",
-   "title": "\"البريميرليغ\" يستقبل أول مدرب إفريقي",
-   "link": "https://www.hespress.com/%d8%a7%d9%84%d8%a8%d8%b1%d9%8a%d9%85%d9%8a%d8%b1%d9%84%d9%8a%d8%ba-%d9%8a%d8%b3%d8%aa%d9%82%d8%a8%d9%84-%d8%a3%d9%88%d9%84-%d9%85%d8%af%d8%b1%d8%a8-%d8%a5%d9%81%d8%b1%d9%8a%d9%82%d9%8a-1862314.html",
-   "date": "2026-12-27T11:21:51+00:00",
+   "title": "تصنيف يمنح اللاعبين المغاربة تسهيلات إضافية للاحتراف في إنجلترا",
+   "link": "https://www.hespress.com/%d8%aa%d8%b5%d9%86%d9%8a%d9%81-%d9%8a%d9%85%d9%86%d8%ad-%d8%a7%d9%84%d9%84%d8%a7%d8%b9%d8%a8%d9%8a%d9%86-%d8%a7%d9%84%d9%85%d8%ba%d8%a7%d8%b1%d8%a8%d8%a9-%d8%aa%d8%b3%d9%87%d9%8a%d9%84%d8%a7%d8%aa-1862589.html",
+   "date": "2026-12-27T20:35:39+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Greenwood, Balerdi, Pavard, Aubameyang... Que deviennent les joueurs partis de l'OM l'été dernier ?",
+   "link": "https://www.lequipe.fr/Football/Actualites/Greenwood-balerdi-pavard-aubameyang-que-deviennent-les-joueurs-partis-de-l-om-l-ete-dernier/1753369#at_medium=RSS_feeds",
+   "date": "2026-12-27T20:31:00+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "'I hate myself today' - Glasner 'upset' at Man Utd goals",
+   "link": "https://www.bbc.co.uk/sport/football/articles/cwx225xx1xljo?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-27T20:11:58+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Mikel Arteta sur la défaite d'Arsenal face au PSG en finale de Ligue des champions : « le moment le plus douloureux que j'ai vécu »",
+   "link": "https://www.lequipe.fr/Football/Actualites/Mikel-arteta-sur-la-defaite-d-arsenal-face-au-psg-en-finale-de-ligue-des-champions-le-moment-le-plus-douloureux-que-j-ai-vecu/1753431#at_medium=RSS_feeds",
+   "date": "2026-12-27T19:58:26+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Les totems du foot anglais (2/5) : malgré le coût du papier et l'hégémonie des écrans, les fanzines résistent autour des stades",
+   "link": "https://www.lequipe.fr/Football/Article/Les-totems-du-foot-anglais-1-5-malgre-le-cout-du-papier-et-l-hegemonie-des-ecrans-les-fanzines-resistent-autour-des-stades/1752101#at_medium=RSS_feeds",
+   "date": "2026-12-27T19:56:00+00:00",
    "pred": false
   },
   {
@@ -22,71 +86,135 @@
    "source": "L'Equipe",
    "title": "Il était une fois Frosinone, le promu sans complexe qui rend fiers ses supporters, enthousiasme la Serie A et rêve de goûter à l'Europe",
    "link": "https://www.lequipe.fr/Football/Article/Il-etait-une-fois-frosinone-le-promu-sans-complexe-qui-rend-fiers-ses-supporters-enthousiasme-la-serie-a-et-reve-de-gouter-a-l-europe/1753325#at_medium=RSS_feeds",
-   "date": "2026-12-27T10:25:00+00:00",
+   "date": "2026-12-27T19:41:00+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "The Guardian",
+   "title": "Freedom and desire: Pochettino instils new belief in Manchester United attack | Will Unwin",
+   "link": "https://www.theguardian.com/football/2026/dec/27/freedom-and-desire-pochettino-instills-new-belief-in-manchester-united-attack",
+   "date": "2026-12-27T19:37:18+00:00",
+   "pred": false
+  },
+  {
+   "lang": "ar",
+   "source": "Hespress Sport",
+   "title": "نتائج القسم الثاني لكرة القدم بالمغرب",
+   "link": "https://www.hespress.com/%d9%86%d8%aa%d8%a7%d8%a6%d8%ac-%d8%a7%d9%84%d9%82%d8%b3%d9%85-%d8%a7%d9%84%d8%ab%d8%a7%d9%86%d9%8a-%d9%84%d9%83%d8%b1%d8%a9-%d8%a7%d9%84%d9%82%d8%af%d9%85-%d8%a8%d8%a7%d9%84%d9%85%d8%ba%d8%b1%d8%a8-33-1862513.html",
+   "date": "2026-12-27T19:32:15+00:00",
    "pred": false
   },
   {
    "lang": "fr",
    "source": "L'Equipe",
-   "title": "Yan Diomandé bousculé, Didier Drogba danseur lors de méga-concerts à Abidjan",
-   "link": "https://www.lequipe.fr/Football/Actualites/Yan-diomande-bouscule-didier-drogba-danseur-lors-de-mega-concerts-a-abidjan/1753374#at_medium=RSS_feeds",
-   "date": "2026-12-27T10:18:28+00:00",
+   "title": "Oliver Glasner dépité après la défaite de Nottingham Forest à Manchester United : « Je me déteste »",
+   "link": "https://www.lequipe.fr/Football/Actualites/Oliver-glasner-depite-apres-la-defaite-de-nottingham-forest-a-manchester-united-je-me-deteste/1753423#at_medium=RSS_feeds",
+   "date": "2026-12-27T19:24:42+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "The Guardian",
+   "title": "Manchester United off bottom after Tielemans and Rashford floor Nottingham Forest",
+   "link": "https://www.theguardian.com/football/2026/dec/27/manchester-united-nottingham-forest-premier-league-match-report",
+   "date": "2026-12-27T18:40:31+00:00",
    "pred": false
   },
   {
    "lang": "fr",
    "source": "L'Equipe",
-   "title": "Avec Ipswich, Sone Aluko est devenu le premier entraîneur africain de l'histoire à diriger une équipe de Premier League",
-   "link": "https://www.lequipe.fr/Football/Actualites/Avec-ipswich-sone-aluko-est-devenu-le-premier-entraineur-africain-de-l-histoire-a-diriger-une-equipe-de-premier-league/1753372#at_medium=RSS_feeds",
-   "date": "2026-12-27T10:17:08+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "« Cauchemar », « catastrophique », « calamiteux » : les médias anglais étrillent Gianluigi Donnarumma après sa nouvelle bévue",
-   "link": "https://www.lequipe.fr/Football/Actualites/-cauchemar-catastrophique-calamiteux-les-medias-anglais-etrillent-gianluigi-donnarumma-apres-sa-nouvelle-bevue/1753365#at_medium=RSS_feeds",
-   "date": "2026-12-27T09:40:37+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "« On ne peut pas continuer à concéder des buts bêtes comme ça » : malgré la victoire de Manchester City à Newcastle, les erreurs à répétition de Gianluigi Donnarumma font débat",
-   "link": "https://www.lequipe.fr/Football/Article/-on-ne-peut-pas-continuer-a-conceder-des-buts-betes-comme-ca-malgre-la-victoire-de-manchester-city-a-newcastle-les-erreurs-a-repetition-de-gianluigi-donnarumma-font-debat/1753351#at_medium=RSS_feeds",
-   "date": "2026-12-27T09:08:00+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Et si des footballeurs jouaient à « Loups Garous » ?",
-   "link": "https://www.lequipe.fr/Football/Video/Extra-medias-et-si-des-footballeurs-jouaient-a-loups-garous/20247923#at_medium=RSS_feeds",
-   "date": "2026-12-27T09:00:00+00:00",
+   "title": "Vainqueur de Nottingham Forest, Manchester United quitte la dernière place et sort provisoirement de la zone rouge en Premier League",
+   "link": "https://www.lequipe.fr/Football/Actualites/Vainqueur-de-nottingham-forest-manchester-united-quitte-la-derniere-place-et-sort-provisoirement-de-la-zone-rouge-en-premier-league/1753419#at_medium=RSS_feeds",
+   "date": "2026-12-27T18:27:15+00:00",
    "pred": false
   },
   {
    "lang": "en",
    "source": "BBC Sport",
-   "title": "Five WSL players we should all know about for 2027",
-   "link": "https://www.bbc.co.uk/sport/football/articles/c3x228dq14n7o?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-27T08:35:14+00:00",
+   "title": "A rare win - but who rated highest for Man Utd against Nottm Forest?",
+   "link": "https://www.bbc.co.uk/sport/football/articles/cwyvv44ddpyqo?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-27T18:24:04+00:00",
    "pred": false
   },
   {
    "lang": "fr",
    "source": "L'Equipe",
-   "title": "À quelle heure et sur quelle chaîne voir Crystal Palace - Arsenal en Premier League ?",
-   "link": "https://www.lequipe.fr/Football/Actualites/A-quelle-heure-et-sur-quelle-chaine-voir-crystal-palace-arsenal-en-premier-league/1752727#at_medium=RSS_feeds",
-   "date": "2026-12-27T07:10:00+00:00",
+   "title": "Xabi Alonso demande des excuses de la part de Wesley Fofana",
+   "link": "https://www.lequipe.fr/Football/Video/Premier-league-chelsea-xabi-alonso-demande-des-excuses-de-la-part-de-wesley-fofana/20248332#at_medium=RSS_feeds",
+   "date": "2026-12-27T18:19:00+00:00",
    "pred": false
   },
   {
    "lang": "fr",
    "source": "L'Equipe",
-   "title": "Bien parti pour retrouver l'élite cinq ans après la faillite  : porté par le City Football Group, Palerme est en pleine renaissance",
-   "link": "https://www.lequipe.fr/Football/Article/Bien-parti-pour-retrouver-l-elite-cinq-ans-apres-la-faillite-porte-par-le-city-football-group-palerme-est-en-pleine-renaissance/1753277#at_medium=RSS_feeds",
-   "date": "2026-12-27T07:04:00+00:00",
+   "title": "Marcus Rashford fait le break face à Nottingham Forest d'une frappe sublime",
+   "link": "https://www.lequipe.fr/Football/Actualites/Marcus-rashford-fait-le-break-face-a-nottingham-forest-d-une-frappe-sublime/1753415#at_medium=RSS_feeds",
+   "date": "2026-12-27T18:15:22+00:00",
+   "pred": false
+  },
+  {
+   "lang": "ar",
+   "source": "Hespress Sport",
+   "title": "بهدفين مقابل هدف واحد .. أمل تزنيت يذيق الرجاء الرياضي مرارة الهزيمة",
+   "link": "https://www.hespress.com/%d8%a8%d9%87%d8%af%d9%81%d9%8a%d9%86-%d9%85%d9%82%d8%a7%d8%a8%d9%84-%d9%87%d8%af%d9%81-%d9%88%d8%a7%d8%ad%d8%af-%d8%a3%d9%85%d9%84-%d8%aa%d8%b2%d9%86%d9%8a%d8%aa-%d9%8a%d8%b0%d9%8a%d9%82-%d8%a7-1862491.html",
+   "date": "2026-12-27T18:09:36+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "'Lethal' Joao Pedro returns in style - did Rogers predict it with FPL reveal?",
+   "link": "https://www.bbc.co.uk/sport/football/articles/cwm221j3nvvjo?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-27T18:07:23+00:00",
+   "pred": true
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "« From North to South », instantanés d'Angleterre du nord au sud : entre Newcastle et Manchester, des terrains de foot partout et surtout là où on ne les attend pas...",
+   "link": "https://www.lequipe.fr/Football/Actualites/-from-north-to-south-instantanes-d-angleterre-du-nord-au-sud-entre-newcastle-et-manchester-des-terrains-de-foot-partout-et-surtout-la-ou-on-ne-les-attend-pas/1753404#at_medium=RSS_feeds",
+   "date": "2026-12-27T17:08:53+00:00",
+   "pred": false
+  },
+  {
+   "lang": "ar",
+   "source": "Hespress Sport",
+   "title": "عمولات وكلاء اللاعبين .. إمبراطورية مالية خلف كواليس كرة القدم",
+   "link": "https://www.hespress.com/%d8%b9%d9%85%d9%88%d9%84%d8%a7%d8%aa-%d9%88%d9%83%d9%84%d8%a7%d8%a1-%d8%a7%d9%84%d9%84%d8%a7%d8%b9%d8%a8%d9%8a%d9%86-%d8%a5%d9%85%d8%a8%d8%b1%d8%a7%d8%b7%d9%88%d8%b1%d9%8a%d8%a9-%d9%85%d8%a7%d9%84-1862359.html",
+   "date": "2026-12-27T17:00:09+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "L'ancien milieu de terrain espagnol Jonathan Valle sera jugé pour trafic de drogue en février",
+   "link": "https://www.lequipe.fr/Football/Actualites/L-ancien-milieu-de-terrain-espagnol-jonathan-valle-sera-juge-pour-trafic-de-drogue-en-fevrier/1753401#at_medium=RSS_feeds",
+   "date": "2026-12-27T16:41:30+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "Hearts find a way amid derby bedlam as Hibs' troubles laid bare",
+   "link": "https://www.bbc.co.uk/sport/football/articles/crpddx49058zo?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-27T16:20:12+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "The Guardian",
+   "title": "João Pedro hits hat-trick but succumbs to injury again as Chelsea beat Coventry",
+   "link": "https://www.theguardian.com/football/2026/dec/27/coventry-chelsea-premier-league-match-report",
+   "date": "2026-12-27T16:07:39+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Auteur d'un triplé, le revenant Joao Pedro porte Chelsea à Coventry en Premier League",
+   "link": "https://www.lequipe.fr/Football/Actualites/Auteur-d-un-triple-le-revenant-joao-pedro-porte-chelsea-a-coventry-en-premier-league/1753396#at_medium=RSS_feeds",
+   "date": "2026-12-27T15:57:20+00:00",
    "pred": false
   },
   {
@@ -94,39 +222,31 @@
    "source": "L'Equipe",
    "title": "« Boire des bières, parler de tout et de rien et critiquer les choix du coach » : plongée au coeur de la « Pre-Match Pub Culture », l'incontournable rituel des supporters anglais",
    "link": "https://www.lequipe.fr/Football/Article/-boire-des-bieres-parler-de-tout-et-de-rien-et-critiquer-les-choix-du-coach-plongee-au-coeur-de-la-pre-match-pub-culture-l-incontournable-rituel-des-supporters-anglais/1752888#at_medium=RSS_feeds",
-   "date": "2026-12-27T06:22:00+00:00",
+   "date": "2026-12-27T15:55:00+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Aux abords d'Old Trafford, des fans appellent au boycott avant Manchester United - Nottingham Forest",
+   "link": "https://www.lequipe.fr/Football/Actualites/Aux-abords-d-old-trafford-des-fans-appellent-au-boycott-avant-manchester-united-nottingham-forest/1753395#at_medium=RSS_feeds",
+   "date": "2026-12-27T15:53:36+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "« On ne peut pas continuer à concéder des buts bêtes comme ça » : malgré la victoire de Manchester City à Newcastle, les erreurs à répétition de Gianluigi Donnarumma font débat",
+   "link": "https://www.lequipe.fr/Football/Article/-on-ne-peut-pas-continuer-a-conceder-des-buts-betes-comme-ca-malgre-la-victoire-de-manchester-city-a-newcastle-les-erreurs-a-repetition-de-gianluigi-donnarumma-font-debat/1753351#at_medium=RSS_feeds",
+   "date": "2026-12-27T15:10:00+00:00",
    "pred": false
   },
   {
    "lang": "en",
-   "source": "BBC Sport",
-   "title": "Who am I? Plus today's other quizzes",
-   "link": "https://www.bbc.co.uk/sport/football/articles/c6kggnredy42o?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-27T06:21:42+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Pendant les fêtes, Arsenal va dormir à la maison et tenter de retrouver des couleurs en Premier League",
-   "link": "https://www.lequipe.fr/Football/Article/Pendant-les-fetes-arsenal-va-dormir-a-la-maison-et-tenter-de-retrouver-des-couleurs/1753272#at_medium=RSS_feeds",
-   "date": "2026-12-27T05:30:00+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "À Coventry, Frank Lampard cherche encore à se faire un nom en tant qu'entraîneur : « Maintenant, il est prêt »",
-   "link": "https://www.lequipe.fr/Football/Article/A-coventry-frank-lampard-cherche-encore-a-se-faire-un-nom-en-tant-qu-entraineur-maintenant-il-est-pret/1753227#at_medium=RSS_feeds",
-   "date": "2026-12-27T04:55:00+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Ils ont coupé le son (5/5) : brutalement isolé du milieu du foot après une carrière de joueur et de consultant, l'insaisissable Franck Sauzée",
-   "link": "https://www.lequipe.fr/Medias/Article/Ils-ont-coupe-le-son-5-5-brutalement-isole-du-milieu-du-foot-apres-une-carriere-de-joueur-et-de-consultant-l-insaisissable-franck-sauzee/1752234#at_medium=RSS_feeds",
-   "date": "2026-12-27T04:30:00+00:00",
+   "source": "The Guardian",
+   "title": "Scottish roundup: Altena free-kick takes Edinburgh derby spoils as Hearts beat Hibs",
+   "link": "https://www.theguardian.com/football/2026/dec/26/scottish-roundup-celtic-motherwell-rangers-aberdeen",
+   "date": "2026-12-27T14:47:35+00:00",
    "pred": false
   },
   {
@@ -135,22 +255,6 @@
    "title": "Another 'huge mistake' - even Maresca says Donnarumma may need rest",
    "link": "https://www.bbc.co.uk/sport/articles/cv366e94dpn1o?at_medium=RSS&at_campaign=rss",
    "date": "2026-12-26T23:41:23+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Unai Emery annonce qu'Alejandro Garnacho veut quitter Aston Villa",
-   "link": "https://www.lequipe.fr/Football/Actualites/Unai-emery-annonce-qu-alejandro-garnacho-veut-quitter-aston-villa/1753344#at_medium=RSS_feeds",
-   "date": "2026-12-26T23:05:22+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "« From North to South », instantanés d'Angleterre du nord au sud : El Lassico, une affiche qui attire l'oeil dans le métro de Newcastle",
-   "link": "https://www.lequipe.fr/Football/Actualites/-from-north-to-south-instantanes-d-angleterre-du-nord-au-sud-el-lassico-une-affiche-qui-attire-l-oeil-dans-le-metro-de-newcastle/1753342#at_medium=RSS_feeds",
-   "date": "2026-12-26T22:48:21+00:00",
    "pred": false
   },
   {
@@ -180,14 +284,6 @@
   {
    "lang": "en",
    "source": "BBC Sport",
-   "title": "Ipswich end four-match losing streak with goalless draw against Brentford",
-   "link": "https://www.bbc.co.uk/sport/football/videos/c68x077789pro?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-26T22:37:20+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "BBC Sport",
    "title": "Hinshelwood stars as Brighton dominate struggling Fulham",
    "link": "https://www.bbc.co.uk/sport/football/videos/cq0l3ee763rdo?at_medium=RSS&at_campaign=rss",
    "date": "2026-12-26T22:37:14+00:00",
@@ -207,14 +303,6 @@
    "title": "Gruev howler condemns Leeds to defeat at Villa",
    "link": "https://www.bbc.co.uk/sport/football/videos/c65y1wwpkdyno?at_medium=RSS&at_campaign=rss",
    "date": "2026-12-26T22:37:06+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Faute de main contre le PSG, ballon qui glisse contre Arsenal : Gianluigi Donnarumma a déjà commis 7 erreurs menant à un but cette saison",
-   "link": "https://www.lequipe.fr/Football/Actualites/Faute-de-main-contre-le-psg-ballon-qui-glisse-contre-arsenal-gianluigi-donnarumma-a-deja-commis-7-erreurs-menant-a-un-but-cette-saison/1753340#at_medium=RSS_feeds",
-   "date": "2026-12-26T22:36:11+00:00",
    "pred": false
   },
   {
@@ -243,14 +331,6 @@
   },
   {
    "lang": "en",
-   "source": "BBC Sport",
-   "title": "Referee made 'lot of mistakes in a row' - Liverpool angry at Hull goal",
-   "link": "https://www.bbc.co.uk/sport/football/articles/cxj00r620qvjo?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-26T21:16:32+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
    "source": "The Guardian",
    "title": "Premier League is tighter than ever but Guardiola’s perpetual revolution is missed | Jonathan Wilson",
    "link": "https://www.theguardian.com/football/2026/dec/26/premier-league-tighter-than-ever-pep-guardiola-football",
@@ -267,34 +347,10 @@
   },
   {
    "lang": "en",
-   "source": "BBC Sport",
-   "title": "Ngumoha shines but Isak poor - player ratings for Hull v Liverpool",
-   "link": "https://www.bbc.co.uk/sport/football/articles/cm7886yxy2qpo?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-26T19:34:43+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "Rotherham apologise after music played as fan treated",
-   "link": "https://www.bbc.co.uk/sport/football/articles/c6vgg70ejvjlo?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-26T19:27:08+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "Rooney says Moyes criticism is unfair, but can he survive latest slump?",
-   "link": "https://www.bbc.co.uk/sport/football/articles/cw8rrj268mdpo?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-26T19:22:15+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
    "source": "The Guardian",
-   "title": "Scottish roundup: Rangers crush Kilmarnock to go four points clear at top",
-   "link": "https://www.theguardian.com/football/2026/dec/26/scottish-roundup-celtic-motherwell-rangers-aberdeen",
-   "date": "2026-12-26T17:19:19+00:00",
+   "title": "Aluko proud of ‘fantastic’ players after managerless Ipswich hold Brentford",
+   "link": "https://www.theguardian.com/football/2026/dec/26/ipswich-brentford-premier-league-match-report",
+   "date": "2026-12-26T18:53:46+00:00",
    "pred": false
   },
   {
@@ -324,33 +380,9 @@
   {
    "lang": "en",
    "source": "The Guardian",
-   "title": "Manchester United’s tussle with Forest a ‘must-win’, says Pochettino",
-   "link": "https://www.theguardian.com/football/2026/dec/26/manchester-united-forest-must-win-pochettino-premier-league",
-   "date": "2026-12-26T15:14:46+00:00",
-   "pred": false
-  },
-  {
-   "lang": "ar",
-   "source": "Hespress Sport",
-   "title": "المغرب يزاحم كبار كرة القدم العالمية في حصيلة النقاط الخاصة بسنة 2026",
-   "link": "https://www.hespress.com/%d8%a7%d9%84%d9%85%d8%ba%d8%b1%d8%a8-%d9%8a%d8%b2%d8%a7%d8%ad%d9%85-%d9%83%d8%a8%d8%a7%d8%b1-%d9%83%d8%b1%d8%a9-%d8%a7%d9%84%d9%82%d8%af%d9%85-%d8%a7%d9%84%d8%b9%d8%a7%d9%84%d9%85%d9%8a%d8%a9-%d9%81-1861724.html",
-   "date": "2026-12-26T11:00:17+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "The Guardian",
-   "title": "The 100 best male footballers 2026: what we learned from the data",
-   "link": "https://www.theguardian.com/football/2026/dec/24/the-100-best-male-footballers-2026-what-we-learned-from-the-data",
-   "date": "2026-12-24T08:05:56+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "The Guardian",
-   "title": "Harry Kane and the gamble that paid off to make him the best in the world",
-   "link": "https://www.theguardian.com/football/2026/dec/24/harry-kane-gamble-best-world-bayern-munich-england",
-   "date": "2026-12-24T08:05:55+00:00",
+   "title": "Gruev’s comedy long-range own goal sinks Leeds as Aston Villa extend unbeaten run",
+   "link": "https://www.theguardian.com/football/2026/dec/26/aston-villa-leeds-premier-league-match-report",
+   "date": "2026-12-26T14:49:08+00:00",
    "pred": false
   },
   {
@@ -511,22 +543,6 @@
    "title": "Kadın voleybolunda 28. uluslararası kupa Türkiye'nin olacak",
    "link": "https://www.trthaber.com/haber/spor/kadin-voleybolunda-28-uluslararasi-kupa-turkiyenin-olacak-966393.html",
    "date": "2026-12-13T08:19:00+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "The Guardian",
-   "title": "‘It is a huge honour’: Alexia Putellas tops the Guardian’s 100 best female footballers list for 2026",
-   "link": "https://www.theguardian.com/football/2026/dec/11/alexia-putellas-top-100-female-footballers-for-2026-interview",
-   "date": "2026-12-11T08:00:10+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "The Guardian",
-   "title": "The 100 best female footballers in the world 2026",
-   "link": "https://www.theguardian.com/football/ng-interactive/2026/dec/08/the-100-best-female-footballers-in-the-world-2026",
-   "date": "2026-12-11T07:30:24+00:00",
    "pred": false
   },
   {

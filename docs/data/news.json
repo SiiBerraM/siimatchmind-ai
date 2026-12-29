@@ -1,20 +1,236 @@
 {
- "updated": "2026-12-29T13:28:41.398320+00:00",
+ "updated": "2026-12-29T22:40:39.099426+00:00",
  "items": [
   {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Mercato : le club turc Gençlerbirligi négocie pour le défenseur d'Auxerre Sinaly Diomandé",
-   "link": "https://www.lequipe.fr/Football/Actualites/Le-club-turc-genclerbirligi-negocie-pour-le-defenseur-d-auxerre-sinaly-diomande/1753683#at_medium=RSS_feeds",
-   "date": "2026-12-29T12:27:35+00:00",
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "Chelsea open to selling Fofana - Wednesday's gossip",
+   "link": "https://www.bbc.co.uk/sport/football/articles/cw800ygnnkzlo?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-29T22:32:54+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "Arsenal must use 'special talent' Dowman - Arteta",
+   "link": "https://www.bbc.co.uk/sport/football/articles/cm3vvwn7z75wo?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-29T22:31:51+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "Five star Leeds thrash Hull to move into top four",
+   "link": "https://www.bbc.co.uk/sport/football/videos/ck879wwwl4gpo?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-29T22:29:08+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "Marmoush scores but Tottenham held at home by Brighton",
+   "link": "https://www.bbc.co.uk/sport/football/videos/cr0jx666v1yjo?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-29T22:29:05+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "The Guardian",
+   "title": "Manchester City drop Donnarumma then two points at improved Everton",
+   "link": "https://www.theguardian.com/football/2026/dec/29/everton-manchester-city-premire-league-match-report",
+   "date": "2026-12-29T22:22:14+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "'Class act' Garner, Cherki struggles - player ratings for Everton v Man City",
+   "link": "https://www.bbc.co.uk/sport/football/articles/crq55zy47x8do?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-29T22:12:39+00:00",
    "pred": false
   },
   {
    "lang": "fr",
    "source": "L'Equipe",
-   "title": "Paul Pogba appelle les anciennes légendes de Manchester United à ménager les joueurs : « Ne soyons pas trop durs avec eux »",
-   "link": "https://www.lequipe.fr/Football/Actualites/Paul-pogba-appelle-les-anciennes-legendes-de-manchester-united-a-menager-les-joueurs-ne-soyons-pas-trop-durs-avec-eux/1753680#at_medium=RSS_feeds",
-   "date": "2026-12-29T11:45:33+00:00",
+   "title": "Avec Donnarumma sur le banc, Manchester City concède un nul logique face à Everton",
+   "link": "https://www.lequipe.fr/Football/Actualites/Avec-donnarumma-sur-le-banc-manchester-city-concede-un-nul-logique-face-a-everton/1753779#at_medium=RSS_feeds",
+   "date": "2026-12-29T22:11:20+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Physique incertain du joueur, besoin de liquidités de la Juve... Pourquoi la piste Yildiz paraît plus simple à conclure pour le PSG que celle menant à Nusa",
+   "link": "https://www.lequipe.fr/Football/Article/Physique-incertain-du-joueur-besoin-de-liquidites-de-la-juve-pourquoi-la-piste-yildiz-parait-plus-simple-a-conclure-pour-le-psg-que-celle-menant-a-nusa/1753777#at_medium=RSS_feeds",
+   "date": "2026-12-29T21:55:58+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Séduisant et dominateur en seconde période, Tottenham n'était pas loin de surprendre Brighton mais ne prend qu'un point",
+   "link": "https://www.lequipe.fr/Football/Actualites/Seduisant-et-dominateur-en-deuxieme-periode-tottenham-n-etait-pas-loin-de-surprendre-brighton-mais-ne-prend-qu-un-point/1753773#at_medium=RSS_feeds",
+   "date": "2026-12-29T21:44:26+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "The Guardian",
+   "title": "Kostoulas earns point for Brighton at Tottenham after Marmoush’s fast start",
+   "link": "https://www.theguardian.com/football/2026/dec/29/tottenham-brighton-premier-league-match-report",
+   "date": "2026-12-29T21:42:01+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "The Guardian",
+   "title": "Leeds march up to fourth with crushing win to end Hull’s unbeaten home run",
+   "link": "https://www.theguardian.com/football/2026/dec/29/hull-leeds-premier-league-match-report",
+   "date": "2026-12-29T21:37:02+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Leeds fait tomber Hull City pour la première fois de la saison à domicile et s'empare provisoirement de la quatrième place",
+   "link": "https://www.lequipe.fr/Football/Actualites/Leeds-fait-tomber-hull-city-pour-la-premiere-fois-de-la-saison-a-domicile-et-s-empare-provisoirement-de-la-quatrieme-place/1753772#at_medium=RSS_feeds",
+   "date": "2026-12-29T21:32:30+00:00",
+   "pred": false
+  },
+  {
+   "lang": "ar",
+   "source": "Hespress Sport",
+   "title": "العمراني يشخص أعطاب الرجاء الرياضي وينتقد اختيارات المدرب الجيناني",
+   "link": "https://www.hespress.com/%d8%a7%d9%84%d8%b9%d9%85%d8%b1%d8%a7%d9%86%d9%8a-%d9%8a%d8%b4%d8%ae%d8%b5-%d8%a3%d8%b9%d8%b7%d8%a7%d8%a8-%d8%a7%d9%84%d8%b1%d8%ac%d8%a7%d8%a1-%d8%a7%d9%84%d8%b1%d9%8a%d8%a7%d8%b6%d9%8a-%d9%88%d9%8a-1863439.html",
+   "date": "2026-12-29T21:20:59+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Découvrez les trois épisodes de la série «Luis Enrique : vous ne pouvez pas comprendre !»",
+   "link": "https://www.lequipe.fr/serie/luis-enrique-vous-ne-pouvez-pas-comprendre/#at_medium=RSS_feeds",
+   "date": "2026-12-29T21:20:00+00:00",
+   "pred": false
+  },
+  {
+   "lang": "ar",
+   "source": "Hespress Sport",
+   "title": "اللاعب بابا يعزز صفوف اتحاد طنجة",
+   "link": "https://www.hespress.com/%d8%a7%d9%84%d9%84%d8%a7%d8%b9%d8%a8-%d8%a8%d8%a7%d8%a8%d8%a7-%d9%8a%d8%b9%d8%b2%d8%b2-%d8%b5%d9%81%d9%88%d9%81-%d8%a7%d8%aa%d8%ad%d8%a7%d8%af-%d8%b7%d9%86%d8%ac%d8%a9-1863742.html",
+   "date": "2026-12-29T21:06:49+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Mercato : Romelu Lukaku vers un départ de Fenerbahçe, qui cherche déjà son remplaçant",
+   "link": "https://www.lequipe.fr/Football/Actualites/Mercato-romelu-lukaku-vers-un-depart-de-fenerbahce-qui-cherche-deja-son-remplacant/1753764#at_medium=RSS_feeds",
+   "date": "2026-12-29T20:49:09+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Après l'OM, le Levski Sofia saisit à son tour le TAS à la suite des incidents en Ligue Europa",
+   "link": "https://www.lequipe.fr/Football/Actualites/Apres-l-om-le-levski-sofia-saisit-a-son-tour-le-tas-a-la-suite-des-incidents-en-ligue-europa/1753762#at_medium=RSS_feeds",
+   "date": "2026-12-29T20:39:45+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "« Mon message était mauvais » : malgré ses excuses, Wesley Fofana peut-il se relancer à Chelsea ?",
+   "link": "https://www.lequipe.fr/Football/Article/-mon-message-etait-mauvais-malgre-ses-excuses-wesley-fofana-peut-il-se-relancer-a-chelsea/1753761#at_medium=RSS_feeds",
+   "date": "2026-12-29T20:33:19+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Critiqué par son coach De Zerbi, Omar Marmoush répond sur le terrain face à Brighton en Premier League",
+   "link": "https://www.lequipe.fr/Football/Actualites/Critique-par-son-entraineur-omar-marmoush-repond-sur-le-terrain-face-a-brighton-en-premier-league/1753759#at_medium=RSS_feeds",
+   "date": "2026-12-29T20:13:22+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Donnarumma sur le banc, Cherki titulaire face à Everton",
+   "link": "https://www.lequipe.fr/Football/match-direct/championnat-d-angleterre/2026-2027/everton-manchester-city-live/691468#at_medium=RSS_feeds",
+   "date": "2026-12-29T19:55:00+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "« Quand on joue à 10 contre 10, il y a bien sûr plus d'espaces » : Alessandro Del Piero veut réduire le nombre de joueurs pour rendre le football plus attrayant",
+   "link": "https://www.lequipe.fr/Football/Actualites/-quand-on-joue-a-10-contre-10-il-y-a-bien-sur-plus-d-espaces-alessandro-del-piero-veut-reduire-le-nombre-de-joueurs-pour-rendre-le-football-plus-attrayant/1753758#at_medium=RSS_feeds",
+   "date": "2026-12-29T19:33:09+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Comment Luis Enrique a imprimé sa marque au PSG",
+   "link": "https://www.lequipe.fr/explore/video/l-equipe-explore-serie-video-vous-ne-pouvez-pas-comprendre-episode-2-catastrophique/20248374#at_medium=RSS_feeds",
+   "date": "2026-12-29T19:32:00+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Une reprise ensoleillée à la Commanderie et un dilemme à gauche de la défense pour l'OM",
+   "link": "https://www.lequipe.fr/Football/Actualites/A-marseille-une-reprise-ensoleillee-a-la-commanderie-et-un-dilemme-a-gauche-de-la-defense/1753753#at_medium=RSS_feeds",
+   "date": "2026-12-29T18:59:56+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "« C'est dangereux si De Lange se blesse » : l'OM et sa drôle de doublure Théo Vermot, qui n'a encore jamais joué un match chez les pros",
+   "link": "https://www.lequipe.fr/Football/Article/-c-est-dangereux-si-de-lange-se-blesse-l-om-et-sa-drole-de-doublure-theo-vermot-qui-n-a-encore-jamais-joue-un-match-chez-les-pros/1753582#at_medium=RSS_feeds",
+   "date": "2026-12-29T18:47:00+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Blessé au pied depuis plus d'un mois, Mads Bidstrup a bien fait son retour à l'entraînement avec Lyon",
+   "link": "https://www.lequipe.fr/Football/Actualites/Blesse-au-pied-depuis-plus-d-un-mois-mads-bidstrup-a-bien-fait-son-retour-a-l-entrainement-avec-lyon/1753751#at_medium=RSS_feeds",
+   "date": "2026-12-29T18:46:42+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "'Mistake to stay quiet' - Fofana apologises to Chelsea fans",
+   "link": "https://www.bbc.co.uk/sport/football/articles/c90kkgz05eg3o?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-29T14:17:07+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "The Guardian",
+   "title": "Premier League news: Pochettino ‘trying to avoid’ the table, Iraola wants better finishing",
+   "link": "https://www.theguardian.com/football/2026/dec/29/premier-league-news-mauricio-pochettino-premier-league-table-anoni-iraola-liverpool-finishing",
+   "date": "2026-12-29T14:00:55+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "Balogun World Cup ban row backfired on USA - Pochettino",
+   "link": "https://www.bbc.co.uk/sport/football/articles/c3dxx25428v0o?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-29T14:00:33+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "The Guardian",
+   "title": "Wesley Fofana apologises to Chelsea fans after being booed over interview",
+   "link": "https://www.theguardian.com/football/2026/dec/29/wesley-fofana-apologises-to-chelsea-fans-interview",
+   "date": "2026-12-29T13:30:54+00:00",
    "pred": false
   },
   {
@@ -34,86 +250,6 @@
    "pred": false
   },
   {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Comment Luis Enrique a imprimé sa marque au PSG",
-   "link": "https://www.lequipe.fr/explore/video/l-equipe-explore-serie-video-vous-ne-pouvez-pas-comprendre-episode-2-catastrophique/20248374#at_medium=RSS_feeds",
-   "date": "2026-12-29T11:15:00+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Les plus beaux buts de 2026",
-   "link": "https://www.lequipe.fr/Football/Video/Les-plus-beaux-buts-de-2026/20248407#at_medium=RSS_feeds",
-   "date": "2026-12-29T11:00:00+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Le capitaine du PSG, Marquinhos, visé par une tentative de cambriolage",
-   "link": "https://www.lequipe.fr/Football/Actualites/Le-capitaine-du-psg-marquinhos-vise-par-une-tentative-de-cambriolage/1753674#at_medium=RSS_feeds",
-   "date": "2026-12-29T10:56:02+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Mercato : le Real Madrid prête son jeune milieu Thiago Pitarch à Santander",
-   "link": "https://www.lequipe.fr/Football/Actualites/Mercato-le-real-madrid-prete-son-jeune-milieu-thiago-pitarch-a-santander/1753671#at_medium=RSS_feeds",
-   "date": "2026-12-29T10:44:30+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Deux buts de Pogba du milieu de terrain, un N'Golo Kanté en numéro 10... Les anecdotes des internautes qui ont affronté des futurs pros chez les jeunes",
-   "link": "https://www.lequipe.fr/Respire/Tendances/Actualites/Deux-buts-de-pogba-du-milieu-de-terrain-un-n-golo-kante-en-numero-10-quand-les-internautes-racontent-les-cracks-qu-ils-ont-affrontes-chez-les-jeunes/1753657#at_medium=RSS_feeds",
-   "date": "2026-12-29T10:40:00+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Faites votre Onze monde de l'année 2026",
-   "link": "https://www.lequipe.fr/special/selection/onze-monde-2026#at_medium=RSS_feeds",
-   "date": "2026-12-29T10:19:00+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "Konate on Liverpool exit and wanting to become best in the world",
-   "link": "https://www.bbc.co.uk/sport/football/articles/c9vggeynkmn2o?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-29T10:11:39+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "L'OL parvient à verrouiller son plus grand espoir : Adil Hamdani devrait signer pro jusqu'en 2030",
-   "link": "https://www.lequipe.fr/Football/Actualites/L-ol-parvient-a-verrouiller-son-plus-grand-espoir-adil-hamdani-devrait-signer-pro-jusqu-en-2030/1753663#at_medium=RSS_feeds",
-   "date": "2026-12-29T10:10:44+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Le prix des places du 16e de finale de Coupe de France contre le PSG fait grincer les dents des supporters de Concarneau",
-   "link": "https://www.lequipe.fr/Football/Actualites/Le-prix-des-places-du-16e-de-finale-de-coupe-de-france-contre-le-psg-fait-grincer-les-dents-des-supporters-de-concarneau/1753662#at_medium=RSS_feeds",
-   "date": "2026-12-29T10:07:53+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Tradition british et collection de pin's : au Shay, la fête du football anglais d'en bas",
-   "link": "https://www.lequipe.fr/Football/Article/-from-north-to-south-instantanes-d-angleterre-du-nord-au-sud-tradition-british-et-collection-de-pin-s-au-shay-la-fete-du-football-anglais-d-en-bas/1753605#at_medium=RSS_feeds",
-   "date": "2026-12-29T10:03:00+00:00",
-   "pred": false
-  },
-  {
    "lang": "en",
    "source": "The Guardian",
    "title": "Moving the Goalposts | Chukwu to Yohannes: the best young players in line for Women’s World Cup debuts",
@@ -130,22 +266,6 @@
    "pred": false
   },
   {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Mercato  : Le Havre espère le prêt d'Alexi Koum, latéral gauche de Marseille",
-   "link": "https://www.lequipe.fr/Football/Actualites/Mercato-le-havre-espere-le-pret-d-alexi-koum-lateral-gauche-de-marseille/1753654#at_medium=RSS_feeds",
-   "date": "2026-12-29T09:12:46+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Quand Luis Enrique débarquait au PSG",
-   "link": "https://www.lequipe.fr/explore/video/l-equipe-explore-serie-video-vous-ne-pouvez-pas-comprendre-episode-1-que-le-show-commence/20248373#at_medium=RSS_feeds",
-   "date": "2026-12-29T08:45:00+00:00",
-   "pred": false
-  },
-  {
    "lang": "en",
    "source": "BBC Sport",
    "title": "The potential striker signings that could save a club's season",
@@ -154,51 +274,11 @@
    "pred": false
   },
   {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Bientôt sélectionneur de l'Algérie ? Après le Championnat brésilien, peut-être un nouveau challenge pour  Leonardo Jardim",
-   "link": "https://www.lequipe.fr/Football/Article/Bientot-selectionneur-de-l-algerie-apres-le-championnat-bresilien-peut-etre-un-nouveau-challenge-pour-l-ancien-entraineur-de-monaco-leonardo-jardim/1753573#at_medium=RSS_feeds",
-   "date": "2026-12-29T08:19:00+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Julian Quinones endeuillé par la mort de son épouse",
-   "link": "https://www.lequipe.fr/Football/Actualites/Julian-quinones-en-deuil-a-la-suite-de-la-mort-de-son-epouse/1753652#at_medium=RSS_feeds",
-   "date": "2026-12-29T08:12:05+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "The Guardian",
-   "title": "Donnarumma’s yips leaves reluctant Maresca with no choice but to act | John Brewin",
-   "link": "https://www.theguardian.com/football/2026/dec/29/gianluigi-donnarumma-mistakes-errors-manchester-city-enzo-maresca",
-   "date": "2026-12-29T08:00:43+00:00",
-   "pred": false
-  },
-  {
    "lang": "en",
    "source": "BBC Sport",
    "title": "The amateur goalkeepers with millions of online fans",
    "link": "https://www.bbc.co.uk/sport/football/articles/cm4gn9xpngz9o?at_medium=RSS&at_campaign=rss",
    "date": "2026-12-29T07:32:00+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "Youth, exits and a left-side issue - Arsenal's transfer dilemmas",
-   "link": "https://www.bbc.co.uk/sport/football/articles/cqvggey73kp7o?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-29T06:53:11+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "The Welshman trying to improve world's second-worst team",
-   "link": "https://www.bbc.co.uk/sport/football/articles/ck240vvmr5dpo?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-29T04:45:25+00:00",
    "pred": false
   },
   {
@@ -212,25 +292,9 @@
   {
    "lang": "en",
    "source": "The Guardian",
-   "title": "Fulham eye Vítor Pereira as replacement for under-fire Arbeloa",
-   "link": "https://www.theguardian.com/football/2026/dec/28/fulham-vitor-pereira-alvaro-arbeloa-replacement-premier-league",
-   "date": "2026-12-28T23:18:38+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "The Guardian",
    "title": "Spain’s Luis de la Fuente: ‘I don’t believe in luck – that’s a word the mediocre use’",
    "link": "https://www.theguardian.com/football/2026/dec/28/spain-head-coach-luis-de-la-fuente-football-interview",
    "date": "2026-12-28T21:00:29+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "Everton owners at heart of crisis - but Moyes must also take blame",
-   "link": "https://www.bbc.co.uk/sport/football/articles/c6jrr8v1y9e5o?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-28T19:25:37+00:00",
    "pred": false
   },
   {
@@ -242,75 +306,11 @@
    "pred": false
   },
   {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "Scoring 1,000 goals would top winning Ballon d'Or - Ronaldo",
-   "link": "https://www.bbc.co.uk/sport/football/articles/c8kggyk2q14do?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-28T17:40:29+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "Sutton's predictions v superstar DJ Paul Oakenfold",
-   "link": "https://www.bbc.co.uk/sport/football/articles/c6700jl72718o?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-28T16:21:26+00:00",
-   "pred": true
-  },
-  {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "Sunderland great Kerr dies aged 79",
-   "link": "https://www.bbc.co.uk/sport/football/articles/c3j448758708o?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-28T15:41:22+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "The Guardian",
-   "title": "Why does the Premier League season so far feel like a mess? | Jonathan Wilson",
-   "link": "https://www.theguardian.com/football/2026/dec/28/why-does-the-premier-league-season-feel-like-a-mess",
-   "date": "2026-12-28T15:32:15+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "The Guardian",
-   "title": "Gianni Infantino pledges to detail costs of scrapped Fifa Forward Enterprise plans",
-   "link": "https://www.theguardian.com/football/2026/dec/28/gianni-infantino-pledges-detail-costs-scrapped-fifa-forward-enterprise-plans",
-   "date": "2026-12-28T15:00:22+00:00",
-   "pred": false
-  },
-  {
-   "lang": "ar",
-   "source": "Hespress Sport",
-   "title": "موعد إعلان مستضيف كأس إفريقيا 2028",
-   "link": "https://www.hespress.com/%d9%85%d9%88%d8%b9%d8%af-%d8%a5%d8%b9%d9%84%d8%a7%d9%86-%d9%85%d8%b3%d8%aa%d8%b6%d9%8a%d9%81-%d9%83%d8%a3%d8%b3-%d8%a5%d9%81%d8%b1%d9%8a%d9%82%d9%8a%d8%a7-2028-1862893.html",
-   "date": "2026-12-28T14:01:56+00:00",
-   "pred": false
-  },
-  {
    "lang": "tr",
    "source": "TRT Haber",
    "title": "Türkiye Kupası'nda son 16 turu heyecanı 12 Ocak'ta başlayacak",
    "link": "https://www.trthaber.com/haber/spor/turkiye-kupasinda-son-16-turu-heyecani-12-ocakta-baslayacak-968154.html",
    "date": "2026-12-28T13:47:00+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "McNulty's Premier League half-term report: How have teams fared so far?",
-   "link": "https://www.bbc.co.uk/sport/football/articles/c64gg9rz24pxo?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-28T12:02:20+00:00",
-   "pred": false
-  },
-  {
-   "lang": "ar",
-   "source": "Hespress Sport",
-   "title": "أزمة الرواتب تدفع مدرب غينيا للرحيل",
-   "link": "https://www.hespress.com/%d8%a3%d8%b2%d9%85%d8%a9-%d8%a7%d9%84%d8%b1%d9%88%d8%a7%d8%aa%d8%a8-%d8%aa%d8%af%d9%81%d8%b9-%d9%85%d8%af%d8%b1%d8%a8-%d8%ba%d9%8a%d9%86%d9%8a%d8%a7-%d9%84%d9%84%d8%b1%d8%ad%d9%8a%d9%84-1862733.html",
-   "date": "2026-12-28T10:36:40+00:00",
    "pred": false
   },
   {
@@ -330,22 +330,6 @@
    "pred": false
   },
   {
-   "lang": "en",
-   "source": "The Guardian",
-   "title": "Goals of the year 2026: mazy dribbles, World Cup wonders and a 75-yard golazo",
-   "link": "https://www.theguardian.com/football/2026/dec/28/goals-of-the-year-2026-mazy-dribbles-world-cup-wonders-and-a-75-yard-golazo",
-   "date": "2026-12-28T08:00:14+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "Should Arsenal's goal have been ruled out for handball?",
-   "link": "https://www.bbc.co.uk/sport/football/videos/cq233n1l1j0zo?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-27T23:01:18+00:00",
-   "pred": false
-  },
-  {
    "lang": "ar",
    "source": "France 24 Arabic",
    "title": "الدوري الإنكليزي: أرسنال يتعثر أمام كريستال بالاس ومانشستر يونايتد يبتعد عن مراكز الهبوط",
@@ -356,25 +340,41 @@
   {
    "lang": "en",
    "source": "BBC Sport",
-   "title": "Disasi header earns Palace deserved draw against Arsenal",
-   "link": "https://www.bbc.co.uk/sport/football/videos/c3n0lwww9nkno?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-27T21:32:28+00:00",
+   "title": "Arsenal goal was handball - Frank",
+   "link": "https://www.bbc.co.uk/sport/football/videos/cqkggnrgrx58o?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-27T21:50:12+00:00",
    "pred": false
   },
   {
    "lang": "en",
    "source": "BBC Sport",
-   "title": "Rashford scores stunner as Man Utd beat Forest",
-   "link": "https://www.bbc.co.uk/sport/football/videos/cr3wg3339eeyo?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-27T21:32:23+00:00",
+   "title": "Arteta unhappy with 'messy' Arsenal performance",
+   "link": "https://www.bbc.co.uk/sport/football/videos/cx4gg49g0edyo?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-27T21:50:09+00:00",
    "pred": false
   },
   {
    "lang": "en",
    "source": "BBC Sport",
-   "title": "Joao Pedro scores hat-trick as Chelsea win at Coventry",
-   "link": "https://www.bbc.co.uk/sport/football/videos/cm5y1777qqrpo?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-27T21:32:14+00:00",
+   "title": "Pochettino 'so happy' with win over Forest",
+   "link": "https://www.bbc.co.uk/sport/football/videos/cwr775eg352lo?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-27T19:14:52+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "Set up 'not good enough' - Glasner takes blame for Man Utd defeat",
+   "link": "https://www.bbc.co.uk/sport/football/videos/cqg778zl7rg4o?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-27T19:13:56+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "Donnarumma needs to be taken out of Man City team - Rooney",
+   "link": "https://www.bbc.co.uk/sport/football/videos/ck9ddp7pgdj0o?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-27T00:10:52+00:00",
    "pred": false
   },
   {

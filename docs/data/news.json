@@ -1,12 +1,220 @@
 {
- "updated": "2026-12-30T12:41:29.824539+00:00",
+ "updated": "2026-12-30T22:48:39.876965+00:00",
  "items": [
+  {
+   "lang": "en",
+   "source": "The Guardian",
+   "title": "Chiesa leads stunning Liverpool comeback victory as Mings red costs Aston Villa",
+   "link": "https://www.theguardian.com/football/2026/dec/30/aston-villa-liverpool-premier-league-match-report",
+   "date": "2026-12-30T22:25:11+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "The Guardian",
+   "title": "Rogers and João Pedro seal dominant Chelsea win at Ipswich after Caicedo double",
+   "link": "https://www.theguardian.com/football/2026/dec/30/ipswich-chelsea-premier-league-match-report",
+   "date": "2026-12-30T22:23:23+00:00",
+   "pred": false
+  },
   {
    "lang": "fr",
    "source": "L'Equipe",
-   "title": "Faites votre onze monde de l'année 2026",
-   "link": "https://www.lequipe.fr/special/selection/onze-monde-2026#at_medium=RSS_feeds",
-   "date": "2026-12-30T12:34:00+00:00",
+   "title": "À peine de retour, Bradley Barcola sort sur blessure avec Liverpool à Aston Villa",
+   "link": "https://www.lequipe.fr/Football/Actualites/A-peine-de-retour-bradley-barcola-sort-sur-blessure-avec-liverpool-a-aston-villa/1753949#at_medium=RSS_feeds",
+   "date": "2026-12-30T22:04:25+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "The Guardian",
+   "title": "Rashford and Fernandes sink Sunderland as Manchester United turn on style",
+   "link": "https://www.theguardian.com/football/2026/dec/30/manchester-united-sunderland-premier-league-match-report",
+   "date": "2026-12-30T22:03:33+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "The Guardian",
+   "title": "Igor Thiago pulls the strings as Brentford punish 10-man Coventry",
+   "link": "https://www.theguardian.com/football/2026/dec/30/coventry-brentford-premier-league-match-report",
+   "date": "2026-12-30T21:58:37+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "The Guardian",
+   "title": "Gibbs-White inspires Forest fightback before Burn’s reckless red for Newcastle",
+   "link": "https://www.theguardian.com/football/2026/dec/30/newcastle-united-nottingham-forest-premier-league-match-report",
+   "date": "2026-12-30T21:48:05+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "The Guardian",
+   "title": "Tzolis seals comeback as scattergun Arsenal edge out battling Fulham",
+   "link": "https://www.theguardian.com/football/2026/dec/30/fulham-arsenal-premier-league-match-report",
+   "date": "2026-12-30T21:47:14+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "« Il s'est barré et a abandonné les gens dans l'eau » : les premiers éléments de l'enquête sur la mort de Diogenes accablent le capitaine du bateau",
+   "link": "https://www.lequipe.fr/Football/Article/-il-s-est-barre-et-a-abandonne-les-gens-dans-l-eau-les-premiers-elements-de-l-enquete-sur-la-mort-de-diogenes-accablent-le-capitaine-du-bateau/1753946#at_medium=RSS_feeds",
+   "date": "2026-12-30T21:46:37+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "À 48 ans, Gianluigi Buffon retourne à l'école et révise sept heures par jour pour enfin décrocher son diplôme en comptabilité",
+   "link": "https://www.lequipe.fr/Football/Actualites/A-48-ans-gianluigi-buffon-retourne-a-l-ecole-et-revise-sept-heures-par-jour-pour-enfin-decrocher-son-diplome-en-comptabilite/1753944#at_medium=RSS_feeds",
+   "date": "2026-12-30T21:43:47+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Vainqueur à Fulham sans briller, Arsenal reprend 6 points d'avance sur Manchester City",
+   "link": "https://www.lequipe.fr/Football/Actualites/Vainqueur-a-fulham-sans-briller-arsenal-reprend-6-points-d-avance-sur-manchester-city/1753943#at_medium=RSS_feeds",
+   "date": "2026-12-30T21:41:08+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "La Fédération espagnole de football a été victime d'une cyberattaque",
+   "link": "https://www.lequipe.fr/Football/Actualites/La-federation-espagnole-de-football-a-ete-victime-d-une-cyberattaque/1753942#at_medium=RSS_feeds",
+   "date": "2026-12-30T21:36:44+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Après des mois de crise, la FIFA en plein spleen avant un duel Infantino-Diallo pour la présidence",
+   "link": "https://www.lequipe.fr/Football/Article/Faute-d-espoir-d-amelioration-la-fifa-en-plein-spleen-avant-un-duel-infantino-diallo-pour-la-presidence/1753510#at_medium=RSS_feeds",
+   "date": "2026-12-30T21:32:00+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Manchester United enchaîne une deuxième victoire d'affilée pour la première fois de la saison et remonte à la 15e place de la Premier League",
+   "link": "https://www.lequipe.fr/Football/Actualites/Manchester-united-enchaine-une-deuxieme-victoire-d-affilee-pour-la-premiere-fois-de-la-saison-et-remonte-a-la-15e-place-de-la-premier-league/1753936#at_medium=RSS_feeds",
+   "date": "2026-12-30T21:24:30+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Une coalition de partis représentant la minorité arabe en Israël réclame une enquête de la FIFA après des chants racistes de supporters du Beitar Jérusalem",
+   "link": "https://www.lequipe.fr/Football/Actualites/Une-coalition-de-partis-representant-la-minorite-arabe-en-israel-reclame-une-enquete-de-la-fifa-apres-des-chants-racistes-de-supporters-du-beitar-jerusalem/1753932#at_medium=RSS_feeds",
+   "date": "2026-12-30T21:16:09+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Luis Enrique, en mémoire de sa fille Xana",
+   "link": "https://www.lequipe.fr/explore/video/l-equipe-explore-serie-video-vous-ne-pouvez-pas-comprendre-episode-3-xana/20248375#at_medium=RSS_feeds",
+   "date": "2026-12-30T21:16:00+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Après un début de campagne discret de Philippe Diallo, le début d'année 2027 pour enfin se lancer ?",
+   "link": "https://www.lequipe.fr/Football/Actualites/Apres-un-debut-de-campagne-discret-de-philippe-diallo-le-debut-d-annee-2027-pour-enfin-se-lancer/1753930#at_medium=RSS_feeds",
+   "date": "2026-12-30T21:10:03+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Billets chers ou prix populaires : le dilemme des petits clubs face au PSG, à l'OM et aux cadors de Ligue 1 en Coupe de France",
+   "link": "https://www.lequipe.fr/Football/Article/Billets-chers-ou-prix-populaires-le-dilemme-des-petits-clubs-face-au-psg-a-l-om-et-aux-cadors-de-ligue-1-en-coupe-de-france/1753863#at_medium=RSS_feeds",
+   "date": "2026-12-30T20:12:00+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Vidéo : la superbe feinte de Bryan Mbeumo sur le but de Marcus Rashford avec Manchester United",
+   "link": "https://www.lequipe.fr/Football/Actualites/Video-la-superbe-feinte-de-bryan-mbeumo-sur-le-but-de-marcus-rashford-avec-manchester-united/1753924#at_medium=RSS_feeds",
+   "date": "2026-12-30T20:11:11+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Un gardien expulsé au bout de vingt secondes de jeu lors d'un match du Championnat irakien",
+   "link": "https://www.lequipe.fr/Football/Actualites/Un-gardien-expulse-au-bout-de-vingt-secondes-de-jeu-lors-d-un-match-du-championnat-irakien/1753923#at_medium=RSS_feeds",
+   "date": "2026-12-30T20:11:00+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "« C'était quand même un sacré pari » : Noah Codjo-Evora, la folle ascension d'Annecy jusqu'au Bayern Munich",
+   "link": "https://www.lequipe.fr/Football/Article/-c-etait-quand-meme-un-sacre-pari-noah-codjo-evora-la-folle-ascension-d-annecy-jusqu-au-bayern-munich/1753592#at_medium=RSS_feeds",
+   "date": "2026-12-30T20:10:00+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Mercato : Faitout Maouassa va signer libre à Angers",
+   "link": "https://www.lequipe.fr/Football/Actualites/Mercato-faitout-maouassa-va-signer-libre-a-angers/1753922#at_medium=RSS_feeds",
+   "date": "2026-12-30T20:09:33+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "Picked ahead of Welbeck and Estevao - who is Chelsea teenager Ezenwata?",
+   "link": "https://www.bbc.co.uk/sport/football/articles/cm755dweyy73o?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-30T20:08:01+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "Man Utd to battle Bayern for Matanovic - Thursday's gossip",
+   "link": "https://www.bbc.co.uk/sport/football/articles/cv2dd4dz25ypo?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-30T19:11:08+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "Bristol City appoint Oxford's Ramsey as head coach",
+   "link": "https://www.bbc.co.uk/sport/football/articles/cmx203le9gzqo?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-30T17:00:58+00:00",
+   "pred": false
+  },
+  {
+   "lang": "ar",
+   "source": "Hespress Sport",
+   "title": "شنايدر يجدد الجدل حول لاعبين مغاربة",
+   "link": "https://www.hespress.com/%d8%b4%d9%86%d8%a7%d9%8a%d8%af%d8%b1-%d9%8a%d8%ac%d8%af%d8%af-%d8%a7%d9%84%d8%ac%d8%af%d9%84-%d8%ad%d9%88%d9%84-%d9%84%d8%a7%d8%b9%d8%a8%d9%8a%d9%86-%d9%85%d8%ba%d8%a7%d8%b1%d8%a8%d8%a9-1864214.html",
+   "date": "2026-12-30T16:11:33+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "Is Ramsey right for Bristol City & biggest moment of 2026",
+   "link": "https://www.bbc.co.uk/sounds/play/p0pwp7q4?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-30T16:07:00+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "The Guardian",
+   "title": "Europe’s wanted men: 10 transfer targets to keep an eye on in the January window",
+   "link": "https://www.theguardian.com/football/2026/dec/30/transfer-targets-january-window-europe",
+   "date": "2026-12-30T13:04:08+00:00",
    "pred": false
   },
   {
@@ -19,42 +227,10 @@
   },
   {
    "lang": "en",
-   "source": "The Guardian",
-   "title": "Israeli Arab lawmakers complain to Fifa over racist chants at Beitar Jerusalem match",
-   "link": "https://www.theguardian.com/world/2026/dec/30/israel-beitar-jerusalem-chants-fifa-complaint",
-   "date": "2026-12-30T12:13:37+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "De Strasbourg à la Premier League, Abdoul Ouattara s'épanouit en Angleterre : « Ici, tout va si vite que tu ne sens pas que tu es défenseur »",
-   "link": "https://www.lequipe.fr/Football/Article/De-strasbourg-a-la-premier-league-abdoul-ouattara-s-epanouit-en-angleterre-ici-tout-va-si-vite-que-tu-ne-sens-pas-que-tu-es-defenseur/1753543#at_medium=RSS_feeds",
-   "date": "2026-12-30T11:59:00+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "L'homme à l'origine des menaces envers Di Maria et sa famille pour son retour à Rosario condamné à dix ans de prison",
-   "link": "https://www.lequipe.fr/Football/Actualites/L-homme-a-l-origine-des-menaces-envers-di-maria-et-sa-famille-pour-son-retour-a-rosario-condamne-a-dix-ans-de-prison/1753833#at_medium=RSS_feeds",
-   "date": "2026-12-30T11:57:50+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
    "source": "BBC Sport",
    "title": "Freedman leaves role amid Premier League return links",
    "link": "https://www.bbc.co.uk/sport/football/articles/cr1eenwx0y47o?at_medium=RSS&at_campaign=rss",
    "date": "2026-12-30T11:47:56+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Maresca satisfait de la « très bonne » prestation de Rulli",
-   "link": "https://www.lequipe.fr/Football/Video/Premier-league-manchester-city-maresca-satisfait-de-la-tres-bonne-prestation-de-rulli/20248446#at_medium=RSS_feeds",
-   "date": "2026-12-30T11:47:00+00:00",
    "pred": false
   },
   {
@@ -74,70 +250,6 @@
    "pred": false
   },
   {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Découvrez les trois épisodes de la série «Luis Enrique : vous ne pouvez pas comprendre !»",
-   "link": "https://www.lequipe.fr/serie/luis-enrique-vous-ne-pouvez-pas-comprendre/#at_medium=RSS_feeds",
-   "date": "2026-12-30T11:03:00+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Manchester City est-il meilleur avec ou sans Rayan Cherki ? Ce qu'en disent les statistiques",
-   "link": "https://www.lequipe.fr/Football/Actualites/Manchester-city-est-il-meilleur-avec-ou-sans-rayan-cherki-ce-qu-en-disent-les-statistiques/1753828#at_medium=RSS_feeds",
-   "date": "2026-12-30T11:02:39+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Comment Luis Enrique a imprimé sa marque au PSG",
-   "link": "https://www.lequipe.fr/explore/video/l-equipe-explore-serie-video-vous-ne-pouvez-pas-comprendre-episode-2-catastrophique/20248374#at_medium=RSS_feeds",
-   "date": "2026-12-30T11:01:00+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Un groupe d'investisseurs avec Ronaldo et Roberto Carlos prennent le contrôle d'un club de D2 brésilienne",
-   "link": "https://www.lequipe.fr/Football/Actualites/Un-groupe-d-investisseurs-avec-ronaldo-et-roberto-carlos-prennent-le-controle-d-un-club-de-d2-bresilienne/1753824#at_medium=RSS_feeds",
-   "date": "2026-12-30T10:50:16+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "«Si l'objectif est de libérer Cuba, c'est un espoir» : l'attaquant franco-cubain Dariel Bernal",
-   "link": "https://www.lequipe.fr/Respire/Message-personnel/Article/-si-l-objectif-est-de-liberer-cuba-c-est-un-espoir-apres-les-frappes-aeriennes-lancees-par-donald-trump-sur-la-havane-dariel-bernal-raconte-le-quotidien-de-son-pays/1753709#at_medium=RSS_feeds",
-   "date": "2026-12-30T10:40:00+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "« C'était quand même un sacré pari » : Noah Codjo-Evora, la folle ascension d'Annecy jusqu'au Bayern Munich",
-   "link": "https://www.lequipe.fr/Football/Article/-c-etait-quand-meme-un-sacre-pari-noah-codjo-evora-la-folle-ascension-d-annecy-jusqu-au-bayern-munich/1753592#at_medium=RSS_feeds",
-   "date": "2026-12-30T10:37:00+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Amine Sbaï, l'ailier gauche d'Angers qui s'est aguerri au city : « Les week-ends, je les passais à me défouler au Five »",
-   "link": "https://www.lequipe.fr/Football/Article/Amine-sbai-l-ailier-gauche-d-angers-qui-s-est-aguerri-au-city-les-week-ends-je-les-passais-a-me-defouler-au-five/1753703#at_medium=RSS_feeds",
-   "date": "2026-12-30T10:24:00+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Il venait d'achever la meilleure saison de sa carrière : qui est Diogenes, le gardien de Santos porté disparu en mer ?",
-   "link": "https://www.lequipe.fr/Football/Actualites/Il-venait-d-achever-la-meilleure-saison-de-sa-carriere-qui-est-diogenes-le-gardien-de-santos-porte-disparu-en-mer/1753816#at_medium=RSS_feeds",
-   "date": "2026-12-30T10:10:03+00:00",
-   "pred": false
-  },
-  {
    "lang": "en",
    "source": "The Guardian",
    "title": "‘It still shocks me to think about’: Kathryn Nesbitt on making World Cup history with all-female referee crew",
@@ -154,41 +266,9 @@
    "pred": false
   },
   {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "À quelle heure et sur quelle chaîne voir Aston Villa - Liverpool en Premier League ?",
-   "link": "https://www.lequipe.fr/Football/Actualites/A-quelle-heure-et-sur-quelle-chaine-voir-aston-villa-liverpool-en-premier-league/1753808#at_medium=RSS_feeds",
-   "date": "2026-12-30T09:15:00+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Deux buts de Pogba du milieu de terrain, un N'Golo Kanté en numéro 10... Les anecdotes des internautes qui ont affronté des futurs pros chez les jeunes",
-   "link": "https://www.lequipe.fr/Respire/Tendances/Actualites/Deux-buts-de-pogba-du-milieu-de-terrain-un-n-golo-kante-en-numero-10-quand-les-internautes-racontent-les-cracks-qu-ils-ont-affrontes-chez-les-jeunes/1753657#at_medium=RSS_feeds",
-   "date": "2026-12-30T08:55:00+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Le Real Madrid devrait bientôt annoncer la prolongation de Jude Bellingham jusqu'en 2032",
-   "link": "https://www.lequipe.fr/Football/Actualites/Le-real-madrid-devrait-bientot-annoncer-la-prolongation-de-jude-bellingham-jusqu-en-2032/1753813#at_medium=RSS_feeds",
-   "date": "2026-12-30T08:53:04+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "The Guardian",
-   "title": "Santos goalkeeper Diógenes missing after boat accident at Brazilian resort",
-   "link": "https://www.theguardian.com/football/2026/dec/30/santos-goalkeeper-diogenes-boat-accident-brazil",
-   "date": "2026-12-30T08:32:24+00:00",
-   "pred": false
-  },
-  {
    "lang": "en",
    "source": "BBC Sport",
-   "title": "Santos' Diogenes missing after fatal boat accident",
+   "title": "Santos goalkeeper and baby son die in speedboat accident",
    "link": "https://www.bbc.co.uk/sport/football/articles/cvn004j7yxego?at_medium=RSS&at_campaign=rss",
    "date": "2026-12-30T08:23:09+00:00",
    "pred": false
@@ -218,22 +298,6 @@
    "pred": false
   },
   {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "Who am I? Plus today's other quizzes",
-   "link": "https://www.bbc.co.uk/sport/football/articles/cvwyypj4wzy6o?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-30T06:15:54+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "The Guardian",
-   "title": "The alternative 2026 sports awards: quotes, gaffes and animal cameos",
-   "link": "https://www.theguardian.com/sport/2026/dec/30/the-alternative-2026-sports-awards-quotes-gaffes-and-animal-cameos",
-   "date": "2026-12-30T06:00:14+00:00",
-   "pred": false
-  },
-  {
    "lang": "ar",
    "source": "Hespress Sport",
    "title": "جامعة كرة السلة تستعد لكأس العرش",
@@ -247,30 +311,6 @@
    "title": "'Be careful what you wish for' - Moyes warns fans",
    "link": "https://www.bbc.co.uk/sport/football/articles/cx2441d42r52o?at_medium=RSS&at_campaign=rss",
    "date": "2026-12-29T23:54:57+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "Spurs on the up but De Zerbi must fix obvious striker flaw",
-   "link": "https://www.bbc.co.uk/sport/football/articles/cm3vvw70lek6o?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-29T23:23:18+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "Leeds fans dreaming of Europe after hammering Hull to reach top four",
-   "link": "https://www.bbc.co.uk/sport/football/articles/cqrkkn8jzlgpo?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-29T23:12:26+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "Chelsea open to selling Fofana - Wednesday's gossip",
-   "link": "https://www.bbc.co.uk/sport/football/articles/cw800ygnnkzlo?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-29T22:32:54+00:00",
    "pred": false
   },
   {
@@ -295,22 +335,6 @@
    "title": "Marmoush scores but Tottenham held at home by Brighton",
    "link": "https://www.bbc.co.uk/sport/football/videos/cr0jx666v1yjo?at_medium=RSS&at_campaign=rss",
    "date": "2026-12-29T22:29:05+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "The Guardian",
-   "title": "Manchester City drop Donnarumma then two points at improved Everton",
-   "link": "https://www.theguardian.com/football/2026/dec/29/everton-manchester-city-premire-league-match-report",
-   "date": "2026-12-29T22:22:14+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "The Guardian",
-   "title": "Leeds march up to fourth with crushing win to end Hull’s unbeaten home run",
-   "link": "https://www.theguardian.com/football/2026/dec/29/hull-leeds-premier-league-match-report",
-   "date": "2026-12-29T21:37:02+00:00",
    "pred": false
   },
   {
@@ -343,14 +367,6 @@
    "title": "موتسيبي مقتنع بأن كأس أمم أفريقيا 2027 ستقام في موعدها في كينيا وأوغندا وتنزانيا",
    "link": "https://www.france24.com/ar/%D8%B1%D9%8A%D8%A7%D8%B6%D8%A9/20261229-%D9%85%D9%88%D8%AA%D8%B3%D9%8A%D8%A8%D9%8A-%D9%83%D8%A3%D8%B3-%D8%A3%D9%85%D9%85-%D8%A3%D9%81%D8%B1%D9%8A%D9%82%D9%8A%D8%A7-2027-%D9%85%D9%88%D8%B9%D8%AF-%D9%83%D9%8A%D9%86%D9%8A%D8%A7-%D8%A3%D9%88%D8%BA%D9%86%D8%AF%D8%A7-%D8%AA%D9%86%D8%B2%D8%A7%D9%86%D9%8A%D8%A7",
    "date": "2026-12-29T11:34:59+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "The Guardian",
-   "title": "David Squires on … football’s memorable moments and notable people from 2026",
-   "link": "https://www.theguardian.com/football/picture/2026/dec/29/david-squires-on-footballs-memorable-moments-and-notable-people-from-2026",
-   "date": "2026-12-29T10:00:45+00:00",
    "pred": false
   },
   {
@@ -527,14 +543,6 @@
    "title": "Kadın voleybolunda 28. uluslararası kupa Türkiye'nin olacak",
    "link": "https://www.trthaber.com/haber/spor/kadin-voleybolunda-28-uluslararasi-kupa-turkiyenin-olacak-966393.html",
    "date": "2026-12-13T08:19:00+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "The Guardian",
-   "title": "‘It is a huge honour’: Alexia Putellas tops the Guardian’s 100 best female footballers list for 2026",
-   "link": "https://www.theguardian.com/football/2026/dec/11/alexia-putellas-top-100-female-footballers-for-2026-interview",
-   "date": "2026-12-11T08:00:10+00:00",
    "pred": false
   },
   {

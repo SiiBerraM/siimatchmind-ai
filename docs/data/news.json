@@ -1,276 +1,332 @@
 {
- "updated": "2026-12-31T22:34:48.202692+00:00",
+ "updated": "2027-01-02T12:04:33.744994+00:00",
  "items": [
   {
    "lang": "en",
    "source": "The Guardian",
-   "title": "Fleetwood Town terminate Harrison Neal’s contract over ‘non-football incident’",
-   "link": "https://www.theguardian.com/football/2026/dec/31/fleetwood-town-terminate-harrison-neals-contract-over-non-football-incident",
-   "date": "2026-12-31T22:14:30+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Des opportunités en or à saisir pour les clubs : le onze des joueurs libres en fin de saison",
-   "link": "https://www.lequipe.fr/Football/Actualites/Des-opportunites-en-or-a-saisir-pour-les-clubs-le-onze-des-joueurs-libres-en-fin-de-saison/1753222#at_medium=RSS_feeds",
-   "date": "2026-12-31T21:16:00+00:00",
+   "title": "Brighton v Manchester United: Premier League – live",
+   "link": "https://www.theguardian.com/football/live/2027/jan/02/brighton-v-manchester-united-premier-league-live-score-updates",
+   "date": "2027-01-02T11:59:15+00:00",
    "pred": false
   },
   {
    "lang": "en",
    "source": "The Guardian",
-   "title": "Everton bid £29m to trigger Roberto Fernández’s buyout clause at Espanyol",
-   "link": "https://www.theguardian.com/football/2026/dec/31/everton-bid-29m-roberto-fernandez-trigger-espanyol-buyout-clause",
-   "date": "2026-12-31T21:00:19+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Avec son record de matches disputés, où Cherki se situe-t-il parmi les forçats du jeu des dernières décennies ?",
-   "link": "https://www.lequipe.fr/Football/Article/Avec-son-record-de-matches-disputes-ou-cherki-se-situe-t-il-parmi-les-forcats-du-jeu-des-dernieres-decennies/1753999#at_medium=RSS_feeds",
-   "date": "2026-12-31T20:56:00+00:00",
+   "title": "Rafael Benítez makes shock return as Ipswich manager; Fleetwood say Neal sacked for ‘discriminatory behaviour’ – matchday live",
+   "link": "https://www.theguardian.com/football/live/2027/jan/02/brighton-v-manchester-united-buildup-transfer-news-and-more-matchday-live",
+   "date": "2027-01-02T11:58:32+00:00",
    "pred": false
   },
   {
    "lang": "en",
    "source": "BBC Sport",
-   "title": "Arsenal to rival Chelsea for Scott - Friday's gossip",
-   "link": "https://www.bbc.co.uk/sport/football/articles/c65yygw78387o?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-31T20:39:11+00:00",
+   "title": "Benitez appointed as Ipswich boss",
+   "link": "https://www.bbc.co.uk/sport/football/articles/c9m22yp3gm28o?at_medium=RSS&at_campaign=rss",
+   "date": "2027-01-02T11:50:34+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Rafael Benitez nommé entraîneur d'Ipswich Town à la place de Gary O'Neil",
+   "link": "https://www.lequipe.fr/Football/Actualites/Rafael-benitez-nomme-entraineur-d-ipswich-town-a-la-place-de-gary-o-neil/1754263#at_medium=RSS_feeds",
+   "date": "2027-01-02T11:40:46+00:00",
    "pred": false
   },
   {
    "lang": "ar",
    "source": "Hespress Sport",
-   "title": "السعيدي مدربا جديدا للوداد الفاسي",
-   "link": "https://www.hespress.com/%d8%a7%d9%84%d8%b3%d8%b9%d9%8a%d8%af%d9%8a-%d9%85%d8%af%d8%b1%d8%a8%d8%a7-%d8%ac%d8%af%d9%8a%d8%af%d8%a7-%d9%84%d9%84%d9%88%d8%af%d8%a7%d8%af-%d8%a7%d9%84%d9%81%d8%a7%d8%b3%d9%8a-1864859.html",
-   "date": "2026-12-31T20:20:18+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "Everton to open talks with Espanyol striker Fernandez",
-   "link": "https://www.bbc.co.uk/sport/football/articles/ckm225d7mn31o?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-31T20:03:49+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "Black football pioneer Stacey dies aged 82",
-   "link": "https://www.bbc.co.uk/sport/football/articles/c9144x2p6jllo?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-31T19:48:17+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "The men's footballers who could be on the move in January",
-   "link": "https://www.bbc.co.uk/sport/football/articles/cmrllk63201no?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-31T19:07:30+00:00",
+   "title": "مدرب الأهلي يثمن أداء سفيان بنجديدة",
+   "link": "https://www.hespress.com/%d9%85%d8%af%d8%b1%d8%a8-%d8%a7%d9%84%d8%a3%d9%87%d9%84%d9%8a-%d9%8a%d8%ab%d9%85%d9%86-%d8%a3%d8%af%d8%a7%d8%a1-%d8%b3%d9%81%d9%8a%d8%a7%d9%86-%d8%a8%d9%86%d8%ac%d8%af%d9%8a%d8%af%d8%a9-1865675.html",
+   "date": "2027-01-02T11:30:46+00:00",
    "pred": false
   },
   {
    "lang": "ar",
    "source": "Hespress Sport",
-   "title": "الجيش ينفصل عن المدرب غونسالفيس",
-   "link": "https://www.hespress.com/%d8%a7%d9%84%d8%ac%d9%8a%d8%b4-%d9%8a%d9%86%d9%81%d8%b5%d9%84-%d8%b9%d9%86-%d8%a7%d9%84%d9%85%d8%af%d8%b1%d8%a8-%d8%ba%d9%88%d9%86%d8%b3%d8%a7%d9%84%d9%81%d9%8a%d8%b3-1864877.html",
-   "date": "2026-12-31T19:01:57+00:00",
+   "title": "تقييم مرتقب لملاعب \"مونديال 2030\"",
+   "link": "https://www.hespress.com/%d8%aa%d9%82%d9%8a%d9%8a%d9%85-%d9%85%d8%b1%d8%aa%d9%82%d8%a8-%d9%84%d9%85%d9%84%d8%a7%d8%b9%d8%a8-%d9%85%d9%88%d9%86%d8%af%d9%8a%d8%a7%d9%84-2030-1865251.html",
+   "date": "2027-01-02T11:17:33+00:00",
    "pred": false
   },
   {
    "lang": "fr",
    "source": "L'Equipe",
-   "title": "« Il y a peu de monde pour poser des questions » : la FIFA suscite des débats politiques en Suisse à propos de son opacité",
-   "link": "https://www.lequipe.fr/Football/Actualites/-il-y-a-peu-de-monde-pour-poser-des-questions-la-fifa-cible-de-debats-politiques-en-suisse-mais-toujours-dans-une-certaine-opacite/1753516#at_medium=RSS_feeds",
-   "date": "2026-12-31T18:44:00+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Bilan du top 30 des meilleurs espoirs nés en 2008 (1/2) : la marche est haute pour Ahanor et Satpaev",
-   "link": "https://www.lequipe.fr/Football/Actualites/Bilan-du-top-30-des-meilleurs-espoirs-nes-en-2008-1-2-la-marche-est-haute-pour-ahanor-et-satpaev/1753945#at_medium=RSS_feeds",
-   "date": "2026-12-31T18:23:00+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Luis Enrique, en mémoire de sa fille Xana",
-   "link": "https://www.lequipe.fr/explore/video/l-equipe-explore-serie-video-vous-ne-pouvez-pas-comprendre-episode-3-xana/20248375#at_medium=RSS_feeds",
-   "date": "2026-12-31T18:15:00+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Souvenirs d'enfance, mobilité 3.0, rapport à son vestiaire, rôle de son psychologue Joaquin Valdes : l'entraîneur du PSG Luis Enrique nous fait plonger dans les coulisses de sa méthode",
-   "link": "https://www.lequipe.fr/Football/Actualites/Souvenirs-d-enfance-mobilite-3-0-rapport-a-son-vestiaire-role-de-son-psychologue-joaquin-valdes-l-entraineur-du-psg-luis-enrique-nous-fait-plonger-dans-les-coulisses-de-sa-methode/1754085#at_medium=RSS_feeds",
-   "date": "2026-12-31T18:09:04+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Blessé à l'entraînement mercredi, l'attaquant du Real Madrid Endrick absent plusieurs mois ?",
-   "link": "https://www.lequipe.fr/Football/Actualites/Blesse-a-l-entrainement-mercredi-l-attaquant-du-real-madrid-endrick-absent-plusieurs-mois/1754084#at_medium=RSS_feeds",
-   "date": "2026-12-31T18:07:15+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Mort de Diogenes : l'attitude du capitaine du bateau au coeur de l'enquête",
-   "link": "https://www.lequipe.fr/Football/Article/-il-s-est-barre-et-a-abandonne-les-gens-dans-l-eau-les-premiers-elements-de-l-enquete-sur-la-mort-de-diogenes-accablent-le-capitaine-du-bateau/1753946#at_medium=RSS_feeds",
-   "date": "2026-12-31T18:06:00+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "The Guardian",
-   "title": "Five great Premier League free transfers, from Gullit to Okocha",
-   "link": "https://www.theguardian.com/football/2026/dec/31/five-great-premier-league-free-signings",
-   "date": "2026-12-31T18:00:02+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "The Guardian",
-   "title": "JJ Gabriel seals Real Madrid move as Manchester United get fee and sell-on clause",
-   "link": "https://www.theguardian.com/football/2026/dec/31/jj-gabriel-seals-real-madrid-move-manchester-united-fee-sell-on-clause",
-   "date": "2026-12-31T17:43:10+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Billets chers ou prix populaires : le dilemme des petits clubs face au PSG, à l'OM et aux cadors de Ligue 1 en Coupe de France",
-   "link": "https://www.lequipe.fr/Football/Article/Billets-chers-ou-prix-populaires-le-dilemme-des-petits-clubs-face-au-psg-a-l-om-et-aux-cadors-de-ligue-1-en-coupe-de-france/1753863#at_medium=RSS_feeds",
-   "date": "2026-12-31T17:36:00+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Courbis, Bergougnoux, Roy, Keegan, Molinari, Nouzaret... Ces grands noms du foot morts en 2026",
-   "link": "https://www.lequipe.fr/Football/Actualites/Courbis-bergougnoux-roy-keegan-molinari-nouzaret-ces-grands-noms-du-foot-morts-en-2026/1753817#at_medium=RSS_feeds",
-   "date": "2026-12-31T17:35:00+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Le Real Madrid et Manchester United s'accordent sur le transfert de la pépite JJ Gabriel",
-   "link": "https://www.lequipe.fr/Football/Actualites/Le-real-madrid-et-manchester-united-s-accordent-sur-le-transfert-de-la-pepite-jj-gabriel/1754074#at_medium=RSS_feeds",
-   "date": "2026-12-31T17:29:34+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "À quelle CAN 2027 s'attendre pour la première en Afrique de l'Est depuis 50 ans ?",
-   "link": "https://www.lequipe.fr/Football/Article/A-quelle-can-2027-s-attendre-pour-la-premiere-en-afrique-de-l-est-depuis-50-ans/1754049#at_medium=RSS_feeds",
-   "date": "2026-12-31T17:13:00+00:00",
-   "pred": false
-  },
-  {
-   "lang": "fr",
-   "source": "L'Equipe",
-   "title": "Léa-Laëtitia Morissaint, du Championnat de France Élite de gymnastique artistique au PSG : « Avant, c'était l'agrès et moi. Maintenant, c'est le ballon et moi »",
-   "link": "https://www.lequipe.fr/Football/Article/Lea-laetitia-morissaint-du-championnat-de-france-elite-de-gymnastique-artistique-au-psg-avant-c-etait-l-agres-et-moi-maintenant-c-est-le-ballon-et-moi/1754064#at_medium=RSS_feeds",
-   "date": "2026-12-31T17:06:02+00:00",
+   "title": "Simeone préfère ne pas se renforcer que mal se renforcer",
+   "link": "https://www.lequipe.fr/Football/Video/Transferts-atletico-simeone-prefere-ne-pas-se-renforcer-que-mal-se-renforcer/20248538#at_medium=RSS_feeds",
+   "date": "2027-01-02T11:17:00+00:00",
    "pred": false
   },
   {
    "lang": "en",
    "source": "BBC Sport",
-   "title": "Everton aiming to have new owners by summer 2027",
-   "link": "https://www.bbc.co.uk/sport/football/articles/c6pwwzjvd2ddo?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-31T17:01:59+00:00",
+   "title": "Ipswich reject Forest's bid for defender Davis",
+   "link": "https://www.bbc.co.uk/sport/football/articles/c52ee3v8wdxgo?at_medium=RSS&at_campaign=rss",
+   "date": "2027-01-02T11:11:40+00:00",
    "pred": false
   },
   {
    "lang": "fr",
    "source": "L'Equipe",
-   "title": "« From North to South », instantanés d'Angleterre du nord au sud : autour de Villa Park, le goût du danger",
-   "link": "https://www.lequipe.fr/Football/Actualites/-from-north-to-south-instantanes-d-angleterre-du-nord-au-sud-autour-de-villa-park-le-gout-du-danger/1753910#at_medium=RSS_feeds",
-   "date": "2026-12-31T16:55:00+00:00",
+   "title": "Florian Sotoca, le phénix de Lens : « Je savais que l'histoire n'était pas finie »",
+   "link": "https://www.lequipe.fr/Football/Article/De-nouveau-au-premier-plan-florian-sotoca-le-phenix-de-lens-je-savais-que-l-histoire-n-etait-pas-finie/1752807#at_medium=RSS_feeds",
+   "date": "2027-01-02T10:59:00+00:00",
    "pred": false
   },
   {
    "lang": "fr",
    "source": "L'Equipe",
-   "title": "Le salaire du gardien de Santos, Diogenes, décédé à la suite d'un accident en mer, sera versé à sa femme jusqu'à la fin de l'année 2028",
-   "link": "https://www.lequipe.fr/Football/Actualites/Le-salaire-du-gardien-de-santos-diogenes-decede-a-la-suite-d-un-accident-en-mer-sera-verse-a-sa-femme-jusqu-a-la-fin-de-l-annee-2028/1754059#at_medium=RSS_feeds",
-   "date": "2026-12-31T16:52:38+00:00",
+   "title": "Serge Aurier : « Je n'ai aucun regret dans tout ce que j'ai fait »",
+   "link": "https://www.lequipe.fr/Football/Actualites/Serge-aurier-je-n-ai-aucun-regret-dans-tout-ce-que-j-ai-fait/1754255#at_medium=RSS_feeds",
+   "date": "2027-01-02T10:43:28+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "« Pas l'impression qu'on soit un club en crise » : malgré des statistiques inquiétantes, Angers ne veut pas s'affoler",
+   "link": "https://www.lequipe.fr/Football/Article/-pas-l-impression-qu-on-soit-un-club-en-crise-malgre-les-chiffres-alarmants-et-les-inquietudes-angers-ne-veut-pas-s-affoler/1754185#at_medium=RSS_feeds",
+   "date": "2027-01-02T10:43:00+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Pas de nouveaux blessés dans l'effectif du PSG avant le déplacement à Lens en Ligue 1",
+   "link": "https://www.lequipe.fr/Football/Actualites/Pas-de-nouveaux-blesses-dans-l-effectif-du-psg-avant-le-deplacement-a-lens-en-ligue-1/1754254#at_medium=RSS_feeds",
+   "date": "2027-01-02T10:42:09+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "« Saison terminée » pour Endrick avec le Real Madrid selon José Mourinho",
+   "link": "https://www.lequipe.fr/Football/Actualites/-saison-terminee-pour-endrick-avec-le-real-madrid-selon-jose-mourinho/1754252#at_medium=RSS_feeds",
+   "date": "2027-01-02T10:30:27+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Discussions en cours, offre de prolongation... En fin de contrat, Ludovic Ajorque sera-t-il encore Brestois à l'issue du mercato d'hiver ?",
+   "link": "https://www.lequipe.fr/Football/Article/Discussions-en-cours-offre-de-prolongation-en-fin-de-contrat-ludovic-ajorque-sera-t-il-encore-brestois-a-l-issue-du-mercato-d-hiver/1754209#at_medium=RSS_feeds",
+   "date": "2027-01-02T10:21:00+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "D'une voix du vestiaire à un directeur sportif reconnu : Grégory Lorenzi, une histoire brestoise",
+   "link": "https://www.lequipe.fr/Football/Article/D-une-voix-du-vestiaire-a-un-directeur-sportif-reconnu-gregory-lorenzi-une-histoire-brestoise/1754235#at_medium=RSS_feeds",
+   "date": "2027-01-02T10:07:00+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Derek Cornelius et Ulisses Garcia absents pour le déplacement de l'OM à Brest en Ligue 1",
+   "link": "https://www.lequipe.fr/Football/Actualites/Derek-cornelius-et-ulisses-garcia-absents-pour-le-deplacement-de-l-om-a-brest-en-ligue-1/1754248#at_medium=RSS_feeds",
+   "date": "2027-01-02T10:02:32+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "En Italie, davantage de rythme, de buts et de spectacle : comment les arbitres contribuent à rendre le jeu de Serie A plus offensif",
+   "link": "https://www.lequipe.fr/Football/Article/En-italie-plus-de-rythme-plus-de-buts-plus-de-spectacle-comment-les-arbitres-contribuent-a-rendre-le-jeu-de-serie-a-plus-offensif/1754207#at_medium=RSS_feeds",
+   "date": "2027-01-02T10:00:00+00:00",
    "pred": false
   },
   {
    "lang": "en",
    "source": "BBC Sport",
-   "title": "Real Madrid agree to sign Gabriel, 16, on three-year deal",
-   "link": "https://www.bbc.co.uk/sport/football/articles/cjy566g6ggvro?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-31T16:28:02+00:00",
+   "title": "'He is encouraged to ask to leave' - the disruption when clubs target your star player",
+   "link": "https://www.bbc.co.uk/sport/football/articles/cvlyy45gxr77o?at_medium=RSS&at_campaign=rss",
+   "date": "2027-01-02T09:26:07+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Attaquant axial à la « Benzema », ailier percutant, voire milieu : à quel poste Quentin Ndjantou, en feu en décembre, peut-il être le plus utile au PSG de 2027 ?",
+   "link": "https://www.lequipe.fr/Football/Article/Attaquant-axial-a-la-benzema-ailier-percutant-voire-milieu-a-quel-poste-quentin-ndjantou-en-feu-en-decembre-peut-il-etre-le-plus-utile-au-psg-de-2027/1754166#at_medium=RSS_feeds",
+   "date": "2027-01-02T08:10:00+00:00",
    "pred": false
   },
   {
    "lang": "en",
    "source": "The Guardian",
-   "title": "Aston Villa launch appeal against Tyrone Mings’ red card in Liverpool game",
-   "link": "https://www.theguardian.com/football/2026/dec/31/aston-villa-appeal-tyrone-mings-red-card-liverpool-premier-league",
-   "date": "2026-12-31T16:00:00+00:00",
+   "title": "Brazil is ready to welcome you to the Women’s World Cup: it will be one big party | Júlia Belas Trindade",
+   "link": "https://www.theguardian.com/football/2027/jan/02/brazil-welcome-party-2027-womens-world-cup",
+   "date": "2027-01-02T08:00:44+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "The Guardian",
+   "title": "Old Firm clash pits beleaguered O’Neill against merry McInnes at Ibrox",
+   "link": "https://www.theguardian.com/football/2027/jan/02/old-firm-celtic-rangers-martin-oneill-derek-mcinnes-ibrox",
+   "date": "2027-01-02T08:00:44+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Le capitaine du Stade Brestois Brendan Chardonnet va devoir cravacher pour retrouver sa place en charnière centrale",
+   "link": "https://www.lequipe.fr/Football/Article/Le-capitaine-du-stade-brestois-brendan-chardonnet-va-devoir-cravacher-pour-retrouver-sa-place-en-charniere-centrale/1754136#at_medium=RSS_feeds",
+   "date": "2027-01-02T07:43:00+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "Dominic Calvert-Lewin, quand il a choisi de quitter Everton : « Ma famille a reçu des menaces de mort »",
+   "link": "https://www.lequipe.fr/Football/Actualites/Dominic-calvert-lewin-quand-il-a-choisi-de-quitter-everton-ma-famille-a-recu-des-menaces-de-mort/1754241#at_medium=RSS_feeds",
+   "date": "2027-01-02T07:42:04+00:00",
+   "pred": false
+  },
+  {
+   "lang": "fr",
+   "source": "L'Equipe",
+   "title": "À quelle heure et sur quelle chaîne voir Brest-Marseille en Ligue 1 ?",
+   "link": "https://www.lequipe.fr/Football/Actualites/A-quelle-heure-et-sur-quelle-chaine-voir-brest-marseille-en-ligue-1/1753982#at_medium=RSS_feeds",
+   "date": "2027-01-02T07:15:00+00:00",
    "pred": false
   },
   {
    "lang": "en",
    "source": "BBC Sport",
-   "title": "Sutton's predictions v singer-songwriter & Spurs fan Nippa",
-   "link": "https://www.bbc.co.uk/sport/football/articles/cmx22eqvyr2do?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-31T15:32:45+00:00",
-   "pred": true
+   "title": "'I'm a dreamer' - Fabregas' rise from Arsenal teenager to exciting coach",
+   "link": "https://www.bbc.co.uk/sport/football/articles/cq9881xjl9l4o?at_medium=RSS&at_campaign=rss",
+   "date": "2027-01-02T06:33:31+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "Moyes 'knows Everton DNA' - but can he stop their slump?",
+   "link": "https://www.bbc.co.uk/sport/football/articles/cv1jj5w51450o?at_medium=RSS&at_campaign=rss",
+   "date": "2027-01-01T23:51:39+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "The Guardian",
+   "title": "Calvert-Lewin haunts Everton to move Leeds up to fourth and boost European push",
+   "link": "https://www.theguardian.com/football/2027/jan/01/everton-leeds-premier-league-match-report",
+   "date": "2027-01-01T23:20:45+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "Key man Rice is Arsenal's 'thermostat', says Arteta",
+   "link": "https://www.bbc.co.uk/sport/football/articles/cm200xdy25yzo?at_medium=RSS&at_campaign=rss",
+   "date": "2027-01-01T23:17:56+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "My family received death threats - Calvert-Lewin",
+   "link": "https://www.bbc.co.uk/sport/football/articles/crgqq3ny2q4no?at_medium=RSS&at_campaign=rss",
+   "date": "2027-01-01T23:00:55+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "Everton have been in more difficult positions before - Moyes",
+   "link": "https://www.bbc.co.uk/sport/football/videos/c63rrle3dwq8o?at_medium=RSS&at_campaign=rss",
+   "date": "2027-01-01T22:55:23+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "I'm happy to have Calvert-Lewin - Farke",
+   "link": "https://www.bbc.co.uk/sport/football/videos/cm9wwk4nnle5o?at_medium=RSS&at_campaign=rss",
+   "date": "2027-01-01T22:46:49+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "Leeds beat struggling Everton to jump into top four",
+   "link": "https://www.bbc.co.uk/sport/football/videos/cwkggnxm5n25o?at_medium=RSS&at_campaign=rss",
+   "date": "2027-01-01T22:39:12+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "The Guardian",
+   "title": "Premier League news: Maresca to make late keeper call, Arteta says Rice is ‘thermostat’",
+   "link": "https://www.theguardian.com/football/2027/jan/01/premier-league-news-enzo-maresca-goalkeeper-manchester-city-xabi-alonso-fantasy-football-ban-chelsea",
+   "date": "2027-01-01T22:30:46+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "Man Utd's Quansah interest dismissed - Saturday's gossip",
+   "link": "https://www.bbc.co.uk/sport/football/articles/cmy88dpn8g7po?at_medium=RSS&at_campaign=rss",
+   "date": "2027-01-01T20:17:58+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "Brazilian striker Sales, 24, dies after suffering head injury in training",
+   "link": "https://www.bbc.co.uk/sport/football/articles/cwm223yggr3no?at_medium=RSS&at_campaign=rss",
+   "date": "2027-01-01T19:08:26+00:00",
+   "pred": false
   },
   {
    "lang": "ar",
    "source": "Hespress Sport",
-   "title": "مدرب الاتحاد يثني على قيمة النصيري",
-   "link": "https://www.hespress.com/%d9%85%d8%af%d8%b1%d8%a8-%d8%a7%d9%84%d8%a7%d8%aa%d8%ad%d8%a7%d8%af-%d9%8a%d8%ab%d9%86%d9%8a-%d8%b9%d9%84%d9%89-%d9%82%d9%8a%d9%85%d8%a9-%d8%a7%d9%84%d9%86%d8%b5%d9%8a%d8%b1%d9%8a-1864731.html",
-   "date": "2026-12-31T15:16:06+00:00",
+   "title": "فرتوت: تجربتي في الملاعب الإيطالية علمتني الكثير .. ومستقبلي \"بيد الله\"",
+   "link": "https://www.hespress.com/%d9%81%d8%b1%d8%aa%d9%88%d8%aa-%d8%aa%d8%ac%d8%b1%d8%a8%d8%aa%d9%8a-%d9%81%d9%8a-%d8%a7%d9%84%d9%85%d9%84%d8%a7%d8%b9%d8%a8-%d8%a7%d9%84%d8%a5%d9%8a%d8%b7%d8%a7%d9%84%d9%8a%d8%a9-%d8%b9%d9%84%d9%85-1865303.html",
+   "date": "2027-01-01T18:00:16+00:00",
    "pred": false
   },
   {
    "lang": "en",
    "source": "The Guardian",
-   "title": "Dominic Calvert-Lewin finds his ‘flow state’ to continue Leeds renaissance",
-   "link": "https://www.theguardian.com/football/2026/dec/31/dominic-calvert-lewin-id-like-everyone-on-the-planet-to-feel-the-way-im-feeling-now",
-   "date": "2026-12-31T14:06:04+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "Farke signs new Leeds deal until 2029",
-   "link": "https://www.bbc.co.uk/sport/football/articles/cw244qg6n9d2o?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-31T13:59:50+00:00",
+   "title": "Aaron Ramsey’s Bristol City reign starts with painful late defeat to West Ham",
+   "link": "https://www.theguardian.com/football/2027/jan/01/bristol-city-west-ham-championship-match-report",
+   "date": "2027-01-01T17:10:35+00:00",
    "pred": false
   },
   {
    "lang": "en",
    "source": "The Guardian",
-   "title": "From the Azteca to AI: football delivered again in 2026, if only I could remember it | Max Rushden",
-   "link": "https://www.theguardian.com/football/2026/dec/31/football-2026-england-mexico-argentina-azteca-world-cup-arsenal-premier-league",
-   "date": "2026-12-31T13:38:59+00:00",
+   "title": "Arthur Sales, Mamelodi Sundowns’ Brazilian forward, dies aged 24 after training collision",
+   "link": "https://www.theguardian.com/football/2027/jan/01/arthur-sales-mamelodi-sundowns-dies-aged-24-training-collision-head-injury-brazilian-forward",
+   "date": "2027-01-01T16:51:59+00:00",
    "pred": false
   },
   {
    "lang": "en",
-   "source": "BBC Sport",
-   "title": "Arsenal's Dowman signs first professional contract",
-   "link": "https://www.bbc.co.uk/sport/football/articles/crq55z5j50vjo?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-31T12:01:21+00:00",
+   "source": "The Guardian",
+   "title": "Guardian Footballer of the Year Vozinha: ‘I always felt I would make it one day’",
+   "link": "https://www.theguardian.com/football/2027/jan/01/guardian-footballer-of-the-year-vozinha-cape-verde-colo-colo-interview",
+   "date": "2027-01-01T12:00:18+00:00",
+   "pred": false
+  },
+  {
+   "lang": "tr",
+   "source": "TRT Haber",
+   "title": "Futbolda ara transfer dönemi başladı",
+   "link": "https://www.trthaber.com/haber/spor/futbolda-ara-transfer-donemi-basladi-968741.html",
+   "date": "2027-01-01T07:55:00+00:00",
+   "pred": false
+  },
+  {
+   "lang": "en",
+   "source": "The Guardian",
+   "title": "Premier League: 10 things to look out for this weekend",
+   "link": "https://www.theguardian.com/football/2027/jan/01/premier-league-10-things-to-look-out-for-this-weekend",
+   "date": "2027-01-01T00:00:05+00:00",
    "pred": false
   },
   {
@@ -287,22 +343,6 @@
    "title": "January transfer window 2027: what every Women’s Super League club wants",
    "link": "https://www.theguardian.com/football/2026/dec/31/womens-super-league-january-transfer-window-chelsea-manchester-city-arsenal",
    "date": "2026-12-31T11:25:48+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "Transfer sagas and wonder kids - young players to watch in 2027",
-   "link": "https://www.bbc.co.uk/sport/football/articles/cm2l5d5kkywxo?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-31T08:05:56+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "The Guardian",
-   "title": "Back of the net: can you identify these football moments from behind the goal? – quiz",
-   "link": "https://www.theguardian.com/football/2026/dec/31/back-of-the-net-can-you-identify-these-football-moments-from-behind-the-goal-quiz",
-   "date": "2026-12-31T08:00:46+00:00",
    "pred": false
   },
   {
@@ -330,51 +370,19 @@
    "pred": false
   },
   {
-   "lang": "ar",
-   "source": "Hespress Sport",
-   "title": "بكراوي يهز الشباك بدوري البرتغال",
-   "link": "https://www.hespress.com/%d8%a8%d9%83%d8%b1%d8%a7%d9%88%d9%8a-%d9%8a%d9%87%d8%b2-%d8%a7%d9%84%d8%b4%d8%a8%d8%a7%d9%83-%d8%a8%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d8%a8%d8%b1%d8%aa%d8%ba%d8%a7%d9%84-1864511.html",
-   "date": "2026-12-30T23:43:10+00:00",
+   "lang": "en",
+   "source": "BBC Sport",
+   "title": "Man Utd starting to play like a Pochettino team - Hart",
+   "link": "https://www.bbc.co.uk/sport/football/videos/c6m224nj3n0jo?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-30T23:56:18+00:00",
    "pred": false
   },
   {
    "lang": "en",
    "source": "BBC Sport",
-   "title": "Liverpool score five as they fight back to beat 10-man Villa",
-   "link": "https://www.bbc.co.uk/sport/football/videos/cxlyldde3g24o?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-30T23:10:31+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "Nottingham Forest fight back to snatch draw against Newcastle",
-   "link": "https://www.bbc.co.uk/sport/football/videos/cqdj1770xlyeo?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-30T22:42:19+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "Arsenal extend lead at the top after fighting back to beat Fulham",
-   "link": "https://www.bbc.co.uk/sport/football/videos/c5gm3eeepypro?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-30T22:28:49+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "BBC Sport",
-   "title": "Man Utd beat Sunderland to earn consecutive wins",
-   "link": "https://www.bbc.co.uk/sport/football/videos/crkgv00eq2z2o?at_medium=RSS&at_campaign=rss",
-   "date": "2026-12-30T22:28:36+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "The Guardian",
-   "title": "Europe’s wanted men: 10 transfer targets to keep an eye on in the January window",
-   "link": "https://www.theguardian.com/football/2026/dec/30/transfer-targets-january-window-europe",
-   "date": "2026-12-30T13:04:08+00:00",
+   "title": "'I'm so happy' - Pochettino praises Man Utd after Sunderland win",
+   "link": "https://www.bbc.co.uk/sport/football/videos/cmx2258p4dvwo?at_medium=RSS&at_campaign=rss",
+   "date": "2026-12-30T23:08:07+00:00",
    "pred": false
   },
   {
@@ -423,14 +431,6 @@
    "title": "الدوري الإنكليزي: أرسنال يتعثر أمام كريستال بالاس ومانشستر يونايتد يبتعد عن مراكز الهبوط",
    "link": "https://www.france24.com/ar/%D8%B1%D9%8A%D8%A7%D8%B6%D8%A9/20261227-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D9%8A-%D8%A7%D9%84%D8%A5%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A-%D8%A3%D8%B1%D8%B3%D9%86%D8%A7%D9%84-%D9%83%D8%B1%D9%8A%D8%B3%D8%AA%D8%A7%D9%84-%D8%A8%D8%A7%D9%84%D8%A7%D8%B3-%D9%85%D8%A7%D9%86%D8%B4%D8%B3%D8%AA%D8%B1-%D9%8A%D9%88%D9%86%D8%A7%D9%8A%D8%AA%D8%AF-%D9%8A%D8%A8%D8%AA%D8%B9%D8%AF-%D8%B9%D9%86-%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D9%87%D8%A8%D9%88%D8%B7",
    "date": "2026-12-27T22:26:57+00:00",
-   "pred": false
-  },
-  {
-   "lang": "en",
-   "source": "The Guardian",
-   "title": "The 100 best male footballers in the world 2026",
-   "link": "https://www.theguardian.com/football/ng-interactive/2026/dec/21/100-best-male-footballers-in-the-world-2026",
-   "date": "2026-12-24T08:00:07+00:00",
    "pred": false
   },
   {
@@ -623,14 +623,6 @@
    "title": "Beşiktaş'tan 6 gollü galibiyet",
    "link": "https://www.trthaber.com/haber/spor/besiktastan-6-gollu-galibiyet-965627.html",
    "date": "2026-12-06T15:44:00+00:00",
-   "pred": false
-  },
-  {
-   "lang": "tr",
-   "source": "TRT Haber",
-   "title": "Kulüpler Birliği'nden Süper Lig yayın ihalesi öncesi açıklama",
-   "link": "https://www.trthaber.com/haber/spor/kulupler-birliginden-super-lig-yayin-ihalesi-oncesi-aciklama-964752.html",
-   "date": "2026-11-28T14:54:00+00:00",
    "pred": false
   },
   {
